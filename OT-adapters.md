@@ -23,6 +23,7 @@ The power supply for the sensors must be connected to the **3.3V** connector **(
 | Status | Controller status.<br>On, not blinking - no errors;<br>2 flashes - no connection to Wifi;<br>3 flashes - no connection to boiler;<br>4 flashes - boiler is fault;<br>5 flashes - emergency mode (no connection to Wifi or to the MQTT server)<br>10 fast flashes - end of the list of errors |
 | Power | Always on when power is on |
 
+<br><br>
 # Another compatible OpenTherm Adapters
 - [Ihor Melnyk OpenTherm Adapter](http://ihormelnyk.com/opentherm_adapter)
 - [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)
