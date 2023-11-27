@@ -26,3 +26,5 @@
 | DS1820 | No | ? |
 | MAX31820 | No | ? |
 | MAX31850 | No | ? |
+
+[See more](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage)
