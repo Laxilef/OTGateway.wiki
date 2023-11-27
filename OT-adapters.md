@@ -1,0 +1,29 @@
+# DIY
+<img src="/Laxilef/OTGateway/blob/master/assets/pcb.svg" width="27%" /> <img src="/Laxilef/OTGateway/blob/master/assets/pcb_3d.png" width="30%" /> <img src="/Laxilef/OTGateway/blob/master/assets/after_assembly.png" width="40%" />
+
+Housing for installation on DIN rail - D2MG. Occupies only 2 DIN modules.<br>
+The 220V > 5V power supply is already on the board, so additional power supplies are not needed.<br>
+To save money, 2 levels are ordered as one board. After manufacturing, the boards need to be divided into 2 parts - upper and lower. The boards are inexpensively (5pcs for $2) manufactured at JLCPCB (Remove Order Number = Specify a location).<br><br>
+Some components can be replaced with similar ones (for example use a fuse and led with legs). Some SMD components (for example optocouplers) can be replaced with similar SOT components.<br>Most of the components can be purchased inexpensively on Aliexpress, the rest in your local stores.
+
+## Files for production
+- [Schematic](/Laxilef/OTGateway/blob/master/assets/Schematic.pdf)
+- [BOM](/Laxilef/OTGateway/blob/master/assets/BOM.xlsx)
+- [Gerber](/Laxilef/OTGateway/blob/master/assets/gerber.zip)
+
+## Connection
+Wire from the OpenTherm interface from the boiler сonnect to the **OT** connector, polarity does not matter. The wire must be shielded. For example, shielded twisted pair.<br>
+The outdoor temperature sensor must be connected to the **TEMP1** connector, the indoor temperature sensor must be connected to the **TEMP2** connector.<br>
+The power supply for the sensors must be connected to the **3.3V** connector **(NOT 5V!)**, GND to **GND**.
+
+## Leds on board
+| LED | States |
+| --- | --- |
+| OT RX | Flashes when a response to the request is received from the boiler |
+| Status | Controller status.<br>On, not blinking - no errors;<br>2 flashes - no connection to Wifi;<br>3 flashes - no connection to boiler;<br>4 flashes - boiler is fault;<br>5 flashes - emergency mode (no connection to Wifi or to the MQTT server)<br>10 fast flashes - end of the list of errors |
+| Power | Always on when power is on |
+
+# Another compatible OpenTherm Adapters
+- [Ihor Melnyk OpenTherm Adapter](http://ihormelnyk.com/opentherm_adapter)
+- [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)
+- And others. It's just that the adapter must implement [the schema](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png)
