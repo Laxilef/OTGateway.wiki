@@ -28,7 +28,7 @@ After these settings, you can enable the "Equitherm" and/or "PID" modes and conf
 # Equitherm mode
 Weather-compensated temperature control maintains a comfortable set temperature in the house. The algorithm requires temperature sensors in the house and outside.<br> Instead of an outdoor sensor, you can use the weather forecast and automation for HA.
 
-### Ratios:
+### Ratios
 ***N*** - heating curve coefficient. The coefficient is selected individually, depending on the insulation of the room, the heated area, etc.<br>
 Range: 0.001...10, default: 0.7, step 0.001
 
@@ -40,7 +40,7 @@ Range: 0...10, default: 3, step 0.01
 ***T*** - thermostat correction.<br>
 Range: 0...10, default: 2, step 0.01
 
-### Instructions for fit coefficients:
+### Fit coefficients
 **Tip.** I created a [table in Excel](/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
 
 1. Set the ***K*** and ***T*** coefficients to 0.
