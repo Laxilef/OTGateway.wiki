@@ -22,3 +22,7 @@
 | Sensor | Tested | Where buy |
 | --- | --- | --- |
 | DS18B20 | Yes | Aliexpress |
+| DS1822 | No | ? |
+| DS1820 | No | ? |
+| MAX31820 | No | ? |
+| MAX31850 | No | ? |
