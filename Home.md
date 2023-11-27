@@ -11,7 +11,7 @@
 After connecting to your wifi network, you can go to the setup page at the address that ESP8266 received.
 The OTGateway device will be automatically added to homeassistant if MQTT server ip, login and password are correct.
 
-## HomeAsssistant settings
+# HomeAsssistant settings
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br><br>
 The temperature inside the house can be set [using simple automation](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/set_boiler_indoor_temp.yaml):<br>
@@ -25,10 +25,10 @@ If your boiler does not support the installation of an outdoor temperature senso
 
 After these settings, you can enable the "Equitherm" and/or "PID" modes and configure them as described below.
 
-## Equitherm mode
+# Equitherm mode
 Weather-compensated temperature control maintains a comfortable set temperature in the house. The algorithm requires temperature sensors in the house and outside.<br> Instead of an outdoor sensor, you can use the weather forecast and automation for HA.
 
-#### Ratios:
+### Ratios:
 ***N*** - heating curve coefficient. The coefficient is selected individually, depending on the insulation of the room, the heated area, etc.<br>
 Range: 0.001...10, default: 0.7, step 0.001
 
@@ -40,7 +40,7 @@ Range: 0...10, default: 3, step 0.01
 ***T*** - thermostat correction.<br>
 Range: 0...10, default: 2, step 0.01
 
-#### Instructions for fit coefficients:
+### Instructions for fit coefficients:
 **Tip.** I created a [table in Excel](/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
 
 1. Set the ***K*** and ***T*** coefficients to 0.
@@ -56,7 +56,7 @@ For example. Set temperature: 23 degrees; temperature in the house: 20 degrees. 
 
 Read more about the algorithm [here](https://wdn.su/blog/1154).
 
-## PID mode
+# PID mode
 See [Wikipedia](https://en.wikipedia.org/wiki/PID_controller).
 ![PID example](https://upload.wikimedia.org/wikipedia/commons/3/33/PID_Compensation_Animated.gif)
 
