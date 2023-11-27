@@ -1,0 +1,24 @@
+# Boards
+| Board | Recommended GPIOs | Where buy |
+| --- | --- | --- |
+| Wemos D1 mini pro | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
+| Wemos D1 mini | As for Wemos D1 mini pro | Aliexpress |
+
+# Boilers
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| BAXI ECO Nova | default | default | Pressure sensor not supported, modulation level not stable |
+| BAXI Ampera | 4 | Modulation sync with heating = on | Pressure sensor not supported, only heating (DHW not tested) |
+| [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | default | default | - |
+| [Baxi Nuvola DUO-TEC HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
+| [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Pressure sensor not supported |
+| [Ferroli DOMIcompact C 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765310058)<br><sub>Board: MF08FA</sub> | 211 | default | Pressure sensor not supported |
+| [Thermet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
+| [BAXI LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
+| ITALTHERM TIME MAX 30F | default | Opentherm summer/winter mode = on| Pressure sensor not supported |
+| [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
+
+# Temperature sensors
+| Sensor | Tested | Where buy |
+| --- | --- | --- |
+| DS18B20 | Yes | Aliexpress |
