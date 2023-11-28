@@ -19,12 +19,12 @@ Some boilers have the ability to connect inside and outside temperature sensors.
 * Indoor temperature source: Boiler
 * Outdoor temperature source: Boiler
 
-After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via Opentherm and you need to use an external sensor or report the temperature from the home assistant using automation.
+After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via OpenTherm and you need to use an external sensor or report the temperature from the home assistant using automation.
 
 ## External temperature sensors
 The highest accuracy of readings is when using external temperature sensors. I prefer to use DS18B20, but you can use any [compatible sensor](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). These sensors must be connected directly to the ESP GPIO. Some OT adapters already have connectors to connect them.<br>
 After physically connecting the sensors, you need to set the GPIO numbers in the controller settings.<br>
-To do this, you need to go to the “Setup” page (where you set the GPIO OT) and change the parameters:<br>
+To do this, you need to go to the "Setup" page (where you set the GPIO OT) and change the parameters:<br>
 * Outdoor sensor GPIO
 * Indoor sensor GPIO
 
@@ -68,7 +68,7 @@ There is a simple automation that takes the temperature from Home Assistant [wea
 Before creating automation you must set the following settings:<br>
 * Outdoor temperature source: Manual<br>
 
-After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
+After that, you can create automation. The automation code can be [copied from here](/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
 ```yaml
   # The source weather from which we take the temperature
   source_entity: "weather.home"
@@ -77,6 +77,15 @@ After that, you can create automation. The automation code can be [copied from h
   # If the prefix has not changed, then you do not need to change it
   target_entity: "number.opentherm_outdoor_temp"
 ```
+
+## DHW meter
+Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you need to activate the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
+
+Now we can [create a sensor](/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.<br>
+**P.S.** After changing the Home Assistant configuration, you must restart HA.<br>
+
+Once the sensor appears in your Home Assistant, you can add it to your Energy dashboard and monitor your hot water consumption:<br>
+<img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
 
 # Equitherm mode
 Weather-compensated temperature control maintains a comfortable set temperature in the house. The algorithm requires temperature sensors in the house and outside.<br> Instead of an outdoor sensor, you can use the weather forecast and automation for HA.
