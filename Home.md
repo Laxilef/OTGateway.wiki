@@ -84,7 +84,7 @@ Some boilers have a water flow rate sensor and report this value via OpenTherm. 
 Now we can [create a sensor](/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.<br>
 **P.S.** After changing the Home Assistant configuration, you must restart HA.<br>
 
-Once the sensor appears in your Home Assistant, you can add it to your Energy dashboard and monitor your hot water consumption:<br>
+Once the sensor appears in your Home Assistant, you can add it to your [Energy dashboard](https://www.home-assistant.io/docs/energy/) and monitor your hot water consumption:<br>
 <img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
 
 # Equitherm mode
