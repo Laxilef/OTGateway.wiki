@@ -68,7 +68,7 @@ There is a simple automation that takes the temperature from Home Assistant [wea
 Before creating automation you must set the following settings:<br>
 * Outdoor temperature source: Manual<br>
 
-After that, you can create automation. The automation code can be [copied from here](/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
+After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
 ```yaml
   # The source weather from which we take the temperature
   source_entity: "weather.home"
@@ -79,9 +79,9 @@ After that, you can create automation. The automation code can be [copied from h
 ```
 
 ## DHW meter
-Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you need to activate the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
+Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you [need to activate](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
 
-Now we can [create a sensor](/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.<br>
+Now we can [create a sensor](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.<br>
 **P.S.** After changing the Home Assistant configuration, you must restart HA.<br>
 
 Once the sensor appears in your Home Assistant, you can add it to your [Energy dashboard](https://www.home-assistant.io/docs/energy/) and monitor your hot water consumption:<br>
