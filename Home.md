@@ -1,3 +1,4 @@
+# Quick Start
 1. Download the latest firmware from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself) and flash your ESP8266 board using the [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) or other software.
 2. Connect to *OpenTherm Gateway* hotspot, password: otgateway123456
 3. Open configuration page in browser: 192.168.4.1
