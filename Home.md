@@ -13,17 +13,53 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 
 # HomeAsssistant settings
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
-To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br><br>
-The temperature inside the house can be set [using simple automation](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/set_boiler_indoor_temp.yaml):<br>
-**sensor.livingroom_temperature** - temperature sensor inside the house.<br>
-**number.opentherm_indoor_temp** - an entity that stores the temperature value inside the house. The default does not need to be changed.
+To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
+Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings:<br>
+* Indoor temperature source: Boiler<br>
+* Outdoor temperature source: Boiler<br>
 
-If your boiler does not support the installation of an outdoor temperature sensor or does not provide this value via the opentherm protocol, then you can use an external sensor or [use simple automation](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/set_boiler_outdoor_temp.yaml):<br>
-**weather.home** - [weather entity](https://www.home-assistant.io/integrations/weather/). It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
-**number.opentherm_outdoor_temp** - an entity that stores the temperature value outside the house. The default does not need to be changed.
+After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via Opentherm and you need to use an external sensor or report the temperature from the home assistant using automation.
 
-After these settings, you can enable the "Equitherm" and/or "PID" modes and configure them as described below.
+## Reporting indoor/outdoor temperature from any Home Assistant sensor
+There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller. How to create automation in HA you can [read here](https://www.home-assistant.io/getting-started/automation/).<br>
+
+Before creating automation you must set the following settings:<br>
+* Indoor temperature source: Manual<br>
+
+After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_temp_to_controller.yaml). Before saving, you need to change the entity IDs:
+```yaml
+  # The source sensor from which we take the temperature
+  source_entity: "sensor.livingroom_temperature"
+
+  # Target entity number where we set the temperature
+  # To report indoor temperature: number.opentherm_indoor_temp
+  # To report outdoor temperature: number.opentherm_outdoor_temp
+  target_entity: "number.opentherm_indoor_temp"
+```
+
+***
+
+The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
+
+But don't forget to set the following settings:<br>
+* Outdoor temperature source: Manual<br>
+
+## Reporting outdoor temperature from Home Assistant weather integration
+There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
+
+Before creating automation you must set the following settings:<br>
+* Outdoor temperature source: Manual<br>
+
+After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
+```yaml
+  # The source weather from which we take the temperature
+  source_entity: "weather.home"
+
+  # Target entity number where we set the temperature
+  # If the prefix has not changed, then you do not need to change it
+  target_entity: "number.opentherm_outdoor_temp"
+```
 
 # Equitherm mode
 Weather-compensated temperature control maintains a comfortable set temperature in the house. The algorithm requires temperature sensors in the house and outside.<br> Instead of an outdoor sensor, you can use the weather forecast and automation for HA.
