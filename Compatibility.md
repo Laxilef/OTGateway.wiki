@@ -1,8 +1,13 @@
 # Boards
 | Board | Recommended GPIOs | Where buy |
 | --- | --- | --- |
-| Wemos D1 mini pro | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
-| Wemos D1 mini | As for Wemos D1 mini pro | Aliexpress |
+| Wemos D1 mini<br>Wemos D1 mini pro<br>Wemos D1 mini lite | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
+| Wemos S2 mini | OT IN: 33<br>OT OUT: 35<br>Outdoor sensor: 9<br>Outdoor sensor: 7 | Aliexpress |
+| Wemos S3 mini | OT IN: 35<br>OT OUT: 36<br>Outdoor sensor: 13<br>Outdoor sensor: 12 | Aliexpress |
+| Wemos C3 mini | OT IN: 8<br>OT OUT: 10<br>Outdoor sensor: 0<br>Outdoor sensor: 1 | Aliexpress |
+| Wemos D1 mini 32 | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 18 | Aliexpress |
+| NodeMCU 32S | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 13 | Aliexpress |
+
 
 # Boilers
 | Boiler | Master Member ID | Required settings | Notes |
