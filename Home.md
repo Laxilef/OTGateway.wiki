@@ -87,6 +87,14 @@ Now we can [create a sensor](https://github.com/Laxilef/OTGateway/blob/master/as
 Once the sensor appears in your Home Assistant, you can add it to your [Energy dashboard](https://www.home-assistant.io/docs/energy/) and monitor your hot water consumption:<br>
 <img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
 
+## Advanced Settings
+Some entities are [not activated](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) by default to avoid confusion for new users. These entities can be useful for flexible configuration, some of them are:
+* **Outdoor sensor offset** - allows you to set a correction for the outdoor temperature sensor.
+* **Indoor sensor offset** - allows you to set a correction for the indoor temperature sensor.
+* **Heating min temp** - minimum possible temperature of the heat carrier.
+* **Heating max temp** - maximum possible temperature of the heat carrier.
+* **Max modulation** - maximum possible modulation level. Can be used to reduce the burner startup frequency.
+
 # Equitherm mode
 Weather-compensated temperature control maintains a comfortable set temperature in the house. The algorithm requires temperature sensors in the house and outside.<br> Instead of an outdoor sensor, you can use the weather forecast and automation for HA.
 
