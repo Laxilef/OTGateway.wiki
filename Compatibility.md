@@ -13,7 +13,7 @@
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | - |
 
-***
+
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
@@ -27,7 +27,7 @@
 | Wemos D1 mini 32 | ESP32-? | 4MB | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 18 | Aliexpress |
 | NodeMCU 32S | ESP32-? | 4MB | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 13 | Aliexpress |
 
-***
+
 
 # Temperature sensors
 | Sensor | Tested | Where buy |
