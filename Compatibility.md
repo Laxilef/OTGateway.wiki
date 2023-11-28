@@ -11,7 +11,7 @@
 | [BAXI LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | ITALTHERM TIME MAX 30F | default | Opentherm summer/winter mode = on| Pressure sensor not supported |
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
-| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | - |
+| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | Pressure sensor not supported<br>DHW flow rate sensor not supported |
 
 
 
