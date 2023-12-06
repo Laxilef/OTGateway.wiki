@@ -1,6 +1,7 @@
 # Adapters on sale
 - [Ihor Melnyk OpenTherm Adapter](http://ihormelnyk.com/opentherm_adapter)
 - [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)
+- [Smart Therm](https://www.umkikit.ru/index.php?route=product/product&product_id=103)
 - And others. It's just that the adapter must implement [the schema](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png)
 
 # DIY
@@ -23,7 +24,10 @@ Some components can be replaced with similar ones (for example use a fuse and le
 ## Connection
 Wire from the OpenTherm interface from the boiler сonnect to the **OT** connector, polarity does not matter. The wire must be shielded. For example, shielded twisted pair.<br>
 The outdoor temperature sensor must be connected to the **TEMP1** connector, the indoor temperature sensor must be connected to the **TEMP2** connector.<br>
-The power supply for the sensors must be connected to the **3.3V** connector **(NOT 5V!)**, GND to **GND**.
+The power supply for the sensors must be connected to the **3.3V** connector, GND to **GND**.
+
+> [!CAUTION]
+> Do not connect the sensor power to **5V**, this may damage the ESP board.
 
 ## Leds on board
 | LED | States |
