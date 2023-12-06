@@ -34,8 +34,8 @@ And save the settings. Next, you need to change the device settings in the Home 
 
 After this you can check the sensors. To do this, look at the values of the "Indoor temperature" and "Outdoor temperature" sensors.
 
-*** 
-Of course you can combine temperature sources. For example, you can take the outside temperature from an external DS18B20 sensor, and the inside temperature [from a Zigbee sensor using automation](#reporting-indooroutdoor-temperature-from-any-home-assistant-sensor).
+> [!TIP]
+> Of course you can combine temperature sources. For example, you can take the outside temperature from an external DS18B20 sensor, and the inside temperature [from a Zigbee sensor using automation](#reporting-indooroutdoor-temperature-from-any-home-assistant-sensor).
 
 
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
@@ -55,12 +55,10 @@ After that, you can create automation. The automation code can be [copied from h
   target_entity: "number.opentherm_indoor_temp"
 ```
 
-***
-
-The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
-
-But don't forget to set the following settings:<br>
-* Outdoor temperature source: Manual<br>
+> [!TIP]
+> The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
+> But don't forget to set the following settings:<br>
+> * Outdoor temperature source: Manual<br>
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
@@ -81,8 +79,9 @@ After that, you can create automation. The automation code can be [copied from h
 ## DHW meter
 Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you [need to activate](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
 
-Now we can [create a sensor](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.<br>
-**P.S.** After changing the Home Assistant configuration, you must restart HA.<br>
+Now we can [create a sensor](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.
+> [!NOTE]
+> After changing the Home Assistant configuration, you must restart HA.<br>
 
 Once the sensor appears in your Home Assistant, you can add it to your [Energy dashboard](https://www.home-assistant.io/docs/energy/) and monitor your hot water consumption:<br>
 <img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
@@ -111,7 +110,8 @@ Range: 0...10, default: 3, step 0.01
 Range: 0...10, default: 2, step 0.01
 
 ### Fit coefficients
-**Tip.** I created a [table in Excel](/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
+> [!TIP]
+> I created a [table in Excel](/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
 
 1. Set the ***K*** and ***T*** coefficients to 0.
 2. The first thing you need to do is to fit the curve (***N*** coefficient). If your home has low heat loss, then start with 0.5. Otherwise start at 0.7. When the temperature inside the house stops changing, increase or decrease the coefficient value in increments of 0.1 to select the optimal curve.<br>
