@@ -1,36 +1,36 @@
 # Quick Start
-1. Download the latest firmware from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself) and flash your ESP8266 board using the [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) or other software.
-2. Connect to *OpenTherm Gateway* hotspot, password: otgateway123456
-3. Open configuration page in browser: 192.168.4.1
+1. Download the latest firmware from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself) and flash your ESP board using the [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) or other software.
+2. Connect to ``OpenTherm Gateway`` hotspot, password: ``otgateway123456``
+3. Open configuration page in browser: ``192.168.4.1``
 4. Set up a connection to your wifi network
 5. Set up a connection to your MQTT server: ip, port, user, password
-6. Set up a **Opentherm GPIO IN** & **Opentherm GPIO OUT**. No change for my board. Typically used **IN** = 4, **OUT** = 5
-7. Set up a **Outdoor sensor GPIO** & **Indoor sensor GPIO**. No change for my board.
-8. if necessary, set up a the Master Member ID
+6. Set up a ``Opentherm GPIO IN`` and ``Opentherm GPIO OUT``. Typical GPIOs for your board can be see [here](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards).
+7. Set up a ``Outdoor sensor GPIO`` and ``Indoor sensor GPIO``.
+8. if necessary, set up a the ``Opentherm Master Member ID``
 
-After connecting to your wifi network, you can go to the setup page at the address that ESP8266 received.
+After connecting to your wifi network, you can go to the setup page at the address that ESP received.
 The OTGateway device will be automatically added to homeassistant if MQTT server ip, login and password are correct.
 
 # HomeAsssistant settings
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
-Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings:<br>
-* Indoor temperature source: Boiler
-* Outdoor temperature source: Boiler
+Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings:
+* ``Indoor temperature source: Boiler``
+* ``Outdoor temperature source: Boiler``
 
 After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via OpenTherm and you need to use an external sensor or report the temperature from the home assistant using automation.
 
 ## External temperature sensors
 The highest accuracy of readings is when using external temperature sensors. I prefer to use DS18B20, but you can use any [compatible sensor](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). These sensors must be connected directly to the ESP GPIO. Some OT adapters already have connectors to connect them.<br>
 After physically connecting the sensors, you need to set the GPIO numbers in the controller settings.<br>
-To do this, you need to go to the "Setup" page (where you set the GPIO OT) and change the parameters:<br>
-* Outdoor sensor GPIO
-* Indoor sensor GPIO
+To do this, you need to go to the "Setup" page (where you set the GPIO OT) and change the parameters:
+* ``Outdoor sensor GPIO``
+* ``Indoor sensor GPIO``
 
 And save the settings. Next, you need to change the device settings in the Home Assistant:
-* Indoor temperature source: External
-* Outdoor temperature source: External
+* ``Indoor temperature source: External``
+* ``Outdoor temperature source: External``
 
 After this you can check the sensors. To do this, look at the values of the "Indoor temperature" and "Outdoor temperature" sensors.
 
@@ -42,7 +42,7 @@ After this you can check the sensors. To do this, look at the values of the "Ind
 There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller. How to create automation in HA you can [read here](https://www.home-assistant.io/getting-started/automation/).<br>
 
 Before creating automation you must set the following settings:<br>
-* Indoor temperature source: Manual
+``Indoor temperature source: Manual``
 
 After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_temp_to_controller.yaml). Before saving, you need to change the entity IDs:
 ```yaml
@@ -58,13 +58,13 @@ After that, you can create automation. The automation code can be [copied from h
 > [!TIP]
 > The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
 > But don't forget to set the following settings:<br>
-> * Outdoor temperature source: Manual<br>
+> ``Outdoor temperature source: Manual``
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
 
 Before creating automation you must set the following settings:<br>
-* Outdoor temperature source: Manual<br>
+``Outdoor temperature source: Manual``
 
 After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
 ```yaml
