@@ -16,6 +16,7 @@
 | [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | default | default | - |
 | [BAXI EcoFour 24F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
+| [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
 
 
 # Boards
