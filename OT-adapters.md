@@ -19,6 +19,7 @@ Some components can be replaced with similar ones (for example use a fuse and le
 ## Files for production
 - [Schematic](/Laxilef/OTGateway/blob/master/assets/Schematic.pdf)
 - [BOM](/Laxilef/OTGateway/blob/master/assets/BOM.xlsx)
+- [CPL](/Laxilef/OTGateway/blob/master/assets/CPL.csv)
 - [Gerber](/Laxilef/OTGateway/blob/master/assets/gerber.zip)
 
 ## Connection
