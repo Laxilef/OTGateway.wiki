@@ -33,23 +33,19 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
-Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings: * ``Indoor temperature source: Boiler``
-* ``Outdoor temperature source: Boiler``
+Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you need to go to **Settings** page, in the **Outdoor sensor settings** and **Indoor sensor settings** sections change the parameters:
+* ``Source type: Boiler``
 
 After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via OpenTherm and you need to use an external sensor or report the temperature from the home assistant using automation.
 
 ## External temperature sensors
 The highest accuracy of readings is when using external temperature sensors. I prefer to use DS18B20, but you can use any [compatible sensor](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). These sensors must be connected directly to the ESP GPIO. Some OT adapters already have connectors to connect them.<br>
 After physically connecting the sensors, you need to set the GPIO numbers in the controller settings.<br>
-To do this, you need to go to the "Setup" page (where you set the GPIO OT) and change the parameters:
-* ``Outdoor sensor GPIO``
-* ``Indoor sensor GPIO``
+To do this, you need to go to **Settings** page, in the **Outdoor sensor settings** and **Indoor sensor settings** sections change the parameters:
+* ``GPIO``
+* ``Source type: External``
 
-And save the settings. Next, you need to change the device settings in the Home Assistant:
-* ``Indoor temperature source: External``
-* ``Outdoor temperature source: External``
-
-After this you can check the sensors. To do this, look at the values of the "Indoor temperature" and "Outdoor temperature" sensors.
+And save the settings. After this you can check the sensors. To do this, look at the values of the "Indoor temperature" and "Outdoor temperature" sensors.
 
 > [!TIP]
 > Of course you can combine temperature sources. For example, you can take the outside temperature from an external DS18B20 sensor, and the inside temperature [from a Zigbee sensor using automation](#reporting-indooroutdoor-temperature-from-any-home-assistant-sensor).
@@ -58,10 +54,10 @@ After this you can check the sensors. To do this, look at the values of the "Ind
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
 There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller. How to create automation in HA you can [read here](https://www.home-assistant.io/getting-started/automation/).<br>
 
-Before creating automation you must set the following settings:<br>
-``Indoor temperature source: Manual``
+Before creating automation you need to go to **Settings** page, in the **Indoor sensor settings** sections change the parameters:
+* ``Source type: Manual``
 
-After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_temp_to_controller.yaml). Before saving, you need to change the entity IDs:
+And save the settings. After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_temp_to_controller.yaml). Before saving, you need to change the entity IDs:
 ```yaml
   # The source sensor from which we take the temperature
   source_entity: "sensor.livingroom_temperature"
@@ -74,14 +70,14 @@ After that, you can create automation. The automation code can be [copied from h
 
 > [!TIP]
 > The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
-> But don't forget to set the following settings:<br>
-> ``Outdoor temperature source: Manual``
+> But don't forget to change the parameters on the **Settings** page in the **External sensor settings** section:<br>
+> * ``Source type: Manual``
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
 
-Before creating automation you must set the following settings:<br>
-``Outdoor temperature source: Manual``
+Before creating automation you need to go to **Settings** page, in the **Outdoor sensor settings** sections change the parameters:
+* ``Source type: Manual``
 
 After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
 ```yaml
@@ -105,8 +101,6 @@ Once the sensor appears in your Home Assistant, you can add it to your [Energy d
 
 ## Advanced Settings
 Some entities are [not activated](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) by default to avoid confusion for new users. These entities can be useful for flexible configuration, some of them are:
-* **Outdoor sensor offset** - allows you to set a correction for the outdoor temperature sensor.
-* **Indoor sensor offset** - allows you to set a correction for the indoor temperature sensor.
 * **Heating min temp** - minimum possible temperature of the heat carrier.
 * **Heating max temp** - maximum possible temperature of the heat carrier.
 * **Max modulation** - maximum possible modulation level. Can be used to reduce the burner startup frequency.
