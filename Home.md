@@ -1,5 +1,5 @@
 # Quick Start
-1. Download the latest firmware from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself) and flash your ESP board using the [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) or other software.
+1. Flash firmware [via ESP Flash Download Tool](#flash-firmware-via-esp-flash-download-tool) or PlatformIO
 2. Connect to ``OpenTherm Gateway`` hotspot, password: ``otgateway123456``
 3. Open configuration page in browser: ``192.168.4.1``
 4. Set up a connection to your wifi network
@@ -11,12 +11,29 @@
 After connecting to your wifi network, you can go to the setup page at the address that ESP received.
 The OTGateway device will be automatically added to homeassistant if MQTT server ip, login and password are correct.
 
+# Build firmware
+1. It is recommended to use [PlatformIO](https://platformio.org): all necessary dependencies and libraries will be downloaded and installed automatically.
+2. After installing PlatformIO, download the repository as a zip archive and open it in your IDE or clone the repository in your IDE.
+3. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
+
+# Flash firmware via ESP Flash Download Tool
+1. Download the latest version [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools)
+2. Download the firmware and filesystem image for your board from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself)
+3. Run _ESP Flash Download Tool_ as administrator
+4. Select the firmware image file, address: `0x0`. **For ESP32 use factory images!**
+5. Select the filesystem image file, address:
+ * **ESP8266**: `0x003`
+ * **ESP32**: `0x8`
+6. Select the COM port to which the board is connected and the speed (BAUD) `921600`
+7. Press ERASE to clear all ESP memory
+8. Press START to upload firmware and file system
+9. Manually restart the ESP
+
 # HomeAsssistant settings
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
-Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings:
-* ``Indoor temperature source: Boiler``
+Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you can use the following settings: * ``Indoor temperature source: Boiler``
 * ``Outdoor temperature source: Boiler``
 
 After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via OpenTherm and you need to use an external sensor or report the temperature from the home assistant using automation.
