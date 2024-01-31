@@ -22,8 +22,8 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 3. Run _ESP Flash Download Tool_ as administrator
 4. Select the firmware image file, address: `0x0`. **For ESP32 use factory images!**
 5. Select the filesystem image file, address:
- * **ESP8266**: `0x003`
- * **ESP32**: `0x37`
+ * **ESP8266**: `0x300000`
+ * **ESP32**: `0x370000`
 6. Select the COM port to which the board is connected and the speed (BAUD) `921600`
 7. Press ERASE to clear all ESP memory
 8. Press START to upload firmware and file system
