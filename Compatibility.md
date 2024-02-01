@@ -17,6 +17,9 @@
 | [BAXI EcoFour 24F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
+| [Baxi Luna 3 Comfort](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | DHW present = on<br>Duplicate heating CH1 to CH2 = on | - |
+| [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
+
 
 
 # Boards
