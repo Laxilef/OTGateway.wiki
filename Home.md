@@ -122,7 +122,7 @@ Range: 0...10, default: 2, step 0.01
 
 ### Fit coefficients
 > [!TIP]
-> I created a [table in Excel](/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
+> I created a [table in Excel](https://github.com/Laxilef/OTGateway/blob/master/assets/equitherm_calc.xlsx) in which you can enter temperature parameters inside and outside the house and select coefficients. On the graph you can see the temperature that the boiler will set.
 
 1. Set the ***K*** and ***T*** coefficients to 0.
 2. The first thing you need to do is to fit the curve (***N*** coefficient). If your home has low heat loss, then start with 0.5. Otherwise start at 0.7. When the temperature inside the house stops changing, increase or decrease the coefficient value in increments of 0.1 to select the optimal curve.<br>
