@@ -13,7 +13,7 @@ To save money, 2 levels are ordered as one board. After manufacturing, the board
 Some components can be replaced with similar ones (for example use a fuse and led with legs). Some SMD components (for example optocouplers) can be replaced with similar SOT components.<br>Most of the components can be purchased inexpensively on Aliexpress, the rest in your local stores.
 
 > [!IMPORTANT]
-> On boards version 1.3 and lower, the GPIO opetherm IN and OUT are mixed up. In the settings they need to be swapped.
+> On boards version 1.3 and lower, the GPIO opentherm IN and OUT are mixed up. In the settings they need to be swapped.
 > For example, if the documentation says that IN=4 and OUT=5, then you need to set IN=5 and OUT=4
 
 ## Files for production
