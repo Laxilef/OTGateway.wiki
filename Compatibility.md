@@ -17,11 +17,12 @@
 | [BAXI EcoFour 24F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
-| [Baxi Luna 3 Comfort](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | DHW present = on<br>Duplicate heating CH1 to CH2 = on | - |
+| [Baxi Luna 3 Comfort](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | DHW present = on<br>Duplicate DHW to CH2 = on | - |
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
 | [Nova Florida Delfis CTFS 24](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) | default | default | - |
 | [Buderus U072](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) | default | default | - |
 | [FERROLI ATLAS D 30 UNIT](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
+| [Baxi ECO Life 1.24F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
 
 
 # Boards
