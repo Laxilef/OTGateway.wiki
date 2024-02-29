@@ -23,6 +23,7 @@
 | [Buderus U072](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) | default | default | - |
 | [FERROLI ATLAS D 30 UNIT](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
 | [Baxi ECO Life 1.24F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
+| [Bosch wbn 6000-24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | - |
 
 
 # Boards
