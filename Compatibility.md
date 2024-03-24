@@ -25,6 +25,7 @@
 | [Baxi ECO Life 1.24F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
 | [Bosch wbn 6000-24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | - |
 | [Baxi Eco 4S](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) | default | default | DHW flow rate not supported |
+| [Ferroli DivaTech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-20134265923) | default | default | - |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 
 
