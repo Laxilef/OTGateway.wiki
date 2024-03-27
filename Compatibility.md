@@ -9,7 +9,7 @@
 | [Ferroli DOMIcompact C 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765310058)<br><sub>Board: MF08FA</sub> | 211 | default | Pressure sensor not supported |
 | [Thermet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
 | [BAXI LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
-| ITALTHERM TIME MAX 30F | default | Opentherm summer/winter mode = on| Pressure sensor not supported |
+| ITALTHERM TIME MAX 30F | default | Summer/winter mode = on | Pressure sensor not supported |
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
 | [BAXI duotec 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | Pressure sensor not supported<br>DHW flow rate sensor not supported |
@@ -27,7 +27,7 @@
 | [Baxi Eco 4S](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) | default | default | DHW flow rate not supported |
 | [Ferroli DivaTech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-20134265923) | default | default | - |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
-
+| Ferroli Divatech D C24 | default | Summer/winter mode = on | Modulation level not supported |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
