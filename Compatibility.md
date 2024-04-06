@@ -27,6 +27,7 @@
 | [Baxi Eco 4S](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) | default | default | DHW flow rate not supported |
 | [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | Summer/winter mode = on | Modulation level not supported |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
+| [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | Get min/max temp from boiler = off | - |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
