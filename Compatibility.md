@@ -41,14 +41,14 @@
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
 | --- | --- | --- | --- | --- |
-| [Wemos D1 mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) | ESP-8266EX | 4MB | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
-| Wemos D1 mini pro | ESP-8266EX | 16MB | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
-| [Wemos D1 mini lite](https://www.wemos.cc/en/latest/d1/d1_mini_lite.html) | ESP-8285 | 1MB | OT IN: 4<br>OT OUT: 5<br>Outdoor sensor: 12<br>Outdoor sensor: 14 | Aliexpress |
-| [Wemos S2 mini](https://www.wemos.cc/en/latest/s2/s2_mini.html) | ESP32-S2FN4R2 | 4MB | OT IN: 33<br>OT OUT: 35<br>Outdoor sensor: 9<br>Outdoor sensor: 7 | Aliexpress |
-| [Wemos S3 mini](https://www.wemos.cc/en/latest/s3/s3_mini.html) | ESP32-S3FH4R2 | 4MB | OT IN: 35<br>OT OUT: 36<br>Outdoor sensor: 13<br>Outdoor sensor: 12 | Aliexpress |
-| [Wemos C3 mini](https://www.wemos.cc/en/latest/c3/c3_mini.html) | ESP32-C3FH4 | 4MB | OT IN: 8<br>OT OUT: 10<br>Outdoor sensor: 0<br>Outdoor sensor: 1 | Aliexpress |
-| Wemos D1 mini 32 | ESP32-? | 4MB | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 18 | Aliexpress |
-| NodeMCU 32S | ESP32-? | 4MB | OT IN: 21<br>OT OUT: 22<br>Outdoor sensor: 12<br>Outdoor sensor: 13 | Aliexpress |
+| [Wemos D1 mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) | ESP-8266EX | 4MB | Status LED: 13<br>OT In: 4<br>OT Out: 5<br>OT RX LED: 15<br>Outdoor sensor: 12<br>Indoor sensor: 14 | Aliexpress |
+| Wemos D1 mini pro | ESP-8266EX | 16MB | Status LED: 13<br>OT In: 4<br>OT Out: 5<br>OT RX LED: 15<br>Outdoor sensor: 12<br>Indoor sensor: 14 | Aliexpress |
+| [Wemos D1 mini lite](https://www.wemos.cc/en/latest/d1/d1_mini_lite.html) | ESP-8285 | 1MB | Status LED: 13<br>OT In: 4<br>OT Out: 5<br>OT RX LED: 15<br>Outdoor sensor: 12<br>Indoor sensor: 14 | Aliexpress |
+| [Wemos S2 mini](https://www.wemos.cc/en/latest/s2/s2_mini.html) | ESP32-S2FN4R2 | 4MB | Status LED: 11<br>OT In: 33<br>OT Out: 35<br>OT RX LED: 12<br>Outdoor sensor: 9<br>Indoor sensor: 7 | Aliexpress |
+| [Wemos S3 mini](https://www.wemos.cc/en/latest/s3/s3_mini.html) | ESP32-S3FH4R2 | 4MB | Status LED: 11<br>OT In: 35<br>OT Out: 36<br>OT RX LED: 10<br>Outdoor sensor: 13<br>Indoor sensor: 12 | Aliexpress |
+| [Wemos C3 mini](https://www.wemos.cc/en/latest/c3/c3_mini.html) | ESP32-C3FH4 | 4MB | Status LED: 4<br>OT In: 8<br>OT Out: 10<br>OT RX LED: 5<br>Outdoor sensor: 0<br>Indoor sensor: 1 | Aliexpress |
+| Wemos D1 mini 32 | ESP32-? | 4MB | Status LED: 2<br>OT In: 21<br>OT Out: 22<br>OT RX LED: 19<br>Outdoor sensor: 12<br>Indoor sensor: 18 | Aliexpress |
+| NodeMCU 32S | ESP32-? | 4MB | Status LED: 2<br>OT In: 21<br>OT Out: 22<br>OT RX LED: 19<br>Outdoor sensor: 12<br>Indoor sensor: 13 | Aliexpress |
 
 
 
