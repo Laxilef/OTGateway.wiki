@@ -11,6 +11,7 @@
 | [Baxi LUNA-3 COMFORT](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | DHW present = on<br>Duplicate DHW to CH2 = on | - |
 | [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
 | [Baxi ECO-4s](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) | default | default | DHW flow rate not supported |
+| [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
 
 ## Ferroli
 | Boiler | Master Member ID | Required settings | Notes |
