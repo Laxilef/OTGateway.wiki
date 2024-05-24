@@ -38,6 +38,7 @@
 | [Bosch wbn 6000-24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | - |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | Get min/max temp from boiler = off | - |
+| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
