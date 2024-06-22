@@ -26,7 +26,7 @@
 | --- | --- | --- | --- |
 | [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | default | default | - |
 | [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Pressure sensor not supported |
-| [Thermet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
+| [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
 | ITALTHERM TIME MAX 30F | default | Summer/winter mode = on | Pressure sensor not supported |
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | Pressure sensor not supported<br>DHW flow rate sensor not supported |
@@ -39,6 +39,7 @@
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | Get min/max temp from boiler = off | - |
 | [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
+| [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
