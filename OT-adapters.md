@@ -9,7 +9,7 @@
 # DIY
 <img src="/Laxilef/OTGateway/blob/master/assets/pcb.svg" width="27%" /> <img src="/Laxilef/OTGateway/blob/master/assets/pcb_3d.png" width="30%" /> <img src="/Laxilef/OTGateway/blob/master/assets/after_assembly.png" width="40%" />
 
-Housing for installation on DIN rail - D2MG. Occupies only 2 DIN modules.<br>
+Box for installation on DIN rail - **D2MG**, 2 DIN modules.<br>
 The 220V > 5V power supply is already on the board, so additional power supplies are not needed.<br>
 To save money, 2 levels are ordered as one board. After manufacturing, the boards need to be divided into 2 parts - upper and lower. The boards are inexpensively (5pcs for $2) manufactured at JLCPCB (Remove Order Number = Specify a location).<br><br>
 Some components can be replaced with similar ones (for example use a fuse and led with legs). Some SMD components (for example optocouplers) can be replaced with similar SOT components.<br>Most of the components can be purchased inexpensively on Aliexpress, the rest in your local stores.
