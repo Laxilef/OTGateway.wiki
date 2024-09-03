@@ -29,7 +29,7 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 8. Press START to upload firmware and file system
 9. Manually restart the ESP
 
-# Modes
+# Settings
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
