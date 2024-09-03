@@ -92,9 +92,16 @@ After that, you can create automation. The automation code can be [copied from h
 ## DHW meter
 Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you [need to activate](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
 
-Now we can [create a sensor](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) that will calculate the consumption of hot water.
-> [!NOTE]
-> After changing the Home Assistant configuration, you must restart HA.<br>
+Now we can create a sensor that will calculate the consumption of hot water. It is good practice to use [Home Assistant Packages](https://www.home-assistant.io/docs/configuration/packages/):
+1. Add to your ``configuration.yaml``:
+```yaml
+homeassistant:
+  ...
+  packages: !include_dir_merge_named packages/
+```
+2. Create folders ``packages/dhw_meters`` in the root directory ``/homeassistant``
+3. Create file [dhw_meter.yaml](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) in the directory ``/homeassistant/packages/dhw_meters``
+4. After changing the Home Assistant configuration, you must restart HA.
 
 Once the sensor appears in your Home Assistant, you can add it to your [Energy dashboard](https://www.home-assistant.io/docs/energy/) and monitor your hot water consumption:<br>
 <img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
