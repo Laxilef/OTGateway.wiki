@@ -29,7 +29,7 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 8. Press START to upload firmware and file system
 9. Manually restart the ESP
 
-# HomeAsssistant settings
+# Modes
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
@@ -52,42 +52,35 @@ And save the settings. After this you can check the sensors. To do this, look at
 
 
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
-There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller. How to create automation in HA you can [read here](https://www.home-assistant.io/getting-started/automation/).<br>
+There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller.<br>
 
 Before creating automation you need to go to **Settings** page, in the **Indoor sensor settings** sections change the parameters:
-* ``Source type: Manual``
+* ``Source type: Manual via MQTT/API``
 
-And save the settings. After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_temp_to_controller.yaml). Before saving, you need to change the entity IDs:
-```yaml
-  # The source sensor from which we take the temperature
-  source_entity: "sensor.livingroom_temperature"
+Use Blueprint to import automation into your Home Assistant:<br>
+[![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway.yaml)
+<br>
 
-  # Target entity number where we set the temperature
-  # To report indoor temperature: number.opentherm_indoor_temp
-  # To report outdoor temperature: number.opentherm_outdoor_temp
-  target_entity: "number.opentherm_indoor_temp"
-```
+* **Source entity:** the source sensor from which we take the temperature.
+* **Target entity:** to report indoor temperature: ``number.opentherm_indoor_temp``; to report outdoor temperature: ``number.opentherm_outdoor_temp``.
 
 > [!TIP]
 > The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
 > But don't forget to change the parameters on the **Settings** page in the **External sensor settings** section:<br>
-> * ``Source type: Manual``
+> * ``Source type: Manual via MQTT/API``
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
 
 Before creating automation you need to go to **Settings** page, in the **Outdoor sensor settings** sections change the parameters:
-* ``Source type: Manual``
+* ``Source type: Manual via MQTT/API``
 
-After that, you can create automation. The automation code can be [copied from here](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/report_outdoor_temp_to_controller_from_weather.yaml). Before saving, you need to change the entity IDs:
-```yaml
-  # The source weather from which we take the temperature
-  source_entity: "weather.home"
+Use Blueprint to import automation into your Home Assistant:<br>
+[![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway_from_weather.yaml)
+<br>
 
-  # Target entity number where we set the temperature
-  # If the prefix has not changed, then you do not need to change it
-  target_entity: "number.opentherm_outdoor_temp"
-```
+* **Source entity:** the source weather from which we take the temperature.
+* **Target entity:** target entity number where we set the temperature, usually: ``number.opentherm_outdoor_temp``.
 
 ## DHW meter
 Some boilers have a water flow rate sensor and report this value via OpenTherm. You can check this, to do this you [need to activate](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) the "DHW flow rate" entity. Now when you open a hot water tap, the value of this sensor should change. If the value is non-zero, then your boiler supports this function.
@@ -107,7 +100,6 @@ Once the sensor appears in your Home Assistant, you can add it to your [Energy d
 <img src="/Laxilef/OTGateway/blob/master/assets/dhw_meter.png" width="500em">
 
 ## Advanced Settings
-Some entities are [not activated](https://github.com/Laxilef/OTGateway/wiki/FAQ-&-Troubleshooting#how-can-i-activate-deactivated-sensors-and-settings-in-my-home-assistant) by default to avoid confusion for new users. These entities can be useful for flexible configuration, some of them are:
 * **Heating min temp** - minimum possible temperature of the heat carrier.
 * **Heating max temp** - maximum possible temperature of the heat carrier.
 * **Max modulation** - maximum possible modulation level. Can be used to reduce the burner startup frequency.
