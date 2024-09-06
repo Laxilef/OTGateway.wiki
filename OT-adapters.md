@@ -7,7 +7,7 @@
 - And others. It's just that the adapter must implement [the schema](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png)
 
 # DIY
-<img src="/Laxilef/OTGateway/blob/master/assets/pcb.svg" width="27%" /> <img src="/Laxilef/OTGateway/blob/master/assets/pcb_3d.png" width="30%" /> <img src="/Laxilef/OTGateway/blob/master/assets/after_assembly.png" width="40%" />
+[<img src="/Laxilef/OTGateway/blob/master/assets/3D_PCB.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/3D_PCB.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png)
 
 Box for installation on DIN rail - **D2MG**, 2 DIN modules.<br>
 The 220V > 5V power supply is already on the board, so additional power supplies are not needed.<br>
@@ -19,6 +19,7 @@ Some components can be replaced with similar ones (for example use a fuse and le
 > For example, if the documentation says that IN=4 and OUT=5, then you need to set IN=5 and OUT=4
 
 ## Files for production
+- [Project on oshwlab](https://oshwlab.com/lazydev/otgateway)
 - [Schematic](/Laxilef/OTGateway/blob/master/assets/Schematic.pdf)
 - [BOM](/Laxilef/OTGateway/blob/master/assets/BOM.xlsx)
 - [CPL](/Laxilef/OTGateway/blob/master/assets/CPL.csv)
