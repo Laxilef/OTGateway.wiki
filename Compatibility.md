@@ -41,6 +41,7 @@
 | [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
+| [Ideal Logic C30](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2325381377) | default | default | Set max modulation level not supported<br>Exhaust temp & pressure sensor not supported |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
