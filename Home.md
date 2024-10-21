@@ -13,8 +13,9 @@ The OTGateway device will be automatically added to homeassistant if MQTT server
 
 # Build firmware
 1. It is recommended to use [PlatformIO](https://platformio.org): all necessary dependencies and libraries will be downloaded and installed automatically.
-2. After installing PlatformIO, download the repository as a zip archive and open it in your IDE or clone the repository in your IDE.
-3. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
+2. To build the file system need to [install Node.js](https://nodejs.org/en/download/package-manager) (for GULP)
+3. After installing PlatformIO, download the repository as a zip archive and open it in your IDE or clone the repository in your IDE.
+4. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
 
 # Flash firmware via ESP Flash Download Tool
 1. Download the latest version [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools)
