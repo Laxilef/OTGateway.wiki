@@ -45,6 +45,7 @@
 | [Ferroli Bluehelix Hitech RRT 28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) | default | default | - |
 | [Ideal Vogue Max 32](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/617228/86) | default | default | - |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
+| [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
