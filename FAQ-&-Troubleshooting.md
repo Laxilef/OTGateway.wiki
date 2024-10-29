@@ -21,3 +21,6 @@ This is normal; when connecting OpenTherm devices, the setpoint temperature is u
 
 #### How do I convert the temperature request/response data into a value in °C?
 `(ID_1_request & 0xFFFF) / 256d` = requested target temperature in °C
+
+#### How do I enable the external pump via my Home Assistant?
+You can turn on an external pump by the event of turning on the binary_sensor.opentherm_heating sensor in the home assistant.
