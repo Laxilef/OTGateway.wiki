@@ -21,6 +21,7 @@
 | [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
 | [Ferroli Atlas D Unit 30](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
 | [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | Summer/winter mode = on | Modulation level not supported |
+| [Ferroli Bluehelix Hitech RRT 28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) | default | default | - |
 
 ## Ideal
 | Boiler | Master Member ID | Required settings | Notes |
@@ -28,6 +29,12 @@
 | [Ideal Logic C30](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2325381377) | default | default | Set max modulation level not supported<br>Exhaust temp & pressure sensor not supported |
 | [Ideal Vogue Max 32](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/617228/86) | default | default | - |
 | [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>- Flame<br>- Fault and diagnostic along with codes <br>- Modulation<br>- Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
+
+## Immergas
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
+| [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | Fix for Immergas boilers = on | DHW flow rate sensor not supported |
 
 ## Other
 | Boiler | Master Member ID | Required settings | Notes |
@@ -49,9 +56,7 @@
 | [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
-| [Ferroli Bluehelix Hitech RRT 28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) | default | default | - |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
-| [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
 
 # Boards
 | Board | Chip | Flash | Recommended GPIOs | Where buy |
