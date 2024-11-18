@@ -36,6 +36,13 @@
 | [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
 | [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | Fix for Immergas boilers = on | DHW flow rate sensor not supported |
 
+## Viessmann
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
+| [Viessmann Vitodens 100-W B1HC042](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2477352621) | default | Duplicate DHW to CH2 = on<br>Sync modulation with heating = on | - |
+| [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | default | Summer/winter mode = on<br>Duplicate DHW to CH2 = on<br>Sync modulation with heating = on | - |
+
 ## Other
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
@@ -43,7 +50,6 @@
 | [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Pressure sensor not supported |
 | [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
 | ITALTHERM TIME MAX 30F | default | Summer/winter mode = on | Pressure sensor not supported |
-| [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | Pressure sensor not supported<br>DHW flow rate sensor not supported |
 | [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | default | default | - |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
