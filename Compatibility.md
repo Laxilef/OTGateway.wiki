@@ -13,6 +13,7 @@
 | [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
 | Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | DHW flow rate not supported<br>Set max modulation level not supported |
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
+| [Baxi Slim 1.620 IN] | default | default | Pressure sensor not supported<br>DHW flow rate not supported |
 
 ## Ferroli
 | Boiler | Master Member ID | Required settings | Notes |
