@@ -43,7 +43,7 @@
 | --- | --- | --- | --- |
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
 | [Viessmann Vitodens 100-W B1HC042](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2477352621) | default | Duplicate DHW to CH2 = on<br>Sync modulation with heating = on | - |
-| [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | default | Summer/winter mode = on<br>Summer/winter mode = on | - |
+| [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | default | Summer/winter mode = on<br>Duplicate heating to CH2 = on<br>Sync modulation with heating = on | - |
 
 ## Other
 | Boiler | Master Member ID | Required settings | Notes |
