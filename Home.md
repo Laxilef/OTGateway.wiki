@@ -3,7 +3,7 @@
 2. Connect to ``OpenTherm Gateway`` hotspot, password: ``otgateway123456``
 3. Open configuration page in browser: ``192.168.4.1``
 4. Configure the connection to your WiFi network on the **Network settings** page.
-5. Configure the connection to the OpenTherm bus in the **OpenTherm settings** section on the **Settings** page. Required parameters: ``In GPIO`` and ``Out GPIO``.<br />Typical GPIOs for your board can be see [here](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards).<br />If necessary, set up a the ``Master Member ID``
+5. Configure the connection to the OpenTherm bus in the **OpenTherm settings** section on the **Settings** page. Required parameters: ``In GPIO`` and ``Out GPIO``. If necessary, set up a the ``Master Member ID``.<br />Typical GPIOs for your board can be see [here](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards).<br />
 6. _Optional:_ Configure the indoor and outdoor temperature sensors on the **Sensors settings** page.
 7. _Optional:_ Configure MQTT credentials in the **MQTT settings** section on the **Settings** page. Required for integration with Home Assistant.<br />The OTGateway device will be automatically added to Home Assistant if MQTT credentials are correct.
 
