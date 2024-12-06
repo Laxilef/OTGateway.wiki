@@ -90,11 +90,12 @@
 
 
 # Temperature sensors
-| Sensor | Tested |
-| --- | --- | --- |
-| DS18B20 | Yes |
-| DS1822 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| DS1820 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| MAX31820 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| MAX31850 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| NTC 10k | Yes |
+| Sensor | Connection | Type | Tested |
+| --- | --- | --- | --- |
+| DS18B20 | Wired | Dallas | Yes |
+| DS1822 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| DS1820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| MAX31820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| MAX31850 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| NTC 10k | Wired | Analog | Yes |
+| Xiaomi Mijia (LYWSD03MMC) | Wireless | BLE | Yes |
