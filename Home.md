@@ -2,14 +2,13 @@
 1. Flash firmware [via ESP Flash Download Tool](#flash-firmware-via-esp-flash-download-tool) or PlatformIO
 2. Connect to ``OpenTherm Gateway`` hotspot, password: ``otgateway123456``
 3. Open configuration page in browser: ``192.168.4.1``
-4. Set up a connection to your wifi network
-5. Set up a connection to your MQTT server: ip, port, user, password
-6. Set up a ``Opentherm GPIO IN`` and ``Opentherm GPIO OUT``. Typical GPIOs for your board can be see [here](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards).
-7. Set up a ``Outdoor sensor GPIO`` and ``Indoor sensor GPIO``.
-8. if necessary, set up a the ``Opentherm Master Member ID``
+4. Configure the connection to your WiFi network on the **Network settings** page.
+5. Configure the connection to the OpenTherm bus in the **OpenTherm settings** section on the **Settings** page. Required parameters: ``In GPIO`` and ``Out GPIO``.<br />Typical GPIOs for your board can be see [here](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards).<br />If necessary, set up a the ``Master Member ID``
+6. _Optional:_ Configure the indoor and outdoor temperature sensors on the **Sensors settings** page.
+7. _Optional:_ Configure MQTT credentials in the **MQTT settings** section on the **Settings** page. Required for integration with Home Assistant.<br />The OTGateway device will be automatically added to Home Assistant if MQTT credentials are correct.
 
-After connecting to your wifi network, you can go to the setup page at the address that ESP received.
-The OTGateway device will be automatically added to homeassistant if MQTT server ip, login and password are correct.
+> [!TIP]
+> After connecting to your WiFi network, you can go to the web portal at the IP address that ESP received.<br />
 
 # Build firmware
 1. It is recommended to use [PlatformIO](https://platformio.org): all necessary dependencies and libraries will be downloaded and installed automatically.
