@@ -1,4 +1,9 @@
 # Boilers
+
+> [!IMPORTANT]
+> If your boiler is not on this list, it does **not mean** the project will not work with it.<br />
+> In most cases, the project is compatible with any boilers that support connecting devices via the OpenTherm protocol.
+
 ## Baxi
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
@@ -32,6 +37,9 @@
 | [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>- Flame<br>- Fault and diagnostic along with codes <br>- Modulation<br>- Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
 
 ## Immergas
+> [!NOTE]
+> IMG-BUS from Immergas is an analogue of the OpenTherm protocol with minor changes.
+
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
 | [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
