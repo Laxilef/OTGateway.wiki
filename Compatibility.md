@@ -90,12 +90,11 @@
 
 
 # Temperature sensors
-| Sensor | Tested | Where buy |
+| Sensor | Tested |
 | --- | --- | --- |
-| DS18B20 | Yes | Aliexpress |
-| DS1822 | No | ? |
-| DS1820 | No | ? |
-| MAX31820 | No | ? |
-| MAX31850 | No | ? |
-
-[See more](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage)
+| DS18B20 | Yes |
+| DS1822 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| DS1820 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| MAX31820 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| MAX31850 | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| NTC 10k | Yes |
