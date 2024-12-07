@@ -141,3 +141,9 @@ See [Wikipedia](https://en.wikipedia.org/wiki/PID_controller).
 ![PID example](https://upload.wikimedia.org/wikipedia/commons/3/33/PID_Compensation_Animated.gif)
 
 In Google you can find instructions for tuning the PID controller.
+
+# Logs and debug
+* To display **all** debug messages, you need to change the ``Log level`` to ``VERBOSE`` in section **System settings** on the **Settings** page.
+* You can see debug messages via:
+  * Serial port over USB connection
+  * Telnet (host: ESP IP, default port: ``23``)
