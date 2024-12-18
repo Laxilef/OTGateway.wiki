@@ -20,6 +20,12 @@
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
 | Baxi Slim 1.620 IN | default | default | Pressure sensor not supported<br>DHW flow rate not supported |
 
+## De Dietrich
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
+| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
+
 ## Ferroli
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
@@ -46,6 +52,12 @@
 | [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | Fix for Immergas boilers = on | DHW flow rate sensor not supported |
 | [Immergas Eolo Mythos 24 4 R](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2503912005) | default | Fix for Immergas boilers = on<br>Heating CH2 always enabled = on | - |
 
+## Intergas
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | default | default | - |
+| [Intergas Xtreme 36](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2543886246) | 173 | default | - |
+
 ## Viessmann
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
@@ -61,7 +73,6 @@
 | [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
 | ITALTHERM TIME MAX 30F | default | Summer/winter mode = on | Pressure sensor not supported |
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | Modulation sync with heating = off | Pressure sensor not supported<br>DHW flow rate sensor not supported |
-| [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | default | default | - |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
 | [Nova Florida Delfis CTFS 24](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) | default | default | - |
@@ -69,9 +80,7 @@
 | [Bosch wbn 6000-24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | - |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | Get min/max temp from boiler = off | - |
-| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
-| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
 
 # Boards
