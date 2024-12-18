@@ -8,7 +8,7 @@
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
 | Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Pressure sensor not supported |
-| BAXI LUNA Duo-tec E 24 | default | - | Heating does not switch off with<br />parameter ``P67=02`` in the boiler service menu |
+| BAXI LUNA Duo-tec E 24 | default | default | Heating does not switch off with<br />parameter ``P67=02`` in the boiler service menu |
 | Baxi AMPERA | 4 | Modulation sync with heating = on | Pressure sensor not supported, only heating<br />DHW not tested |
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
