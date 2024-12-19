@@ -23,7 +23,7 @@
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>Heating CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
+| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | Summer/winter mode = on<br>CH2 always enabled = off | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
 | [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
 
 ## Ferroli
@@ -50,7 +50,7 @@
 | --- | --- | --- | --- |
 | [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | Fix for Immergas boilers = on | ? |
 | [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | Fix for Immergas boilers = on | DHW flow rate sensor not supported |
-| [Immergas Eolo Mythos 24 4 R](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2503912005) | default | Fix for Immergas boilers = on<br>Heating CH2 always enabled = on | - |
+| [Immergas Eolo Mythos 24 4 R](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2503912005) | default | Fix for Immergas boilers = on<br>CH2 always enabled = on | - |
 
 ## Intergas
 | Boiler | Master Member ID | Required settings | Notes |
