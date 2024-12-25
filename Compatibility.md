@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Pressure sensor not supported |
 | BAXI LUNA Duo-tec E 24 | default | default | Heating does not switch off with<br />parameter ``P67=02`` in the boiler service menu |
-| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Pressure sensor not supported, only heating<br />DHW not tested |
+| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Pressure sensor not supported<br />Heating return temp sensor not supported<br />DHW not tested |
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
@@ -19,6 +19,7 @@
 | Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | DHW flow rate not supported<br>Set max modulation level not supported |
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
 | Baxi Slim 1.620 IN | default | **Siemens** board: default<br />**Bertelli** board:<br />✅ Heating state as summer/winter mode<br />✅ DHW blocking | Pressure sensor not supported<br>DHW flow rate not supported |
+| [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With ``P67=0``, ``P10=0`` in the boiler service menu |
 
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
@@ -82,6 +83,7 @@
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | ❌ Get min/max temp from boiler | - |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
+| [Nova Florida Delfis CTFS 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | DHW flow rate sensor not supported<br />Heating return temp sensor not supported<br />Pressure sensor not supported |
 
 # Boards
 ### ESP8285
