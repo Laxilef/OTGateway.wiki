@@ -34,7 +34,7 @@
 | [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
 | [Ferroli Atlas D Unit 30](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
 | [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | ✅ Summer/winter mode | Modulation level not supported |
-| [Ferroli Bluehelix Hitech RRT 28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) | default | default | - |
+| Ferroli Bluehelix Hitech RRT [28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) / [24C](https://github.com/Laxilef/OTGateway/issues/114) | default | default | - |
 
 ## Ideal
 | Boiler | Master Member ID | Required settings | Notes |
@@ -83,6 +83,7 @@
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
 | Nova Florida Delfis CTFS 24 [1](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | DHW flow rate sensor not supported<br />Heating return temp sensor not supported<br />Pressure sensor not supported |
+| [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode<br>✅ Sync modulation with heating | - |
 
 # Boards
 ### ESP8285
