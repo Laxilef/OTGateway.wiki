@@ -24,8 +24,9 @@
 ## Beretta
 | Boiler | Master Member ID | Required settings | Notes |
  --- | --- | --- | --- |
-| Beretta MyNute X | default | default | - |
-| Beretta MySmart | default | default | Pressure sensor not supported |
+| Beretta MyNute X 20 R.S.I. | default | ❌ Summer/winter mode | Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
+| Beretta MyNute X 30 R.S.I. | default | ❌ Summer/winter mode | Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
+| Beretta MySmart 20 R.S.I. | default | default | Pressure sensor not supported <br> Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
 
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
