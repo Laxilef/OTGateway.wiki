@@ -21,6 +21,12 @@
 | Baxi Slim 1.620 IN | default | **Siemens** board: default<br />**Bertelli** board:<br />✅ Heating state as summer/winter mode<br />✅ DHW blocking | Pressure sensor not supported<br>DHW flow rate not supported |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With ``P67=0``, ``P10=0`` in the boiler service menu |
 
+## Beretta
+| Boiler | Master Member ID | Required settings | Notes |
+ --- | --- | --- | --- |
+| Beretta MyNute X | default | default | - |
+| Beretta MySmart | default | default | Pressure sensor not supported |
+
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
