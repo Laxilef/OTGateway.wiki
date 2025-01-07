@@ -16,7 +16,18 @@
 3. After installing PlatformIO, download the repository as a zip archive and open it in your IDE or clone the repository in your IDE.
 4. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
 
-# Flash firmware via ESP Flash Download Tool
+# Flashing via Web Flasher
+> [!NOTE]
+> Only Chrome and Chromium based browsers are supported.
+
+1. Open the [Web Flasher page](https://laxilef.github.io/OTGateway/) in a compatible browser
+2. On the page choose the desired firmware **Version** and your **Board**
+3. Connect your ESP via USB/TTL to PC
+4. Press **Connect** and choose COM port with connected ESP
+5. Press **Flash** and wait for completion
+6. Manually restart the ESP
+
+# Flashing via ESP Flash Download Tool
 1. Download the latest version [ESP Flash Download Tool](https://www.espressif.com/en/support/download/other-tools)
 2. Download the firmware and filesystem image for your board from the [releases page](https://github.com/Laxilef/OTGateway/releases) (or compile yourself)
 3. Run _ESP Flash Download Tool_ as administrator
