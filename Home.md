@@ -20,7 +20,7 @@
 > [!NOTE]
 > Only Chrome and Chromium based browsers are supported.
 
-1. Open the [Web Flasher page](https://laxilef.github.io/OTGateway/) in a compatible browser
+1. Open the [Web Flasher page](https://flasher.otgw.app) in a compatible browser
 2. On the page choose the desired firmware **Version** and your **Board**
 3. Connect your ESP via USB/TTL to PC
 4. Press **Connect** and choose COM port with connected ESP
