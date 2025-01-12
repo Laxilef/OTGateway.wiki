@@ -91,6 +91,7 @@
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
 | Nova Florida Delfis CTFS 24 [1](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | DHW flow rate sensor not supported<br />Heating return temp sensor not supported<br />Pressure sensor not supported |
 | [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode<br>✅ Sync modulation with heating | - |
+| [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Boiler does NOT report exhaust temp, return temp, flow rate |
 
 # Boards
 ### ESP8285
