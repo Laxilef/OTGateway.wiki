@@ -44,29 +44,40 @@
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
-Some boilers have the ability to connect inside and outside temperature sensors. If your boiler supports it, you need to go to **Settings** page, in the **Outdoor sensor settings** and **Indoor sensor settings** sections change the parameters:
-* ``Source type: Boiler``
+Some boilers have the ability to connect outdoor temperature sensor. If your boiler supports it, you need to go to the **Sensor Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Opentherm, outdoor temp``.
 
-After this, you need to check the "Outdoor temperature" and "Indoor temperature" sensors. If any of them has a value of 0, then the boiler does not report the temperature via OpenTherm and you need to use an external sensor or report the temperature from the home assistant using automation.
+After that you need to check **Outdoor temp** on **Dashboard** or in Home Assistant. If the value is **not available** then the boiler is not reporting the temperature via OpenTherm and you need to use an external sensor or report the temperature from Home Assistant via automation.
 
 ## External temperature sensors
-The highest accuracy of readings is when using external temperature sensors. I prefer to use DS18B20, but you can use any [compatible sensor](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). These sensors must be connected directly to the ESP GPIO. Some OT adapters already have connectors to connect them.<br>
-After physically connecting the sensors, you need to set the GPIO numbers in the controller settings.<br>
-To do this, you need to go to **Settings** page, in the **Outdoor sensor settings** and **Indoor sensor settings** sections change the parameters:
-* ``GPIO``
-* ``Source type: External``
+The highest accuracy of readings is when using external temperature sensors. I prefer to use DS18B20, but you can use any [compatible sensors](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). These sensors must be connected directly to the ESP. Some OT adapters already have connectors to connect them.<br><br>
+After physically connecting the sensors, you need to configure them. Go to the **Sensors settings** page, open the settings of the configured sensor and change the parameters:
+* ``Purpose``, choose sensor purpose: ``Outdoor temperature`` or ``Indoor temperature``
+* ``Type/source``, choose sensor type: ``NTC sensor`` or ``DALLAS sensor`` or ``BLE sensor``
+* ``GPIO`` for ``NTC sensor`` or ``DALLAS sensor``. For auto detection of DALLAS sensors leave the default value: ``00:00:00:00:00:00:00:00``
+* ``Sensor address`` for ``DALLAS sensor`` or ``BLE sensor``
 
-And save the settings. After this you can check the sensors. To do this, look at the values of the "Indoor temperature" and "Outdoor temperature" sensors.
+And save the settings. After this you can check the sensors on **Dashboard**.
 
 > [!TIP]
-> Of course you can combine temperature sources. For example, you can take the outside temperature from an external DS18B20 sensor, and the inside temperature [from a Zigbee sensor using automation](#reporting-indooroutdoor-temperature-from-any-home-assistant-sensor).
+> Of course you can combine temperature sources. For example, you can take the outdoor temperature from an external [compatible sensors](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors), and the indoor temperature [from a Zigbee sensor using automation](#reporting-indooroutdoor-temperature-from-any-home-assistant-sensor).
 
+> [!TIP]
+> You can add more than one sensor for ``Purpose`` = ``Indoor temperature`` / ``Outdoor temperature``, the final value for heat carrier temperature calculation using **PID** or/and **Equitherm** will be the average of all sensors.
+
+> [!TIP]
+> You can use external sensors for these ``Purpose`` if your boiler does not report these parameters via OpenTherm:
+> * Heating, temperature
+> * Heating, return temperature
+> * DHW, temperature
+> * DHW, return temperature
+> * DHW, exhaust temperature
+> Or the universal ``Purpose`` = ``Temperature`` for anything.
+> **P.S.** This has no benefit, but it can be useful for collecting statistics in Home Assistant.
 
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
 There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller.<br>
 
-Before creating automation you need to go to **Settings** page, in the **Indoor sensor settings** sections change the parameters:
-* ``Source type: Manual via MQTT/API``
+Before creating automation you need go to the **Sensor Settings** page, open the ``Indoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
 
 Use Blueprint to import automation into your Home Assistant:<br>
 [![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway.yaml)
@@ -76,15 +87,13 @@ Use Blueprint to import automation into your Home Assistant:<br>
 * **Target entity:** to report indoor temperature: ``number.opentherm_indoor_temp``; to report outdoor temperature: ``number.opentherm_outdoor_temp``.
 
 > [!TIP]
-> The same code can be used to report the outside temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
-> But don't forget to change the parameters on the **Settings** page in the **External sensor settings** section:<br>
-> * ``Source type: Manual via MQTT/API``
+> The same code can be used to report the outdoor temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
+> But don't forget to set the ``Type/source`` = ``Manual via MQTT/API`` parameter on the **Sensor Settings** page for the ``Outdoor temperature`` sensor.
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
 
-Before creating automation you need to go to **Settings** page, in the **Outdoor sensor settings** sections change the parameters:
-* ``Source type: Manual via MQTT/API``
+Before creating automation you need go to the **Sensor Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
 
 Use Blueprint to import automation into your Home Assistant:<br>
 [![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway_from_weather.yaml)
