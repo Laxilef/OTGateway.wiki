@@ -44,7 +44,7 @@
 By default, the "Equitherm" and "PID" modes are disabled. In this case, the boiler will simply maintain the temperature you set.
 To use "Equitherm" or "PID" modes, the controller needs to know the temperature inside and outside the house.<br>
 
-Some boilers have the ability to connect outdoor temperature sensor. If your boiler supports it, you need to go to the **Sensor Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Opentherm, outdoor temp``.
+Some boilers have the ability to connect outdoor temperature sensor. If your boiler supports it, you need to go to the **Sensors Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Opentherm, outdoor temp``.
 
 After that you need to check **Outdoor temp** on **Dashboard** or in Home Assistant. If the value is **not available** then the boiler is not reporting the temperature via OpenTherm and you need to use an external sensor or report the temperature from Home Assistant via automation.
 
@@ -79,7 +79,7 @@ Or the universal ``Purpose`` = ``Temperature`` for anything.
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
 There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller.<br>
 
-Before creating automation you need go to the **Sensor Settings** page, open the ``Indoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
+Before creating automation you need go to the **Sensors Settings** page, open the ``Indoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
 
 Use Blueprint to import automation into your Home Assistant:<br>
 [![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway.yaml)
@@ -90,12 +90,12 @@ Use Blueprint to import automation into your Home Assistant:<br>
 
 > [!TIP]
 > The same code can be used to report the outdoor temperature. For example, if you have a Zigbee temperature sensor that is installed outside.<br>
-> But don't forget to set the ``Type/source`` = ``Manual via MQTT/API`` parameter on the **Sensor Settings** page for the ``Outdoor temperature`` sensor.
+> But don't forget to set the ``Type/source`` = ``Manual via MQTT/API`` parameter on the **Sensors Settings** page for the ``Outdoor temperature`` sensor.
 
 ## Reporting outdoor temperature from Home Assistant weather integration
 There is a simple automation that takes the temperature from Home Assistant [weather integration](https://www.home-assistant.io/integrations/weather/) and reports it to the controller. It is important that the address of your home is entered correctly in the Home Assistant settings.<br>
 
-Before creating automation you need go to the **Sensor Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
+Before creating automation you need go to the **Sensors Settings** page, open the ``Outdoor temp`` sensor settings and set ``Type/source`` = ``Manual via MQTT/API`` and save the settings.
 
 Use Blueprint to import automation into your Home Assistant:<br>
 [![Import Blueprint](/Laxilef/OTGateway/blob/master/assets/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway_from_weather.yaml)
