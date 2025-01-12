@@ -53,8 +53,8 @@ The highest accuracy of readings is when using external temperature sensors. I p
 After physically connecting the sensors, you need to configure them. Go to the **Sensors settings** page, open the settings of the configured sensor and change the parameters:
 * ``Purpose``, choose sensor purpose: ``Outdoor temperature`` or ``Indoor temperature``
 * ``Type/source``, choose sensor type: ``NTC sensor`` or ``DALLAS sensor`` or ``BLE sensor``
-* ``GPIO`` for ``NTC sensor`` or ``DALLAS sensor``. For auto detection of DALLAS sensors leave the default value: ``00:00:00:00:00:00:00:00``
-* ``Sensor address`` for ``DALLAS sensor`` or ``BLE sensor``
+* ``GPIO`` for ``NTC sensor`` or ``DALLAS sensor``
+* ``Sensor address`` for ``DALLAS sensor`` or ``BLE sensor``.<br>For auto detection of DALLAS sensors leave the default value: ``00:00:00:00:00:00:00:00``
 
 And save the settings. After this you can check the sensors on **Dashboard**.
 
@@ -71,7 +71,9 @@ And save the settings. After this you can check the sensors on **Dashboard**.
 > * DHW, temperature
 > * DHW, return temperature
 > * DHW, exhaust temperature
+> 
 > Or the universal ``Purpose`` = ``Temperature`` for anything.
+> 
 > **P.S.** This has no benefit, but it can be useful for collecting statistics in Home Assistant.
 
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
