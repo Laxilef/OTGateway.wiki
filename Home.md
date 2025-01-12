@@ -64,17 +64,17 @@ And save the settings. After this you can check the sensors on **Dashboard**.
 > [!TIP]
 > You can add more than one sensor for ``Purpose`` = ``Indoor temperature`` / ``Outdoor temperature``, the final value for heat carrier temperature calculation using **PID** or/and **Equitherm** will be the average of all sensors.
 
-> [!TIP]
-> You can use external sensors for these ``Purpose`` if your boiler does not report these parameters via OpenTherm:
-> * Heating, temperature
-> * Heating, return temperature
-> * DHW, temperature
-> * DHW, return temperature
-> * DHW, exhaust temperature
-> 
-> Or the universal ``Purpose`` = ``Temperature`` for anything.
-> 
-> **P.S.** This has no benefit, but it can be useful for collecting statistics in Home Assistant.
+## Other external sensors
+You can use external sensors for these ``Purpose`` if your boiler does not report these parameters via OpenTherm:
+* ``Heating, temperature``
+* ``Heating, return temperature``
+* ``DHW, temperature``
+* ``DHW, return temperature``
+* ``Exhaust temperature``
+ 
+Or the universal ``Purpose`` = ``Temperature`` for anything.
+ 
+**P.S.** This has no benefit, but it can be useful for collecting statistics in Home Assistant and monitoring the work of the boiler.
 
 ## Reporting indoor/outdoor temperature from any Home Assistant sensor
 There is a simple automation that takes the temperature from any temperature sensor (eg Zigbee) and reports it to the controller.<br>
