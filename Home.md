@@ -114,7 +114,7 @@ Now we can create a sensor that will calculate the consumption of hot water. It 
 1. Add to your ``configuration.yaml``:
 ```yaml
 homeassistant:
-  ...
+  # ...
   packages: !include_dir_merge_named packages/
 ```
 2. Create folders ``packages/dhw_meters`` in the root directory ``/homeassistant``
