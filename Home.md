@@ -17,8 +17,8 @@
 4. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
 
 # Flashing via Web Flasher
-> [!NOTE]
-> Only Chrome and Chromium based browsers are supported.
+> [!IMPORTANT]
+> Supported only with [Google Chrome](https://www.google.com/chrome/) (and Chrome on ***some*** Android devices), [Microsoft Edge](https://www.microsoft.com/edge/), [Opera](https://www.opera.com/) and ***some*** browsers based on Chromium.
 
 1. Open the [Web Flasher page](https://flasher.otgw.app) in a compatible browser
 2. On the page choose the desired firmware **Version** and your **Board**
