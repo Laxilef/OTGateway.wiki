@@ -14,7 +14,10 @@
 1. It is recommended to use [PlatformIO](https://platformio.org): all necessary dependencies and libraries will be downloaded and installed automatically.
 2. To build the file system need to [install Node.js](https://nodejs.org/en/download/package-manager) (for GULP)
 3. After installing PlatformIO, download the repository as a zip archive and open it in your IDE or clone the repository in your IDE.
-4. Now you need to select your board from the list of environment and click on **Build**. After building the firmware and file system image, they will be placed in the "build" directory.
+4. Now you need to select your board from the list of environment and click on **Build**.<br />
+5. After building the firmware and file system image, they will be placed in the "build" directory.
+
+**Note:** If you get a compilation error on Windows related to ``as.exe``, try moving the project folder to the root of the disk.
 
 # Flashing via Web Flasher
 > [!IMPORTANT]
