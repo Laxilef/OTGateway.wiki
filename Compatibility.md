@@ -18,7 +18,7 @@
 | [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
 | Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | DHW flow rate not supported<br>Set max modulation level not supported |
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
-| Baxi Slim 1.620 IN | default | **Siemens** board: default<br />**Bertelli** board:<br />✅ Heating state as summer/winter mode<br />✅ DHW blocking | Pressure sensor not supported<br>DHW flow rate not supported |
+| Baxi Slim 1.620 IN | default | **Siemens** board: default<br />**Bertelli** board:<br />✅ Heating state as summer/winter mode<br />✅ DHW blocking | Pressure sensor not supported<br>DHW flow rate not supported<br><br>It is necessary to disable the weekly anti-legionella mode,<br> otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards:<br>the anti-legionella mode cannot be disabled<br>(such boards can be replaced under warranty) |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With ``P67=0``, ``P10=0`` in the boiler service menu |
 
 ## Beretta
