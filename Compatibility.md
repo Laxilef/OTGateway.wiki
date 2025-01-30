@@ -126,6 +126,7 @@
 | MAX31850 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
 | NTC 10k | Wired | Analog | Yes |
 | Xiaomi Mijia (LYWSD03MMC) | Wireless | BLE | Yes |
+| Xiaomi Mijia (MJWSD05MMC) | Wireless | BLE | Yes |
 
 > [!IMPORTANT]
 > For BLE sensors it is recommended to use the device [firmware from PVVX](https://github.com/pvvx/ATC_MiThermometer).
