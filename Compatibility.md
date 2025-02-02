@@ -1,54 +1,54 @@
 # Boilers
 
 > [!IMPORTANT]
-> If your boiler is not on this list, it does **not mean** the project will not work with it.<br />
+> If your boiler is not on this list, it does **not mean** the project will not work with it.<br>
 > In most cases, the project is compatible with any boilers that support connecting devices via the OpenTherm protocol.
 
 ## Baxi
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Pressure sensor not supported |
-| BAXI LUNA Duo-tec E 24 | default | ✅ CH2 always enabled<br /><br />Only if ``P67=02`` in the boiler service menu:<br />✅ Heating state as summer/winter mode | - |
-| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Pressure sensor not supported<br />Heating return temp sensor not supported<br />DHW not tested |
+| Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
+| BAXI LUNA Duo-tec E 24 | default | ✅ CH2 always enabled<br><br>Only if ``P67=02`` in the boiler service menu:<br>✅ Heating state as summer/winter mode | - |
+| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Not supported:<br>• Pressure<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br><br>DHW not tested<br>Diagnostic status is always on |
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
 | [Baxi ECO Four 24 F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
 | [Baxi LUNA-3 COMFORT](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | ✅ Duplicate DHW to CH2 | - |
 | [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
-| Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | DHW flow rate not supported<br>Set max modulation level not supported |
-| [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Pressure sensor not supported |
-| Baxi Slim 1.620 IN | default | **Siemens** board: default<br />**Bertelli** board:<br />✅ Heating state as summer/winter mode<br />✅ DHW blocking | Pressure sensor not supported<br>DHW flow rate not supported<br><br>It is necessary to disable the weekly anti-legionella mode, otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards: the anti-legionella mode cannot be disabled(such boards can be replaced under warranty) |
+| Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Set max modulation level |
+| [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Not supported:<br>• Pressure sensor |
+| Baxi Slim 1.620 IN | default | **Siemens** board: default<br>**Bertelli** board:<br>✅ Heating state as summer/winter mode<br>✅ DHW blocking | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br><br>It is necessary to disable the weekly anti-legionella mode,<br>otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards:<br> the anti-legionella mode cannot be disabled<br>(such boards can be replaced under warranty) |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With ``P67=0``, ``P10=0`` in the boiler service menu |
 
 ## Beretta
 | Boiler | Master Member ID | Required settings | Notes |
  --- | --- | --- | --- |
-| Beretta MyNute X 20 R.S.I. | default | ❌ Summer/winter mode | Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
-| Beretta MyNute X 30 R.S.I. | default | ❌ Summer/winter mode | Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
-| Beretta MySmart 20 R.S.I. | default | default | Pressure sensor not supported <br> Fan speed not supported <br> DHW flow rate <br> CO2 Sensor not supported|
+| Beretta MyNute X 20 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
+| Beretta MyNute X 30 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
+| Beretta MySmart 20 R.S.I. | default | default | Not supported:<br>• Pressure<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
 
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | ✅ Summer/winter mode<br>❌ CH2 always enabled | Pressure sensor not supported<br>DHW flow rate sensor not supported<br>Exhaust temp sensor not supported |
-| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Fault code not supported<br>Diagnostic status is always on |
+| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | ✅ Summer/winter mode<br>❌ CH2 always enabled | Not supported:<br>• Pressure<br>• DHW flow rate<br>• Exhaust temperature |
+| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Not supported:<br>• Fault code<br><br>Diagnostic status is always on |
 
 ## Ferroli
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [Ferroli DOMIcompact C 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765310058)<br><sub>Board: MF08FA</sub> | 211 | default | Pressure sensor not supported |
+| [Ferroli DOMIcompact C 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765310058)<br><sub>Board: MF08FA</sub> | 211 | default | Not supported:<br>• Pressure sensor |
 | [Ferroli Kalis 24C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1852054417) | default | default | - |
 | [Ferroli Atlas D Unit 30](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
-| [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | ✅ Summer/winter mode | Modulation level not supported |
+| [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | ✅ Summer/winter mode | Not supported:<br>• Modulation level sensor |
 | Ferroli Bluehelix Hitech RRT [28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) / [24C](https://github.com/Laxilef/OTGateway/issues/114) | default | default | - |
 
 ## Ideal
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [Ideal Logic C30](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2325381377) | default | default | Set max modulation level not supported<br>Exhaust temp & pressure sensor not supported |
+| [Ideal Logic C30](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2325381377) | default | default | Not supported:<br>• Set max modulation level<br>• Exhaust temperature sensor<br>• Pressure sensor |
 | [Ideal Vogue Max 32](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/617228/86) | default | default | - |
-| [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>- Flame<br>- Fault and diagnostic along with codes <br>- Modulation<br>- Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
+| [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>• Flame<br>• Fault and diagnostic along with codes <br>• Modulation level<br>• Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
 
 ## Immergas
 > [!NOTE]
@@ -57,7 +57,7 @@
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
 | [Immergas Nike Mythos 24](https://t.me/otgateway/4912) | default | ✅ Fix for Immergas boilers | ? |
-| [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | ✅ Fix for Immergas boilers | DHW flow rate sensor not supported |
+| [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | default | ✅ Fix for Immergas boilers | Not supported:<br>• DHW flow rate sensor |
 | [Immergas Eolo Mythos 24 4 R](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2503912005) | default | ✅ Fix for Immergas boilers<br>✅ CH2 always enabled | - |
 
 ## Intergas
@@ -65,6 +65,12 @@
 | --- | --- | --- | --- |
 | [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | default | default | - |
 | [Intergas Xtreme 36](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2543886246) | 173 | default | - |
+
+## Remeha
+| Boiler | Master Member ID | Required settings | Notes |
+| --- | --- | --- | --- |
+| [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | default | default | - |
+| [Remeha Avanta Plus 28C](https://t.me/otgateway/9333/9753) | default | default | Not supported:<br>• Pressure<br>• DHW flow rate<br>• DHW temperature<br>• Exhaust temperature |
 
 ## Viessmann
 | Boiler | Master Member ID | Required settings | Notes |
@@ -76,11 +82,10 @@
 ## Other
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | default | default | - |
-| [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Pressure sensor not supported |
-| [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Pressure sensor not supported |
-| ITALTHERM TIME MAX 30F | default | ✅ Summer/winter mode | Pressure sensor not supported |
-| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | ❌ Modulation sync with heating | Pressure sensor not supported<br>DHW flow rate sensor not supported |
+| [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Not supported:<br>• Pressure sensor |
+| [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Not supported:<br>• Pressure sensor |
+| ITALTHERM TIME MAX 30F | default | ✅ Summer/winter mode | Not supported:<br>• Pressure sensor |
+| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | ❌ Modulation sync with heating | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
 | [Buderus U072](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) | default | default | - |
@@ -88,10 +93,10 @@
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | ❌ Get min/max temp from boiler | - |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
-| [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Pressure sensor not supported |
-| Nova Florida Delfis CTFS 24 [1](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | DHW flow rate sensor not supported<br />Heating return temp sensor not supported<br />Pressure sensor not supported |
+| [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Not supported:<br>• Pressure sensor |
+| Nova Florida Delfis CTFS 24 [1](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Heating return temperature sensor<br>• Pressure sensor |
 | [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode<br>✅ Sync modulation with heating | - |
-| [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Boiler does NOT report:<br />exhaust temp, return temp, flow rate |
+| [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Not supported:<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br>• DHW flow rate sensor |
 | [Warmhaus Enerwa Plus](https://github.com/Laxilef/OTGateway/issues/131) | default | ✅ Heating state as summer/winter mode | - |
 
 # Boards
