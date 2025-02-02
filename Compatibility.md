@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
 | BAXI LUNA Duo-tec E 24 | default | ✅ CH2 always enabled<br><br>Only if ``P67=02`` in the boiler service menu:<br>✅ Heating state as summer/winter mode | - |
-| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Not supported:<br>• Pressure<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br><br>DHW not tested<br>Diagnostic status is always on |
+| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br><br>DHW not tested<br>Diagnostic status is always on |
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
@@ -24,15 +24,15 @@
 ## Beretta
 | Boiler | Master Member ID | Required settings | Notes |
  --- | --- | --- | --- |
-| Beretta MyNute X 20 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
-| Beretta MyNute X 30 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
-| Beretta MySmart 20 R.S.I. | default | default | Not supported:<br>• Pressure<br>• Fan speed<br>• DHW flow rate<br>• Exhaust CO2 |
+| Beretta MyNute X 20 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed sensor<br>• DHW flow rate sensor<br>• Exhaust CO2 sensor |
+| Beretta MyNute X 30 R.S.I. | default | ❌ Summer/winter mode | Not supported:<br>• Fan speed sensor<br>• DHW flow rate sensor<br>• Exhaust CO2 sensor |
+| Beretta MySmart 20 R.S.I. | default | default | Not supported:<br>• Pressure sensor<br>• Fan speed sensor<br>• DHW flow rate sensor<br>• Exhaust CO2 sensor |
 
 ## De Dietrich
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
-| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | ✅ Summer/winter mode<br>❌ CH2 always enabled | Not supported:<br>• Pressure<br>• DHW flow rate<br>• Exhaust temperature |
-| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Not supported:<br>• Fault code<br><br>Diagnostic status is always on |
+| [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | ✅ Summer/winter mode<br>❌ CH2 always enabled | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br>• Exhaust temperature sensor |
+| [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | default | default | Not supported:<br>• Fault code sensor<br><br>Diagnostic status is always on |
 
 ## Ferroli
 | Boiler | Master Member ID | Required settings | Notes |
@@ -48,7 +48,7 @@
 | --- | --- | --- | --- |
 | [Ideal Logic C30](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2325381377) | default | default | Not supported:<br>• Set max modulation level<br>• Exhaust temperature sensor<br>• Pressure sensor |
 | [Ideal Vogue Max 32](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/617228/86) | default | default | - |
-| [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>• Flame<br>• Fault and diagnostic along with codes <br>• Modulation level<br>• Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
+| [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | default | default | Only the following parameters are supported:<br>- Flame<br>- Fault and diagnostic along with codes <br>- Modulation<br>- Flow and return temperature<br><br>The boiler's physical temperature control must be set to at <br>least the maximum expected to be set by OpenTherm,<br>acting as a hard limit on the OpenTherm requests|
 
 ## Immergas
 > [!NOTE]
@@ -70,7 +70,7 @@
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
 | [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | default | default | - |
-| [Remeha Avanta Plus 28C](https://t.me/otgateway/9333/9753) | default | default | Not supported:<br>• Pressure<br>• DHW flow rate<br>• DHW temperature<br>• Exhaust temperature |
+| [Remeha Avanta Plus 28C](https://t.me/otgateway/9333/9753) | default | default | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br>• DHW temperature sensor<br>• Exhaust temperature sensor |
 
 ## Viessmann
 | Boiler | Master Member ID | Required settings | Notes |
@@ -122,6 +122,9 @@
 | NodeMCU 32S | ESP32 | <pre>Status LED:     2<br>OpenTherm In:   16<br>OpenTherm Out:  4<br>OT RX LED:      19<br>Outdoor sensor: 15<br>Indoor sensor:  26</pre> | OTA FW: ``firmware_nodemcu_32_*.bin``<br>Factory FW: ``firmware_nodemcu_32_*.factory.bin``<br>Filesystem: ``filesystem_nodemcu_32_*.bin`` |  |
 
 # Temperature sensors
+> [!IMPORTANT]
+> For BLE devices it is recommended to use [firmware from PVVX](https://github.com/pvvx/ATC_MiThermometer).
+
 | Sensor | Connection | Type | Tested |
 | --- | --- | --- | --- |
 | DS18B20 | Wired | Dallas | Yes |
@@ -132,6 +135,3 @@
 | NTC 10k | Wired | Analog | Yes |
 | Xiaomi Mijia (LYWSD03MMC) | Wireless | BLE | Yes |
 | Xiaomi Mijia (MJWSD05MMC) | Wireless | BLE | Yes |
-
-> [!IMPORTANT]
-> For BLE sensors it is recommended to use the device [firmware from PVVX](https://github.com/pvvx/ATC_MiThermometer).
