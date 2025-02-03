@@ -123,7 +123,8 @@
 
 # Temperature sensors
 > [!IMPORTANT]
-> For BLE devices it is recommended to use [firmware from PVVX](https://github.com/pvvx/ATC_MiThermometer).
+> For BLE devices it is recommended to use [firmware from PVVX](https://github.com/pvvx/ATC_MiThermometer).<br>
+> Testing was performed with devices flashed with this firmware. Work with other firmware (including stock) is **not guaranteed**.
 
 | Sensor | Connection | Type | Tested |
 | --- | --- | --- | --- |
