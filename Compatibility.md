@@ -129,10 +129,11 @@
 | Sensor | Connection | Type | Tested |
 | --- | --- | --- | --- |
 | DS18B20 | Wired | Dallas | Yes |
-| DS1822 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| DS1820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| MAX31820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
-| MAX31850 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
+| DS18S20 | Wired | Dallas | [No and is not recommended](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1822 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31850 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
 | NTC 10k | Wired | Analog | Yes |
 | [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Wireless | BLE | Yes |
 | [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Wireless | BLE | Yes |
