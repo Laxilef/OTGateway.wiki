@@ -134,5 +134,5 @@
 | MAX31820 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
 | MAX31850 | Wired | Dallas | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#usage) |
 | NTC 10k | Wired | Analog | Yes |
-| Xiaomi Mijia (LYWSD03MMC) | Wireless | BLE | Yes |
-| Xiaomi Mijia (MJWSD05MMC) | Wireless | BLE | Yes |
+| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Wireless | BLE | Yes |
+| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Wireless | BLE | Yes |
