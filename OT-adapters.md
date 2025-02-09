@@ -9,7 +9,7 @@
 
 # DIY
 [<img src="/Laxilef/OTGateway/blob/master/assets/3D_PCB.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/3D_PCB.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png)
-[<img src="https://github.com/user-attachments/assets/f9619ddf-dde3-47b8-880d-d45b931b9084" width="60%" />](https://github.com/user-attachments/assets/e4fef43c-d101-4cbe-9404-f70fa6b300d4)
+[<img src="https://github.com/user-attachments/assets/41eb4832-b932-49a9-a465-88f9d276f589" width="60%" />](https://github.com/user-attachments/assets/9be5d37f-16ec-44a4-bfa3-72f7c1f80b34)
 
 
 Box for installation on DIN rail - [**D2MG**](https://www.gainta.com/en/d2mg.html), 2 DIN modules.<br>
@@ -29,9 +29,10 @@ Some components can be replaced with similar ones (for example use a fuse and le
 - [Gerber](/Laxilef/OTGateway/blob/master/assets/gerber.zip)
 
 ## Connection
-Wire from the OpenTherm interface from the boiler сonnect to the **OT** connector, polarity does not matter. The wire must be shielded. For example, shielded twisted pair.<br>
-The outdoor temperature sensor must be connected to the **TEMP1** connector, the indoor temperature sensor must be connected to the **TEMP2** connector.<br>
-The power supply for the sensors must be connected to the **3.3V** connector, GND to **GND**.
+* Wire from the OpenTherm interface from the boiler сonnect to the ``OT`` connector, polarity does not matter. The wire must be shielded twisted pair.
+* The ``CC_IN`` and ``CC_OUT`` connectors are responsible for the input and output of the cascade control.
+* The outdoor temperature sensors must be connected to the ``TEMP1`` connector, the indoor temperature sensors must be connected to the ``TEMP2`` connector. But you can connect more than one sensor per connector.<br>The power supply for the sensors must be connected to the ``3.3V`` connector, GND to ``GND``.
+
 
 > [!CAUTION]
 > Do not connect the sensor power to **5V**, this may damage the ESP board.
@@ -40,6 +41,6 @@ The power supply for the sensors must be connected to the **3.3V** connector, GN
 | LED | States |
 | --- | --- |
 | OT RX | Flashes when a response to the request is received from the boiler |
-| Status | Controller status.<br>On, not blinking - no errors;<br>2 flashes - no connection to Wifi;<br>3 flashes - no connection to boiler;<br>4 flashes - boiler is fault;<br>5 flashes - emergency mode (no connection to Wifi or to the MQTT server)<br>10 fast flashes - end of the list of errors |
+| Status | Controller status.<br>On, not blinking - no errors;<br>2 flashes - no connection to Wifi;<br>3 flashes - no connection to boiler;<br>4 flashes - boiler is fault;<br>5 flashes - emergency mode (no connection to Wifi or to the MQTT server);<br>10 fast flashes - end of the list of errors |
 | Power | Always on when power is on |
 
