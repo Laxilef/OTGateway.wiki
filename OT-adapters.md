@@ -9,7 +9,7 @@
 
 # DIY
 [<img src="/Laxilef/OTGateway/blob/master/assets/3D_PCB.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/3D_PCB.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_top.png) [<img src="/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png" width="27%" />](/Laxilef/OTGateway/blob/master/assets/2D_PCB_bottom.png)
-[<img src="https://github.com/user-attachments/assets/41eb4832-b932-49a9-a465-88f9d276f589" width="60%" />](https://github.com/user-attachments/assets/9be5d37f-16ec-44a4-bfa3-72f7c1f80b34)
+[<img src="https://github.com/user-attachments/assets/5e702485-0eee-4cf1-a420-b26988561a75" width="60%" />](https://github.com/user-attachments/assets/493ae6db-6399-475a-861b-e4aa20dd7d90)
 
 
 Box for installation on DIN rail - [**D2MG**](https://www.gainta.com/en/d2mg.html), 2 DIN modules.<br>
