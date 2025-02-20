@@ -3,7 +3,7 @@
 - [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)
 - [OpenTherm-TTL adapter from xyzroe](https://xyzroe.cc/OpenTherm-TTL-adapter/)
 - [OT Thing](https://www.seegel-systeme.de/produkt/ot-thing/)
-- Smart Therm (RU): [official site](https://www.umkikit.ru/index.php?route=product/product&product_id=103), [ozon](https://www.ozon.ru/product/kontroller-kotla-otopleniya-smarttherm32-bez-datchikov-temperatury-1008291634/)
+- Smart Therm (RU): [official site](https://www.umkikit.ru/index.php?route=product/product&product_id=103), [ozon](https://www.ozon.ru/product/kontroller-kotla-otopleniya-smarttherm-bez-datchikov-temperatury-1838491362/)
 - SmartKot (RU): [ozon](https://www.ozon.ru/product/komplekt-shield-adapter-opentherm-dlya-esp32-wemos-d1-mini-wi-fi-1770646239/)
 - And others. It's just that the adapter must implement [the schema](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png)
 
