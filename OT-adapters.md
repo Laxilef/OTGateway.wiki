@@ -1,6 +1,6 @@
 # Adapters on sale
 - [Ihor Melnyk OpenTherm Adapter](http://ihormelnyk.com/opentherm_adapter)
-- [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)
+- [DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield), [DIYLESS OpenTherm Thermostat](https://diyless.com/product/opentherm-thermostat) (with esp32 d1 mini32 and BLE sensor)
 - [OpenTherm-TTL adapter from xyzroe](https://xyzroe.cc/OpenTherm-TTL-adapter/)
 - [OT Thing](https://www.seegel-systeme.de/produkt/ot-thing/)
 - Smart Therm (RU): [official site](https://www.umkikit.ru/index.php?route=product/product&product_id=103), [ozon](https://www.ozon.ru/product/kontroller-kotla-otopleniya-smarttherm-bez-datchikov-temperatury-1838491362/)
