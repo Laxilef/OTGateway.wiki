@@ -112,14 +112,14 @@
 | NodeMCU V3 | <pre>Status LED:     2<br>OpenTherm In:   13<br>OpenTherm Out:  15<br>OT RX LED:      16<br>Outdoor sensor: 12<br>Indoor sensor:  4</pre> | OTA FW: ``firmware_nodemcu_*.bin``<br>Factory FW: ``firmware_nodemcu_*.factory.bin``<br>Filesystem: ``filesystem_nodemcu_*.bin`` |
 
 ### ESP32
-| Board name | Chip | Recommended GPIOs | Binaries | Notes |
-| --- | --- | --- | --- | --- |
-| [Wemos S2 mini](https://www.wemos.cc/en/latest/s2/s2_mini.html)/_S2-WROOM_ | ESP32-S2 | <pre>Status LED:     11<br>OpenTherm In:   33<br>OpenTherm Out:  35<br>OT RX LED:      12<br>Outdoor sensor: 9<br>Indoor sensor:  7</pre> | OTA FW: ``firmware_s2_mini_*.bin``<br>Factory FW: ``firmware_s2_mini_*.factory.bin``<br>Filesystem: ``filesystem_s2_mini_*.bin`` |  |
-| [Wemos S3 mini](https://www.wemos.cc/en/latest/s3/s3_mini.html)/_S3-WROOM_ | ESP32-S3 | <pre>Status LED:     11<br>OpenTherm In:   35<br>OpenTherm Out:  36<br>OT RX LED:      10<br>Outdoor sensor: 13<br>Indoor sensor:  12</pre> | OTA FW: ``firmware_s3_mini_*.bin``<br>Factory FW: ``firmware_s3_mini_*.factory.bin``<br>Filesystem: ``filesystem_s3_mini_*.bin`` |  |
-| [Wemos C3 mini](https://www.wemos.cc/en/latest/c3/c3_mini.html)/_C3-WROOM_ | ESP32-C3 | <pre>Status LED:     4<br>OpenTherm In:   8<br>OpenTherm Out:  10<br>OT RX LED:      5<br>Outdoor sensor: 0<br>Indoor sensor:  1</pre> | OTA FW: ``firmware_c3_mini_*.bin``<br>Factory FW: ``firmware_c3_mini_*.factory.bin``<br>Filesystem: ``filesystem_c3_mini_*.bin`` |  |
-| _C6-WROOM_ | ESP32-C6 | _Any available_</pre> | OTA FW: ``firmware_c6_mini_*.bin``<br>Factory FW: ``firmware_c6_mini_*.factory.bin``<br>Filesystem: ``filesystem_c6_mini_*.bin`` | Bluetooth/BLE not supported |
-| Wemos D1 mini 32 | ESP32 | <pre>Status LED:     2<br>OpenTherm In:   21<br>OpenTherm Out:  22<br>OT RX LED:      19<br>Outdoor sensor: 12<br>Indoor sensor:  18</pre> | OTA FW: ``firmware_d1_mini32_*.bin``<br>Factory FW: ``firmware_d1_mini32_*.factory.bin``<br>Filesystem: ``filesystem_d1_mini32_*.bin`` |  |
-| NodeMCU 32S | ESP32 | <pre>Status LED:     2<br>OpenTherm In:   16<br>OpenTherm Out:  4<br>OT RX LED:      19<br>Outdoor sensor: 15<br>Indoor sensor:  26</pre> | OTA FW: ``firmware_nodemcu_32_*.bin``<br>Factory FW: ``firmware_nodemcu_32_*.factory.bin``<br>Filesystem: ``filesystem_nodemcu_32_*.bin`` |  |
+| Board name | Chip | Recommended GPIOs | Binaries |
+| --- | --- | --- | --- |
+| [Wemos S2 mini](https://www.wemos.cc/en/latest/s2/s2_mini.html)/_S2-WROOM_ | ESP32-S2 | <pre>Status LED:     11<br>OpenTherm In:   33<br>OpenTherm Out:  35<br>OT RX LED:      12<br>Outdoor sensor: 9<br>Indoor sensor:  7</pre> | OTA FW: ``firmware_s2_mini_*.bin``<br>Factory FW: ``firmware_s2_mini_*.factory.bin``<br>Filesystem: ``filesystem_s2_mini_*.bin`` |
+| [Wemos S3 mini](https://www.wemos.cc/en/latest/s3/s3_mini.html)/_S3-WROOM_ | ESP32-S3 | <pre>Status LED:     11<br>OpenTherm In:   35<br>OpenTherm Out:  36<br>OT RX LED:      10<br>Outdoor sensor: 13<br>Indoor sensor:  12</pre> | OTA FW: ``firmware_s3_mini_*.bin``<br>Factory FW: ``firmware_s3_mini_*.factory.bin``<br>Filesystem: ``filesystem_s3_mini_*.bin`` |
+| [Wemos C3 mini](https://www.wemos.cc/en/latest/c3/c3_mini.html)/_C3-WROOM_ | ESP32-C3 | <pre>Status LED:     4<br>OpenTherm In:   8<br>OpenTherm Out:  10<br>OT RX LED:      5<br>Outdoor sensor: 0<br>Indoor sensor:  1</pre> | OTA FW: ``firmware_c3_mini_*.bin``<br>Factory FW: ``firmware_c3_mini_*.factory.bin``<br>Filesystem: ``filesystem_c3_mini_*.bin`` |
+| _C6-WROOM_ | ESP32-C6 | _Any available_</pre> | OTA FW: ``firmware_c6_mini_*.bin``<br>Factory FW: ``firmware_c6_mini_*.factory.bin``<br>Filesystem: ``filesystem_c6_mini_*.bin`` |
+| Wemos D1 mini 32 | ESP32 | <pre>Status LED:     2<br>OpenTherm In:   21<br>OpenTherm Out:  22<br>OT RX LED:      19<br>Outdoor sensor: 12<br>Indoor sensor:  18</pre> | OTA FW: ``firmware_d1_mini32_*.bin``<br>Factory FW: ``firmware_d1_mini32_*.factory.bin``<br>Filesystem: ``filesystem_d1_mini32_*.bin`` |
+| NodeMCU 32S | ESP32 | <pre>Status LED:     2<br>OpenTherm In:   16<br>OpenTherm Out:  4<br>OT RX LED:      19<br>Outdoor sensor: 15<br>Indoor sensor:  26</pre> | OTA FW: ``firmware_nodemcu_32_*.bin``<br>Factory FW: ``firmware_nodemcu_32_*.factory.bin``<br>Filesystem: ``filesystem_nodemcu_32_*.bin`` |
 
 # Temperature sensors
 > [!IMPORTANT]
