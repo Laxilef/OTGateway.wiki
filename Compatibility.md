@@ -101,8 +101,8 @@
 | [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode<br>✅ Sync modulation with heating | - |
 | [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Not supported:<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br>• DHW flow rate sensor |
 | [Warmhaus Enerwa Plus](https://github.com/Laxilef/OTGateway/issues/131) | default | ✅ Heating state as summer/winter mode | - |
-| [EVAN EXPERT PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2726752852) | default | - | - |
-| [RED by Termet](https://t.me/otgateway/9333/10725) | default | - | Not supported:<br>• Exhaust temperature sensor |
+| [EVAN EXPERT PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2726752852) | default | default | - |
+| [RED by Termet](https://t.me/otgateway/9333/10725) | default | default | Not supported:<br>• Exhaust temperature sensor |
 
 # Boards
 ### ESP8285
