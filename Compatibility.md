@@ -88,7 +88,7 @@
 | [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | ❌ Modulation sync with heating | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
-| [Buderus U072](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) | default | default | - |
+| Buderus Logamax U072 [[1]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) [[2]](https://t.me/otgateway/9333/12341) | default | default | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
 | [Bosch GAZ 6000 W](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | Not supported:<br>• Pressure sensor<br>• Heating return temperature sensor<br>• Exhaust temperature sensor |
 | [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | ❌ Get min/max temp from boiler | - |
