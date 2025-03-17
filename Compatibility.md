@@ -15,8 +15,8 @@
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
 | [Baxi ECO Four 24 F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
 | [Baxi LUNA-3 COMFORT](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | ✅ Duplicate DHW to CH2 | - |
-| [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) | default | default | - |
-| Baxi ECO-4s [1](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Set max modulation level |
+| Baxi ECO Life 1.24 F [[1]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) [[2]](https://t.me/otgateway/9333/11022) | default | default | Not supported:<br>• Pressure sensor |
+| Baxi ECO-4s [[1]](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [[2]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Set max modulation level |
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Not supported:<br>• Pressure sensor |
 | Baxi Slim 1.620 IN | default | **Siemens** board: default<br>**Bertelli** board:<br>✅ Heating state as summer/winter mode<br>✅ DHW blocking | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br><br>It is necessary to disable the weekly anti-legionella mode,<br>otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards:<br> the anti-legionella mode cannot be disabled<br>(such boards can be replaced under warranty) |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With ``P67=0``, ``P10=0`` in the boiler service menu |
@@ -42,6 +42,7 @@
 | [Ferroli Atlas D Unit 30](https://github.com/Laxilef/OTGateway/issues/44) | default | default | - |
 | [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | ✅ Summer/winter mode | Not supported:<br>• Modulation level sensor |
 | Ferroli Bluehelix Hitech RRT [28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) / [24C](https://github.com/Laxilef/OTGateway/issues/114) | default | default | - |
+| [Ferroli Fortuna F24](https://t.me/otgateway/9333/11878) | default | default | Not supported:<br>• Pressure sensor<br>• Heating return temperature sensor |
 
 ## Ideal
 | Boiler | Master Member ID | Required settings | Notes |
