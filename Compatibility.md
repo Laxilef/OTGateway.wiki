@@ -43,6 +43,7 @@
 | [Ferroli Divatech D C24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2013426592) | default | ✅ Summer/winter mode | Not supported:<br>• Modulation level sensor |
 | Ferroli Bluehelix Hitech RRT [28C](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2395169957) / [24C](https://github.com/Laxilef/OTGateway/issues/114) | default | default | - |
 | [Ferroli Fortuna F24](https://t.me/otgateway/9333/11878) | default | default | Not supported:<br>• Pressure sensor<br>• Heating return temperature sensor |
+| [Ferroli Bluehelix 25K50](https://t.me/otgateway/9333/10519) | default | default | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
 
 ## Ideal
 | Boiler | Master Member ID | Required settings | Notes |
