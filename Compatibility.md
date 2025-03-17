@@ -91,7 +91,7 @@
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
 | Buderus Logamax U072 [[1]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) [[2]](https://t.me/otgateway/9333/12341) | default | default | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
 | [Bosch GAZ 6000 W](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1971884155) | default | default | Not supported:<br>• Pressure sensor<br>• Heating return temperature sensor<br>• Exhaust temperature sensor |
-| [Mizudo M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) | default | default | - |
+| Mizudo [M24TH](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2016686283) / [M15TH](https://t.me/otgateway/9333/10919) | default | default | - |
 | [Rinnai M060SN](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/) | default | ❌ Get min/max temp from boiler | - |
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Not supported:<br>• Pressure sensor |
@@ -100,6 +100,7 @@
 | [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Not supported:<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br>• DHW flow rate sensor |
 | [Warmhaus Enerwa Plus](https://github.com/Laxilef/OTGateway/issues/131) | default | ✅ Heating state as summer/winter mode | - |
 | [EVAN EXPERT PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2726752852) | default | - | - |
+| [RED by Termet](https://t.me/otgateway/9333/10725) | default | - | Not supported:<br>• Exhaust temperature sensor |
 
 # Boards
 ### ESP8285
