@@ -13,7 +13,7 @@
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
-| [Baxi ECO Four 24 F](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) | default | default | - |
+| Baxi ECO Four 24 F [[1]](https://github.com/Laxilef/OTGateway/issues/8#issuecomment-1843187882) [[2]](https://t.me/otgateway/9333/11021) | default | default | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br><br>Power and modulation sensors available only for DHW |
 | [Baxi LUNA-3 COMFORT](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1918433808) | default | ✅ Duplicate DHW to CH2 | - |
 | Baxi ECO Life 1.24 F [[1]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212) [[2]](https://t.me/otgateway/9333/11022) | default | default | Not supported:<br>• Pressure sensor |
 | Baxi ECO-4s [[1]](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251) [[2]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Set max modulation level |
