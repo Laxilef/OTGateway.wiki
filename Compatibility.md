@@ -9,8 +9,8 @@
 | --- | --- | --- | --- |
 | Baxi ECO Nova | default | Coeff. DHW flow rate correction = 0.1 | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
 | BAXI LUNA Duo-tec E 24 | default | ✅ CH2 always enabled<br><br>Only if ``P67=02`` in the boiler service menu:<br>✅ Heating state as summer/winter mode | - |
-| Baxi AMPERA | 4 | ✅ Modulation sync with heating | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br><br>DHW not tested<br>Diagnostic status is always on |
-| [Baxi AMPERA Pro](https://t.me/otgateway/9333/10233) | 4 | ✅ Modulation sync with heating | - |
+| Baxi AMPERA | 4 | ✅ Ignore diag state | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br><br>DHW not tested<br>Diagnostic status is always on |
+| [Baxi AMPERA Pro](https://t.me/otgateway/9333/10233) | 4 | ✅ Ignore diag state | - |
 | [Baxi NUVOLA Duo-tec HT 16](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1751061488) | default | default | - |
 | [Baxi LUNA-3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1794187178) | default | default | - |
 | [Baxi Duo-tec Compact 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1824420933) | default | default | - |
