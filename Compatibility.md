@@ -79,8 +79,8 @@
 | Boiler | Master Member ID | Required settings | Notes |
 | --- | --- | --- | --- |
 | [Viessmann Vitodens 0-50w](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1819870142) | default | default | - |
-| [Viessmann Vitodens 100-W B1HC042](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2477352621) | default | ✅ Duplicate DHW to CH2<br>✅ Sync modulation with heating | - |
-| [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | default | ✅ Summer/winter mode<br>✅ Duplicate heating to CH2<br>✅ Sync modulation with heating | - |
+| [Viessmann Vitodens 100-W B1HC042](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2477352621) | default | ✅ Duplicate DHW to CH2 | - |
+| [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | default | ✅ Summer/winter mode<br>✅ Duplicate heating to CH2 | - |
 
 ## Other
 | Boiler | Master Member ID | Required settings | Notes |
@@ -98,7 +98,7 @@
 | [Termet Gold Plus 2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2171090818) | default | default | DHW switch off does not work |
 | [Vaillant hrSOLIDE VHR NL 18-22C](https://t.me/otgateway/4690) | default | default | Not supported:<br>• Pressure sensor |
 | Nova Florida Delfis CTFS 24 [1](https://github.com/Laxilef/OTGateway/issues/38#issuecomment-1927142454) [2](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2559053744) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Heating return temperature sensor<br>• Pressure sensor |
-| [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode<br>✅ Sync modulation with heating | - |
+| [ATAG E325EC](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2566564964) | 48 | ✅ Summer/winter mode | - |
 | [Hoval Topgas Combi](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2578152119) | default | default | Not supported:<br>• Exhaust temperature sensor<br>• Heating return temperature sensor<br>• DHW flow rate sensor |
 | [Warmhaus Enerwa Plus](https://github.com/Laxilef/OTGateway/issues/131) | default | ✅ Heating state as summer/winter mode | - |
 | [EVAN EXPERT PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2726752852) | default | default | - |
