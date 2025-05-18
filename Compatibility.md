@@ -88,7 +88,7 @@
 | [AEG GBA124](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1765857609) | default | default | Not supported:<br>• Pressure sensor |
 | [Termet Ecocondens Silver 35kW](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1767026384) | default | default | Not supported:<br>• Pressure sensor |
 | ITALTHERM TIME MAX 30F | default | ✅ Summer/winter mode | Not supported:<br>• Pressure sensor |
-| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | ❌ Modulation sync with heating | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor |
+| [Radiant R2KA](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1829853623) | default | default | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor |
 | [Baltur Tesis 24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1848858819) | default | default | - |
 | [Navien NCB700](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1919675152) | default | default | - |
 | Buderus Logamax U072 [[1]](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1928855536) [[2]](https://t.me/otgateway/9333/12341) | default | default | Not supported:<br>• Pressure sensor<br>• Exhaust temperature sensor |
