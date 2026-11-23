@@ -1,12 +1,12 @@
 # Compatibility
 
-**English** · [Русский](../RU/Compatibility.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Compatibility)
 
 ## Boilers
 
 The tables collect user reports of boilers connected to OTGateway. The boiler is the OpenTherm Slave and the ESP32 is the Master.
 
-For each model, they list the **Master member ID** to set on the ESP32, the tested [OpenTherm settings](Heating-and-OpenTherm.md#circuit-options-and-limits) and any limitations. ✅ means a setting is enabled, ❌ means it is disabled.
+For each model, they list the **Master member ID** to set on the ESP32, the tested [OpenTherm settings](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) and any limitations. ✅ means a setting is enabled, ❌ means it is disabled.
 
 Check the firmware version and control board described in the report. For an unlisted model, check OpenTherm support with the manufacturer.
 
@@ -124,9 +124,9 @@ Check the firmware version and control board described in the report. For an unl
 
 ### ESP32
 
-The build environment in the table determines which [firmware and filesystem images](Installation-and-upgrade.md#first-installation) to download or build for the board.
+The build environment in the table determines which [firmware and filesystem images](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) to download or build for the board.
 
-The GPIO map shows the default assignments from the ESP32's point of view. **OpenTherm In** receives a signal from the adapter, and **OpenTherm Out** sends a signal to it. Match these to [your adapter revision's wiring](OT-adapters.md#connection).
+The GPIO map shows the default assignments from the ESP32's point of view. **OpenTherm In** receives a signal from the adapter, and **OpenTherm Out** sends a signal to it. Match these to [your adapter revision's wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
 
 | Board | Default GPIO map | Build environment | BLE |
 | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ The GPIO map shows the default assignments from the ESP32's point of view. **Ope
 | NodeMCU-32S | <pre>Status LED:     2<br>OpenTherm In:   16<br>OpenTherm Out:  4<br>OT RX LED:      19<br>Outdoor sensor: 15<br>Indoor sensor:  26</pre> | `nodemcu_32`<br>`nodemcu_32_160mhz` (160 MHz) | Yes |
 | OT Thing (ESP32-C3) | <pre>Status LED:     8<br>OpenTherm In:   3<br>OpenTherm Out:  1<br>OT RX LED:      2<br>Outdoor sensor: Unassigned<br>Indoor sensor:  Unassigned<br>Bypass relay:   20</pre> | `otthing` | Yes |
 
-The outdoor and indoor temperature sensors are disabled by default. The default source for outdoor temperature is the OpenTherm Slave device. When [connecting a wired outdoor probe](Sensors.md#connect-a-temperature-sensor), select its physical type and the GPIO you connected.
+The outdoor and indoor temperature sensors are disabled by default. The default source for outdoor temperature is the OpenTherm Slave device. When [connecting a wired outdoor probe](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor), select its physical type and the GPIO you connected.
 
 > [!NOTE]
 > On the ESP32-C6 both sensors default to GPIO 0. Dallas probes can share a bus if you configure each sensor with its own probe address.
@@ -163,4 +163,4 @@ The Xiaomi Bluetooth thermometers in the table were tested with [PVVX firmware](
 | [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
 | [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
 
-Once you have chosen a probe, [configure the sensor](Sensors.md#connect-a-temperature-sensor) on OTGateway.
+Once you have chosen a probe, [configure the sensor](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor) on OTGateway.

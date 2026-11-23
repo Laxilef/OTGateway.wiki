@@ -1,6 +1,6 @@
 # Анализ дампа памяти ESP32
 
-[English](../EN/Core-dump-analysis.md) · **Русский**
+[English](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis) · **Русский**
 
 После сбоя ESP32 можно скачать дамп памяти и получить из него отчёт о причине остановки, стеке вызовов и состоянии задач. Для этого служит `tools/analyze_coredump.py`.
 

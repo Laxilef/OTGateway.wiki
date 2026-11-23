@@ -1,6 +1,6 @@
 # MQTT
 
-**English** · [Русский](../RU/MQTT.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT)
 
 Use MQTT to read OTGateway and sensor state, change settings and send commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
 
@@ -117,7 +117,7 @@ After writing a setting, check the value on its read topic. OTGateway publishes 
 
 If a heating, DHW or emergency target is outside the allowed range, OTGateway substitutes the default for that mode and bounds it by the current limits.
 
-Configure the network, OpenTherm and sensors in the portal or through the [REST API](REST.md#settings).
+Configure the network, OpenTherm and sensors in the portal or through the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#settings).
 
 ### Heating
 
@@ -204,7 +204,7 @@ Action topics are **WO**. Publish `true` with retain off to request the action.
 
 ## Sensor topics
 
-A sensor topic uses the **slug** derived from its name. For example, `Heating return temp` becomes `heating_return_temp`. The [REST API](REST.md#sensors) returns the current slug in `GET /api/sensors?detailed=1`. After renaming a sensor, update its subscriptions and the topic used to supply readings.
+A sensor topic uses the **slug** derived from its name. For example, `Heating return temp` becomes `heating_return_temp`. The [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#sensors) returns the current slug in `GET /api/sensors?detailed=1`. After renaming a sensor, update its subscriptions and the topic used to supply readings.
 
 To publish readings, enable the sensor and set its name, type and purpose.
 
@@ -301,7 +301,7 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/settings/heating/target/set'
 
 If the target changes while the burner stays idle, compare the heating request from OTGateway in
 `state/master/heating/enabled` with the activity the Slave device reports in `state/slave/heating/active`. Check the
-[heating mode and circuit limits](Heating-and-OpenTherm.md#circuit-options-and-limits) and check the flow temperature together with the sensor's connection status — `connected` should be `true`.
+[heating mode and circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) and check the flow temperature together with the sensor's connection status — `connected` should be `true`.
 
 ### Work with a sensor over MQTT
 
@@ -320,7 +320,7 @@ mosquitto_sub -h broker.domain -v -t 'otgateway_abcdef/sensors/heating_temp/+'
 #### Supply a reading from another system
 
 Configure a new sensor in the portal or
-[add a MANUAL sensor through REST](REST.md#supply-a-reading-from-another-system). For example, select
+[add a MANUAL sensor through REST](https://github.com/Laxilef/OTGateway/wiki/REST#supply-a-reading-from-another-system). For example, select
 **Manual via MQTT/API**, name the sensor `Indoor probe`, enable it and choose its purpose.
 **Temperature** exposes a generic reading. **Indoor temperature** includes it in the indoor temperature that
 OTGateway uses for heating.
@@ -345,4 +345,4 @@ Once processed, the command sets `value` to `21.5` and `connected` to `true`. If
 > Send a reading more often than every ten minutes. Repeating the same value keeps the MANUAL sensor connected.
 
 If you already have automations built for firmware that published aggregate
-JSON, see the [MQTT migration instructions](Installation-and-upgrade.md#mqtt-and-home-assistant-migration).
+JSON, see the [MQTT migration instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration).

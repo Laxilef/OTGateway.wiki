@@ -1,6 +1,6 @@
 # Home Assistant
 
-**English** · [Русский](../RU/Home-Assistant.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Home-Assistant)
 
 OTGateway exchanges readings and commands with Home Assistant over MQTT. Enabling Discovery creates an OTGateway device and its entities in Home Assistant.
 
@@ -14,7 +14,7 @@ OTGateway exchanges readings and commands with Home Assistant over MQTT. Enablin
 
 Use this when the indoor or outdoor probe is already connected to Home Assistant, for example through Zigbee.
 
-1. In the [OTGateway sensor settings](Sensors.md#supply-a-reading-from-another-system), select an existing sensor. The defaults are **Indoor temp** for indoor temperature and **Outdoor temp** for outdoor temperature. To add a separate sensor, open an unnamed entry and give it a name.
+1. In the [OTGateway sensor settings](https://github.com/Laxilef/OTGateway/wiki/Sensors#supply-a-reading-from-another-system), select an existing sensor. The defaults are **Indoor temp** for indoor temperature and **Outdoor temp** for outdoor temperature. To add a separate sensor, open an unnamed entry and give it a name.
 2. Select **Manual via MQTT/API** as the source and **Indoor temperature** or **Outdoor temperature** as the purpose. Enable the sensor and save its settings.
 3. Import the temperature sensor blueprint into Home Assistant and create an automation from it.
 
@@ -64,7 +64,7 @@ The **DHW flow rate** sensor reports the current hot water flow. The DHW meter p
 
 ## Existing dashboards and automations
 
-If a dashboard or automation stops receiving readings after [upgrading OTGateway](Installation-and-upgrade.md#mqtt-and-home-assistant-migration), check the entities it uses.
+If a dashboard or automation stops receiving readings after [upgrading OTGateway](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration), check the entities it uses.
 
 1. Find the entity on the device page. If it is disabled, enable it in its settings.
 2. Select its current entity ID in the affected dashboard, automation or DHW meter.

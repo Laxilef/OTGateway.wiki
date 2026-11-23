@@ -1,6 +1,6 @@
 # FAQ and troubleshooting
 
-**English** · [Русский](../RU/FAQ-%26-Troubleshooting.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-FAQ-%26-Troubleshooting)
 
 ## Installation and connection
 
@@ -12,19 +12,19 @@ If an update leaves pages loading only partly or controls behaving incorrectly, 
 
 ### Which build do I need for my board?
 
-Find your board in the [compatibility table](Compatibility.md#boards). It lists the build name and GPIO map. For example, a Wemos S3 mini uses `s3_mini`. Download the firmware and filesystem with that name from the same release. The [first installation instructions](Installation-and-upgrade.md#first-installation) list the files and flash offsets.
+Find your board in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards). It lists the build name and GPIO map. For example, a Wemos S3 mini uses `s3_mini`. Download the firmware and filesystem with that name from the same release. The [first installation instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) list the files and flash offsets.
 
 ### Can I keep my original OpenTherm thermostat on the same bus?
 
 One Master controls the Slave device on an OpenTherm bus. When you connect OTGateway, the ESP32 takes that role. Disconnect the original OpenTherm thermostat from the bus.
 
-An on/off thermostat can signal demand through the **Cascade control input**. Check the input and wiring in the documentation for [your adapter](OT-adapters.md#connection).
+An on/off thermostat can signal demand through the **Cascade control input**. Check the input and wiring in the documentation for [your adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
 
 ### The portal opens, but OpenTherm is disconnected
 
 1. On the Dashboard, check **OpenTherm connection**. Wi-Fi and MQTT have their own indicators.
 2. Make sure the Slave device supports OpenTherm and the adapter is connected to its OpenTherm terminals.
-3. Compare the [adapter wiring](OT-adapters.md#connection) and [board GPIOs](Compatibility.md#boards) with **In GPIO** and **Out GPIO** in OTGateway settings.
+3. Compare the [adapter wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection) and [board GPIOs](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) with **In GPIO** and **Out GPIO** in OTGateway settings.
 
 > [!IMPORTANT]
 > On the project's adapter boards through revision 1.3, the printed input and output labels are reversed.
@@ -40,10 +40,10 @@ If the link works and only one reading is missing, continue with the [sensor che
 
 ### OTGateway reads data from the Slave device, but the boiler does not respond to a heating request
 
-1. On the Dashboard, compare **Heating target temp**, **Heating setpoint temp** and **Heating enabled**. The [selected mode](Heating-and-OpenTherm.md#choose-what-the-heating-target-means) determines whether you set indoor or heating fluid temperature.
+1. On the Dashboard, compare **Heating target temp**, **Heating setpoint temp** and **Heating enabled**. The [selected mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#choose-what-the-heating-target-means) determines whether you set indoor or heating fluid temperature.
 2. If OTGateway blocks heating, check hysteresis, overheat protection and the cascade control input.
 3. Check **Heating active** and **Flame**, which the Slave device reports. The appliance may take some time to respond after a setting is accepted.
-4. If [OTGateway requests heating](MQTT.md#follow-a-heating-request-over-opentherm) and the Slave device stays idle, check limits on its panel and the [settings for your model](Compatibility.md#boilers). It may require a particular **Master member ID**, summer/winter mode or CH2 configuration.
+4. If [OTGateway requests heating](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm) and the Slave device stays idle, check limits on its panel and the [settings for your model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers). It may require a particular **Master member ID**, summer/winter mode or CH2 configuration.
 
 <a name="my-boiler-display-does-not-update-with-the-new-setpoint"></a>
 
@@ -55,13 +55,13 @@ Some appliances continue to display their local panel setting during external co
 
 First check which temperature you are setting. With PID, Equitherm or the Slave device's native weather compensation, the heating target is indoor temperature. In direct control it is heating fluid temperature. DHW has its own target.
 
-Then compare the value with the [circuit limits](Heating-and-OpenTherm.md#circuit-options-and-limits) on the Dashboard. If receiving minimum and maximum temperatures over OpenTherm is enabled, OTGateway updates the range using Slave device data. Some models, such as the [Ideal Heat2](https://github.com/Laxilef/OTGateway/issues/87), also enforce a limit set on the appliance's panel.
+Then compare the value with the [circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) on the Dashboard. If receiving minimum and maximum temperatures over OpenTherm is enabled, OTGateway updates the range using Slave device data. Some models, such as the [Ideal Heat2](https://github.com/Laxilef/OTGateway/issues/87), also enforce a limit set on the appliance's panel.
 
 ### Why does the indoor temperature stay below target or overshoot?
 
-For **Equitherm**, compare indoor temperatures on mild and cold days at the same target. If the indoor temperature drops as the weather gets colder, check the slope. Follow the steps for [tuning the heating curve](Heating-and-OpenTherm.md#tune-the-curve).
+For **Equitherm**, compare indoor temperatures on mild and cold days at the same target. If the indoor temperature drops as the weather gets colder, check the slope. Follow the steps for [tuning the heating curve](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#tune-the-curve).
 
-For **PID**, turn off Equitherm and hysteresis while adjusting the gains. Check flow temperature limits and the deadband. With the default settings, the integral correction builds more slowly near the target. When [tuning PID](Heating-and-OpenTherm.md#tune-pid-using-indoor-temperature), watch both the flow setpoint and indoor temperature.
+For **PID**, turn off Equitherm and hysteresis while adjusting the gains. Check flow temperature limits and the deadband. With the default settings, the integral correction builds more slowly near the target. When [tuning PID](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#tune-pid-using-indoor-temperature), watch both the flow setpoint and indoor temperature.
 
 <a name="my-boiler-does-not-stop-heating-the-heat-carrier-even-if-i-turn-off-the-heating"></a>
 
@@ -69,7 +69,7 @@ For **PID**, turn off Equitherm and hysteresis while adjusting the gains. Check 
 
 On the Dashboard, check **Heating enabled**, **Heating active**, **DHW active** and **Flame**. The pump may be in overrun, and the burner may be supplying DHW. Freeze protection can re-enable heating.
 
-If the Slave device is still providing central heating, open **OpenTherm settings → Circuit disabling action**. Choose the [disabling signal](Heating-and-OpenTherm.md#disabling-a-circuit) required by your model.
+If the Slave device is still providing central heating, open **OpenTherm settings → Circuit disabling action**. Choose the [disabling signal](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#disabling-a-circuit) required by your model.
 
 <a name="my-boiler-does-not-have-a-hot-water-heating-function-how-to-turn-it-off"></a>
 
@@ -83,7 +83,7 @@ Turn off DHW support in **OpenTherm settings**.
 
 Check DHW support in **OpenTherm settings**, the DHW enable switch, target temperature and overheat indicator.
 
-If DHW works while heating is on, check the heating circuit's disabling action. Review the [settings for your Slave device model](Compatibility.md#boilers), including DHW blocking and CH2.
+If DHW works while heating is on, check the heating circuit's disabling action. Review the [settings for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers), including DHW blocking and CH2.
 
 ### How can the flame be on at 0% modulation?
 
@@ -93,13 +93,13 @@ With the flame on, **0% relative modulation** means the burner is running at its
 
 ### How is power calculated? Can I use it to measure gas consumption?
 
-The [**Power** sensor](MQTT.md#default-sensor-topics) shows estimated thermal output in kW. The calculation uses relative modulation and the configured minimum and maximum output. Set these limits using the appliance specifications.
+The [**Power** sensor](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics) shows estimated thermal output in kW. The calculation uses relative modulation and the configured minimum and maximum output. Set these limits using the appliance specifications.
 
 Use gas meter readings to measure gas consumption.
 
 ### Why did emergency mode start after an indoor sensor or the network went offline?
 
-Emergency mode depends on the [sensors required by your controller](Heating-and-OpenTherm.md#protections-and-emergency-mode). Equitherm needs outdoor temperature. PID without Equitherm and the Slave device's native weather compensation need indoor temperature.
+Emergency mode depends on the [sensors required by your controller](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#protections-and-emergency-mode). Equitherm needs outdoor temperature. PID without Equitherm and the Slave device's native weather compensation need indoor temperature.
 
 1. Check the required sensor's connection. If its readings arrive over the network, check that feed too.
 2. For a MANUAL sensor, find out when its last update arrived. The sensor goes offline after ten minutes without an update.
@@ -111,7 +111,7 @@ Until recovery, OTGateway uses the temperature in **Emergency mode settings**.
 
 ### Why are pressure, flow or fault codes missing on a connected boiler?
 
-An OpenTherm connection means that the Slave device answers status requests. Support for each reading depends on the [model and control board](Compatibility.md#boilers).
+An OpenTherm connection means that the Slave device answers status requests. Support for each reading depends on the [model and control board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers).
 
 For **pressure and DHW flow**, check that the sensor is enabled and connected. A working flow sensor can read zero with the tap closed.
 
@@ -119,15 +119,15 @@ For **faults and diagnostics**, the Dashboard has separate indicators. Look up t
 
 ### A temperature sensor is missing or has stopped updating
 
-In the [sensor settings](Sensors.md), check that the sensor is enabled, then verify **Type/source** and **Purpose**.
+In the [sensor settings](https://github.com/Laxilef/OTGateway/wiki/Sensors), check that the sensor is enabled, then verify **Type/source** and **Purpose**.
 
 - For a wired sensor, check the GPIO. For Dallas, check its address too.
 - For a Bluetooth thermometer, check the address and advertising format.
-- For MANUAL, check the last update time and the address receiving the reading — the [MQTT slug](MQTT.md#work-with-a-sensor-over-mqtt) or [REST ID](REST.md#sensors).
+- For MANUAL, check the last update time and the address receiving the reading — the [MQTT slug](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt) or [REST ID](https://github.com/Laxilef/OTGateway/wiki/REST#sensors).
 
 ### Can two Dallas probes share a GPIO?
 
-Yes, several probes can share a Dallas bus. [Configure each one separately](Sensors.md#connect-a-temperature-sensor). Use the same GPIO for all of them and each probe's own eight-byte address. Enable the sensors and check their readings.
+Yes, several probes can share a Dallas bus. [Configure each one separately](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor). Use the same GPIO for all of them and each probe's own eight-byte address. Enable the sensors and check their readings.
 
 > [!TIP]
 > If you leave an address unset, OTGateway can assign the first unclaimed probe on the bus. Read back the saved addresses to identify the sensor in each location.
@@ -136,7 +136,7 @@ Yes, several probes can share a Dallas bus. [Configure each one separately](Sens
 
 Check these three conditions.
 
-1. The [board and build support BLE](Compatibility.md#temperature-sensors).
+1. The [board and build support BLE](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors).
 2. A Bluetooth sensor is enabled and the thermometer's address is set.
 3. The thermometer advertises a supported format — ATC1441, PVVX or unencrypted BTHome v2.
 
@@ -144,17 +144,17 @@ Check the sensor's connection status after the next broadcast.
 
 ### Can sensors in several locations or in Home Assistant control heating?
 
-Configure each sensor separately. Assign the [**Indoor temperature** purpose](Sensors.md#choose-a-purpose) to sensors used for regulation. Under **Heating settings**, choose the average, minimum or maximum reading. Assign **Temperature** to sensors used for display.
+Configure each sensor separately. Assign the [**Indoor temperature** purpose](https://github.com/Laxilef/OTGateway/wiki/Sensors#choose-a-purpose) to sensors used for regulation. Under **Heating settings**, choose the average, minimum or maximum reading. Assign **Temperature** to sensors used for display.
 
 These readings feed one controller with a shared indoor target. Zones with separate schedules and valves require zone control.
 
-You can [send a Zigbee sensor or weather reading from Home Assistant](Home-Assistant.md#report-a-temperature-sensor) to a MANUAL sensor. Refresh it within ten minutes, even if the value stays the same.
+You can [send a Zigbee sensor or weather reading from Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#report-a-temperature-sensor) to a MANUAL sensor. Refresh it within ten minutes, even if the value stays the same.
 
 ## MQTT and Home Assistant
 
 ### MQTT is connected. Where do I find the device or send a heating command?
 
-For **Home Assistant**, connect OTGateway and the MQTT integration to the same broker. Enable **Home Assistant Discovery** in the device's MQTT settings. Continue with the [Home Assistant integration instructions](Home-Assistant.md).
+For **Home Assistant**, connect OTGateway and the MQTT integration to the same broker. Enable **Home Assistant Discovery** in the device's MQTT settings. Continue with the [Home Assistant integration instructions](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant).
 
 For **your own MQTT client**, use the prefix configured on OTGateway.
 
@@ -163,7 +163,7 @@ For **your own MQTT client**, use the prefix configured on OTGateway.
 - Check the accepted value in OTGateway's publication on `<prefix>/settings/heating/target`.
 - Read actual heating activity from `<prefix>/state/slave/heating/active`.
 
-See the example for [following a heating request](MQTT.md#follow-a-heating-request-over-opentherm).
+See the example for [following a heating request](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm).
 
 ### Why are many entities unavailable in Home Assistant after a firmware upgrade?
 
@@ -178,7 +178,7 @@ When you upgrade from an older OTGateway firmware to the latest release, Home As
 
 ### An entity is disabled in Home Assistant
 
-1. Open the [OTGateway device page in Home Assistant](Home-Assistant.md#existing-dashboards-and-automations).
+1. Open the [OTGateway device page in Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#existing-dashboards-and-automations).
 2. Expand the hidden entities and select the sensor or setting.
 3. Enable the entity in its settings.
 
@@ -201,7 +201,7 @@ Check **Uptime** and **Last reset reason** on the Dashboard. The same informatio
 - If uptime keeps increasing, check the Wi-Fi and broker connections.
 - If uptime started over, note the reset reason, firmware version and board.
 
-After an exception or panic, save the available core dump and the ELF for that build for [analysis](Core-dump-analysis.md).
+After an exception or panic, save the available core dump and the ELF for that build for [analysis](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis).
 
 ### How do I see what the device is doing?
 

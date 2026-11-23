@@ -1,6 +1,6 @@
 # REST API
 
-**English** · [Русский](../RU/REST.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-REST)
 
 The REST API is available at the ESP32's address over HTTP on port 80. It returns OTGateway state, OpenTherm Slave device data and sensor readings, and accepts settings changes and commands.
 
@@ -383,7 +383,7 @@ Read a section with GET. To change a setting, POST to the same URL. Include only
 }
 ```
 
-The Equitherm coefficients are described under [Curve parameters](Heating-and-OpenTherm.md#curve-parameters).
+The Equitherm coefficients are described under [Curve parameters](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#curve-parameters).
 
 ### External pump — `/api/settings/ext_pump`
 
@@ -658,7 +658,7 @@ Check `target` in the response — `50` confirms the accepted setting. Then repe
 ```
 
 OTGateway calculates `master.heating.setpoint_temp` according to the
-[heating mode](Heating-and-OpenTherm.md#choose-what-the-heating-target-means). The Slave device
+[heating mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#choose-what-the-heating-target-means). The Slave device
 reports heating activity in `slave.heating.active` and burner operation in `slave.flame`.
 To check the measured flow temperature,
 [read **Heating temp**](#read-a-physical-sensor).
@@ -778,4 +778,4 @@ POST returns HTTP `201` with the accepted reading. GET returns the current readi
 > [!IMPORTANT]
 > Keep the interval between readings under ten minutes, even if the temperature stays the same.
 
-To disable the sensor, POST `{"enabled":false}` to `/api/sensor?id=11`. After renaming it, update the slug in its [MQTT topics](MQTT.md#work-with-a-sensor-over-mqtt) as well.
+To disable the sensor, POST `{"enabled":false}` to `/api/sensor?id=11`. After renaming it, update the slug in its [MQTT topics](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt) as well.

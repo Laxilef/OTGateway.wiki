@@ -1,6 +1,6 @@
 # OTGateway
 
-**English** · [Русский](../RU/Home.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Home)
 
 OTGateway is ESP32 firmware that lets you control an OpenTherm appliance from a browser, Home Assistant or your own application. The ESP32 connects to the appliance through an OpenTherm adapter and to your home network over Wi-Fi.
 
@@ -10,7 +10,7 @@ OpenTherm connects two devices. The **Master** selects operating modes, sends ta
 
 OTGateway communicates with the Slave device throughout normal operation. It sends heating and domestic hot water (DHW) requests, target temperatures (setpoints) and other control parameters over OpenTherm. Replies provide circuit status, sensor readings, fault information and limits reported by the Slave device.
 
-You choose a temperature in the web interface or an application. With [direct control](Heating-and-OpenTherm.md#direct-control), OTGateway sends your chosen flow setpoint to the Slave device. [Weather compensation](Heating-and-OpenTherm.md#equitherm) calculates the setpoint using outdoor temperature, while the [PID controller](Heating-and-OpenTherm.md#pid) uses indoor temperature. You can also [combine the two](Heating-and-OpenTherm.md#using-equitherm-with-pid).
+You choose a temperature in the web interface or an application. With [direct control](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#direct-control), OTGateway sends your chosen flow setpoint to the Slave device. [Weather compensation](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#equitherm) calculates the setpoint using outdoor temperature, while the [PID controller](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#pid) uses indoor temperature. You can also [combine the two](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#using-equitherm-with-pid).
 
 Setpoints and Slave device replies are stored in ESP32 memory. This lets OTGateway handle OpenTherm communication, regulation and network applications at the same time.
 
@@ -47,7 +47,7 @@ Slave device communication, sensor readings and networking need different update
 
 Tasks within a group run in turn. Groups run independently and exchange results through shared data in memory. Each task uses the latest available values when it next runs.
 
-A temperature reading can come from the Slave device, a [wired or Bluetooth sensor connected to the ESP32](Sensors.md), or [another system](Sensors.md#supply-a-reading-from-another-system). The sensor's purpose determines which calculations use its reading.
+A temperature reading can come from the Slave device, a [wired or Bluetooth sensor connected to the ESP32](https://github.com/Laxilef/OTGateway/wiki/Sensors), or [another system](https://github.com/Laxilef/OTGateway/wiki/Sensors#supply-a-reading-from-another-system). The sensor's purpose determines which calculations use its reading.
 
 ## Settings, state and readings
 
@@ -65,8 +65,8 @@ The built-in **web interface** opens in a browser at the ESP32's address. The Da
 
 Your applications can use two interfaces.
 
-- **[REST](REST.md)** returns data in response to HTTP requests and accepts settings changes in JSON.
-- **[MQTT](MQTT.md)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](Home-Assistant.md)**, OTGateway automatically publishes entity configurations.
+- **[REST](https://github.com/Laxilef/OTGateway/wiki/REST)** returns data in response to HTTP requests and accepts settings changes in JSON.
+- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations.
 
 Background tasks poll the Slave device on their own schedule. REST returns the latest data held in memory, while MQTT sends it when publishing. Connection status shows whether a reading's source is available.
 
@@ -74,7 +74,7 @@ Background tasks poll the Slave device on their own schedule. REST returns the l
 
 For a new board, start [with the latest release](https://github.com/Laxilef/OTGateway/releases).
 
-1. Choose a [supported ESP32 board](Compatibility.md#boards) and an [OpenTherm adapter](OT-adapters.md). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
-2. [Upload the firmware and its matching filesystem image to the ESP32](Installation-and-upgrade.md#first-installation).
+1. Choose a [supported ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) and an [OpenTherm adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
+2. [Upload the firmware and its matching filesystem image to the ESP32](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation).
 3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32.
-4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](Heating-and-OpenTherm.md).
+4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).

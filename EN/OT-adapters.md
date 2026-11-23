@@ -1,6 +1,6 @@
 # OT adapters
 
-**English** · [Русский](../RU/OT-adapters.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters)
 
 ## Adapters on sale
 
@@ -65,5 +65,5 @@ Several Dallas probes can share a bus and use the same connector.
 | Status | 2 flashes | Network connection lost |
 | Status | 3 flashes | No OpenTherm response |
 | Status | 4 flashes | The Slave device reports a fault |
-| Status | 5 flashes | [Emergency mode](Heating-and-OpenTherm.md#protections-and-emergency-mode) is active. Check the temperature sensor required by the selected controller |
+| Status | 5 flashes | [Emergency mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#protections-and-emergency-mode) is active. Check the temperature sensor required by the selected controller |
 | Status | 10 fast flashes | End of the sequence |

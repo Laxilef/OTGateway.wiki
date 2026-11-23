@@ -1,6 +1,6 @@
 # Sensors
 
-**English** · [Русский](../RU/Sensors.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors)
 
 ## Default sensors
 
@@ -22,11 +22,11 @@ REST counts from zero and the portal counts from one. For example, **Heating tem
 | 9 | Modulation level | Relative burner modulation | Yes |
 | 10 | Power | Estimate from the Slave device's modulation and the configured power range | Yes |
 
-The readings reported over OpenTherm depend on the Slave device. Check the sensor's connection status on the Dashboard, through [MQTT](MQTT.md#default-sensor-topics) or [REST](REST.md#default-sensor-ids).
+The readings reported over OpenTherm depend on the Slave device. Check the sensor's connection status on the Dashboard, through [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics) or [REST](https://github.com/Laxilef/OTGateway/wiki/REST#default-sensor-ids).
 
 ## Connect a temperature sensor
 
-Tested models are listed in the [compatibility table](Compatibility.md#temperature-sensors). For a wired sensor, choose a GPIO using the [map for your ESP32 board](Compatibility.md#boards). If you use an adapter connector, check [its pinout](OT-adapters.md#connection).
+Tested models are listed in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). For a wired sensor, choose a GPIO using the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards). If you use an adapter connector, check [its pinout](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
 
 1. Under **Sensors settings**, open **Indoor temp**, **Outdoor temp** or an unnamed entry for a new sensor.
 2. Give the sensor a distinct name and enable it.
@@ -57,7 +57,7 @@ Use this source when a reading is already available in home automation or anothe
 
 1. In the sensor settings, choose an existing sensor with the purpose you need. For example, you can use **Indoor temp** for **Indoor temperature**. To add a separate source, open an unnamed entry and give it a name such as **Indoor probe**.
 2. Select **Manual via MQTT/API** as the source, check the purpose, enable the sensor and save its settings.
-3. Set up updates through [MQTT](MQTT.md#work-with-a-sensor-over-mqtt), the [REST API](REST.md#supply-a-reading-from-another-system) or the [Home Assistant blueprint](Home-Assistant.md#report-a-temperature-sensor).
+3. Set up updates through [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt), the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#supply-a-reading-from-another-system) or the [Home Assistant blueprint](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#report-a-temperature-sensor).
 4. After the first update, check the reading and connection status on the Dashboard.
 
 Use the chosen sensor’s numeric ID for REST. MQTT uses the slug derived from the name, such as `indoor_temp` for **Indoor temp** or `indoor_probe` for **Indoor probe**. Renaming the sensor changes its MQTT address. Its numeric ID stays the same.

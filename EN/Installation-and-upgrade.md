@@ -1,8 +1,8 @@
 # Installation and upgrade
 
-**English** · [Русский](../RU/Installation-and-upgrade.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade)
 
-Installation uses two images — the firmware and the filesystem containing the web interface. Download both for [your ESP32 board](Compatibility.md#boards), **from the same version and build environment**. Before updating a configured device, [back up its settings](#backup-update-and-restore).
+Installation uses two images — the firmware and the filesystem containing the web interface. Download both for [your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards), **from the same version and build environment**. Before updating a configured device, [back up its settings](#backup-update-and-restore).
 
 ## First installation
 
@@ -23,7 +23,7 @@ Use the files attached to the [release you want to install](https://github.com/L
 3. Connect the ESP32 to your computer by USB or through a USB-to-UART adapter.
 4. Click **Connect**. In the browser dialog, select the board’s serial port and confirm the connection.
 5. Click **Flash** and wait for the write to finish.
-6. Restart the ESP32, then [set up Wi-Fi and check the OpenTherm connection](Home.md#quick-start).
+6. Restart the ESP32, then [set up Wi-Fi and check the OpenTherm connection](https://github.com/Laxilef/OTGateway/wiki#quick-start).
 
 ### ESP Flash Download Tool
 
@@ -38,7 +38,7 @@ Use the files attached to the [release you want to install](https://github.com/L
 6. Connect the ESP32 to your computer by USB or through a USB-to-UART adapter. Select the board’s port in **COM** and set **BAUD** to `921600`.
 7. If you want to erase the entire flash before installing, click **ERASE** and wait for it to finish.
 8. Click **START** and wait for both images to finish writing.
-9. Restart the ESP32, then [set up Wi-Fi and check the OpenTherm connection](Home.md#quick-start).
+9. Restart the ESP32, then [set up Wi-Fi and check the OpenTherm connection](https://github.com/Laxilef/OTGateway/wiki#quick-start).
 
 ### Build from source
 
@@ -50,7 +50,7 @@ From the project root, build the environment for your board. Use the following c
 pio run -e s3_mini
 ```
 
-The build for your [PlatformIO board environment](Compatibility.md#boards) runs Gulp, builds the filesystem and copies the versioned artifacts into `build/`. Keep the corresponding `.elf` with the binaries if you want to analyze a core dump later.
+The build for your [PlatformIO board environment](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) runs Gulp, builds the filesystem and copies the versioned artifacts into `build/`. Keep the corresponding `.elf` with the binaries if you want to analyze a core dump later.
 
 ## Backup, update and restore
 
@@ -82,8 +82,8 @@ For a partial restore, keep only the required sections in the JSON. A sensor's s
 
 ## MQTT and Home Assistant migration
 
-After updating, check that applications and automations use the current topics and command addresses. The [MQTT reference](MQTT.md#topic-structure-and-access) lists topics and access rights. The [sensor examples](MQTT.md#work-with-a-sensor-over-mqtt) explain how to supply readings from another system.
+After updating, check that applications and automations use the current topics and command addresses. The [MQTT reference](https://github.com/Laxilef/OTGateway/wiki/MQTT#topic-structure-and-access) lists topics and access rights. The [sensor examples](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt) explain how to supply readings from another system.
 
 Keep the previous MQTT prefix so Home Assistant recognizes the device. Check the Climate and PID entities used in dashboards and automations. Change a setting from Home Assistant and confirm that OTGateway returns the new value.
 
-If many entities on the device page are unavailable after updating, [refresh the OTGateway entity list in Home Assistant](FAQ-%26-Troubleshooting.md#why-are-many-entities-unavailable-in-home-assistant-after-a-firmware-upgrade).
+If many entities on the device page are unavailable after updating, [refresh the OTGateway entity list in Home Assistant](https://github.com/Laxilef/OTGateway/wiki/FAQ-%26-Troubleshooting#why-are-many-entities-unavailable-in-home-assistant-after-a-firmware-upgrade).

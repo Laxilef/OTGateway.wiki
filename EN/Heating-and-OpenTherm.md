@@ -1,6 +1,6 @@
 # Heating and OpenTherm
 
-**English** · [Русский](../RU/Heating-and-OpenTherm.md)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm)
 
 ## Choose what the heating target means
 
@@ -22,7 +22,7 @@ On the Dashboard, use **Heating** to enable the circuit and set its target. Unde
 
 Use **Max modulation level** to set the upper limit on relative modulation that OTGateway sends to the Slave device. For example, with a **60%** limit, a boiler that supports this setting can raise burner modulation only to **60%**, even when heat demand calls for **100%**.
 
-Some models need specific settings for the second circuit (CH2) or the summer/winter signal. Check the [settings reported for your Slave device model](Compatibility.md#boilers).
+Some models need specific settings for the second circuit (CH2) or the summer/winter signal. Check the [settings reported for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers).
 
 ### Domestic hot water (DHW)
 
@@ -70,7 +70,7 @@ To use direct control, turn off Equitherm, PID and native OTC in OTGateway. On t
 
 Equitherm adjusts the flow temperature as the weather changes. When the house loses more heat in colder weather, it raises the flow setpoint using the heating curve. When the weather warms up, it lowers the setpoint. Heating can therefore respond to changing heat loss before indoor temperature drops noticeably.
 
-Under **Sensors settings**, enable an outdoor temperature source and [set its purpose to **Outdoor temperature**](Sensors.md#choose-a-purpose). The curve can run on this reading alone. To have Equitherm also respond to the indoor temperature, enable a sensor with the **Indoor temperature** purpose and set the **T factor**.
+Under **Sensors settings**, enable an outdoor temperature source and [set its purpose to **Outdoor temperature**](https://github.com/Laxilef/OTGateway/wiki/Sensors#choose-a-purpose). The curve can run on this reading alone. To have Equitherm also respond to the indoor temperature, enable a sensor with the **Indoor temperature** purpose and set the **T factor**.
 
 The chart in **Settings → Equitherm settings** shows the flow temperature OTGateway requests at each outdoor temperature. Any correction from the indoor sensor is applied separately.
 
@@ -128,7 +128,7 @@ If you use hysteresis, turn it back on after tuning the curve.
 
 PID adjusts the flow temperature using the difference between desired and measured indoor temperature. It can account for solar heating, ventilation and other changes that outdoor temperature alone does not capture. When indoor temperature is below target, PID raises the flow setpoint. When it is above target, PID lowers it.
 
-Under **Sensors settings**, enable an indoor sensor and [set its purpose to **Indoor temperature**](Sensors.md#choose-a-purpose). This is the only sensor that standalone PID needs.
+Under **Sensors settings**, enable an indoor sensor and [set its purpose to **Indoor temperature**](https://github.com/Laxilef/OTGateway/wiki/Sensors#choose-a-purpose). This is the only sensor that standalone PID needs.
 
 For a slow heating system, start by tuning **P** and **I** and leave **D = 0**. The procedures below cover gradual tuning from observations and calculation from a temperature recording.
 
@@ -230,4 +230,4 @@ If a required temperature source remains unavailable for the configured delay, O
 | PID without Equitherm | Indoor temperature | Flow temperature |
 | Native OTC | Indoor temperature | Indoor temperature |
 
-Use [MQTT](MQTT.md#follow-a-heating-request-over-opentherm) or the [REST API](REST.md#follow-a-heating-request-over-opentherm) to check the calculated setpoint, the Slave device's reply and the actual flow temperature.
+Use [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm) or the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#follow-a-heating-request-over-opentherm) to check the calculated setpoint, the Slave device's reply and the actual flow temperature.
