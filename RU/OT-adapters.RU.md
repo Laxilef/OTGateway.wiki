@@ -19,7 +19,7 @@
 ## DIY
 
 [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/3D_PCB.png" alt="Плата адаптера в сборе" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_top.png" alt="Верхняя плата" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_bottom.png" alt="Нижняя плата" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_bottom.png)
-[<img src="https://github.com/user-attachments/assets/5e702485-0eee-4cf1-a420-b26988561a75" alt="Адаптер в корпусе" width="60%" />](https://github.com/user-attachments/assets/493ae6db-6399-475a-861b-e4aa20dd7d90)
+[<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/adapter_enclosure_preview.jpg" alt="Адаптер в корпусе" width="60%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/adapter_enclosure.jpg)
 
 У DIY-адаптера есть собственный блок питания. Плата помещается в двухмодульный [корпус D2MG для DIN-рейки](https://www.gainta.com/en/d2mg.html).
 
