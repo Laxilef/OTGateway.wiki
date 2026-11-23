@@ -4,6 +4,10 @@
 
 ## Boilers
 
+> [!IMPORTANT]
+> If your boiler is not on this list, it does **not mean** the project will not work with it.<br>
+> In most cases, the project is compatible with any boilers that support connecting devices via the OpenTherm protocol.
+
 The tables collect user reports of boilers connected to OTGateway. The boiler is the OpenTherm Slave and the ESP32 is the Master.
 
 For each model, they list the **Master member ID** to set on the ESP32, the tested [OpenTherm settings](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) and any limitations. ✅ means a setting is enabled, ❌ means it is disabled.
