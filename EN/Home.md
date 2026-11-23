@@ -1,0 +1,80 @@
+# OTGateway
+
+**English** · [Русский](../RU/Home.md)
+
+OTGateway is ESP32 firmware that lets you control an OpenTherm appliance from a browser, Home Assistant or your own application. The ESP32 connects to the appliance through an OpenTherm adapter and to your home network over Wi-Fi.
+
+OpenTherm connects two devices. The **Master** selects operating modes, sends target temperatures and requests data. The **Slave** accepts commands and replies to requests. OTGateway on the ESP32 takes the Master role. Any device that supports the OpenTherm Slave role can be connected. Its capabilities determine which functions are available.
+
+## Control and feedback
+
+OTGateway communicates with the Slave device throughout normal operation. It sends heating and domestic hot water (DHW) requests, target temperatures (setpoints) and other control parameters over OpenTherm. Replies provide circuit status, sensor readings, fault information and limits reported by the Slave device.
+
+You choose a temperature in the web interface or an application. With [direct control](Heating-and-OpenTherm.md#direct-control), OTGateway sends your chosen flow setpoint to the Slave device. [Weather compensation](Heating-and-OpenTherm.md#equitherm) calculates the setpoint using outdoor temperature, while the [PID controller](Heating-and-OpenTherm.md#pid) uses indoor temperature. You can also [combine the two](Heating-and-OpenTherm.md#using-equitherm-with-pid).
+
+Setpoints and Slave device replies are stored in ESP32 memory. This lets OTGateway handle OpenTherm communication, regulation and network applications at the same time.
+
+```mermaid
+flowchart TB
+    slave["OpenTherm Slave device"]
+
+    subgraph esp["ESP32 with OTGateway"]
+        exchange["Slave device communication"]
+        data["Current state<br/>and readings in memory"]
+        settings["Settings"]
+        control["Regulation<br/>and protections"]
+
+        exchange -->|Slave device replies| data
+        data --> control
+        settings --> control
+        control -->|Setpoints and commands| exchange
+    end
+
+    slave <-->|OpenTherm through adapter| exchange
+    sensors["ESP32 sensors"] --> data
+    data -->|Read| apps["Browser and applications<br/>HTTP · MQTT through broker"]
+    apps -->|Change settings| settings
+```
+
+## Background tasks
+
+Slave device communication, sensor readings and networking need different update intervals. The firmware divides this work into small background tasks (`Task`), organised into four groups.
+
+- **OpenTherm** handles bus communication. Its tasks send setpoints and circuit enables and read the Slave device's status, measurements and diagnostics.
+- **Sensors** reads ESP32 sensors, processes measurements and checks that they are up to date. It combines readings by purpose to provide indoor, outdoor and circuit temperatures.
+- **Core** calculates setpoints, checks protections, saves settings and publishes MQTT data.
+- **System** maintains the network connection, monitors the ESP32 and performs maintenance, including device restarts.
+
+Tasks within a group run in turn. Groups run independently and exchange results through shared data in memory. Each task uses the latest available values when it next runs.
+
+A temperature reading can come from the Slave device, a [wired or Bluetooth sensor connected to the ESP32](Sensors.md), or [another system](Sensors.md#supply-a-reading-from-another-system). The sensor's purpose determines which calculations use its reading.
+
+## Settings, state and readings
+
+Your selected modes, target temperatures, controller parameters, sensor configuration and network connection details are saved in flash memory. After a restart, OTGateway loads these settings and resumes operation with them.
+
+Current state is held in RAM. For OTGateway, this includes calculated setpoints, circuit enables, protections and emergency mode status. For the Slave device, it includes reported heating and DHW activity, flame status, modulation and faults. RAM also holds the latest sensor readings.
+
+When troubleshooting, compare OTGateway's request with the Slave device's response. The heating enable shows that the firmware allows the circuit to operate. Actual heating activity is reported by the Slave device itself.
+
+After a restart, OTGateway polls its data sources again, recalculates setpoints and checks protection conditions.
+
+## Local network access
+
+The built-in **web interface** opens in a browser at the ESP32's address. The Dashboard provides heating and DHW controls, status and readings.
+
+Your applications can use two interfaces.
+
+- **[REST](REST.md)** returns data in response to HTTP requests and accepts settings changes in JSON.
+- **[MQTT](MQTT.md)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](Home-Assistant.md)**, OTGateway automatically publishes entity configurations.
+
+Background tasks poll the Slave device on their own schedule. REST returns the latest data held in memory, while MQTT sends it when publishing. Connection status shows whether a reading's source is available.
+
+## Quick start
+
+For a new board, start [with the latest release](https://github.com/Laxilef/OTGateway/releases).
+
+1. Choose a [supported ESP32 board](Compatibility.md#boards) and an [OpenTherm adapter](OT-adapters.md). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
+2. [Upload the firmware and its matching filesystem image to the ESP32](Installation-and-upgrade.md#first-installation).
+3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32.
+4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](Heating-and-OpenTherm.md).
