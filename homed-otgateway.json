@@ -1,0 +1,775 @@
+{
+  "active": true,
+  "id": "otgateway",
+  "name": "OTGateway",
+  "real": true,
+  "cloud": false,
+  "discovery": false,
+  "exposes": [
+    "heatingEnabled",
+    "heatingTargetTemperature",
+    "heatingMinTemperature",
+    "heatingMaxTemperature",
+    "heatingTurbo",
+    "heatingHysteresisEnabled",
+    "heatingHysteresis",
+    "pidEnabled",
+    "pidPFactor",
+    "pidIFactor",
+    "pidDFactor",
+    "pidDt",
+    "pidMinTemperature",
+    "pidMaxTemperature",
+    "pidDeadbandEnabled",
+    "pidDeadbandPMultiplier",
+    "pidDeadbandIMultiplier",
+    "pidDeadbandDMultiplier",
+    "pidDeadbandThresholdHigh",
+    "pidDeadbandThresholdLow",
+    "equithermEnabled",
+    "equithermSlope",
+    "equithermExponent",
+    "equithermShift",
+    "equithermTargetDiffFactor",
+    "heatingRequested",
+    "heatingActive",
+    "heatingBlocking",
+    "heatingOverheat",
+    "heatingFreezing",
+    "heatingIndoorTemperature",
+    "heatingOutdoorTemperature",
+    "emergencyState",
+    "dhwEnabled",
+    "dhwTargetTemperature",
+    "dhwMinTemperature",
+    "dhwMaxTemperature",
+    "dhwRequested",
+    "dhwActive",
+    "dhwOverheat",
+    "openthermConnectionState",
+    "flameState",
+    "coolingActive",
+    "faultState",
+    "faultCode",
+    "faultReset",
+    "diagState",
+    "diagCode",
+    "diagReset",
+    "externalPumpState",
+    "cascadeControlInputState",
+    "cascadeControlOutputState",
+    "uptime",
+    "restart",
+    "outdoorTemperature",
+    "indoorTemperature",
+    "indoorTemperatureConnected",
+    "heatingCurrentTemperature",
+    "heatingReturnTemperature",
+    "heatingSetpointTemperature",
+    "dhwCurrentTemperature",
+    "dhwFlowRate",
+    "exhaustTemperature",
+    "pressure",
+    "modulationLevel",
+    "power"
+  ],
+  "options": {
+    "heatingEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "heatingTargetTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 99.9,
+      "step": 0.1,
+      "unit": "°C"
+    },
+    "heatingMinTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "°C"
+    },
+    "heatingMaxTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "°C"
+    },
+    "heatingTurbo": {
+      "type": "toggle",
+      "control": true
+    },
+    "heatingHysteresisEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "heatingHysteresis": {
+      "type": "number",
+      "min": 0,
+      "max": 15,
+      "step": 0.01,
+      "unit": "°C"
+    },
+    "pidEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "pidPFactor": {
+      "type": "number",
+      "min": 0.001,
+      "max": 1000,
+      "step": 0.001
+    },
+    "pidIFactor": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 0.0001
+    },
+    "pidDFactor": {
+      "type": "number",
+      "min": 0,
+      "max": 100000,
+      "step": 0.1
+    },
+    "pidDt": {
+      "type": "number",
+      "min": 30,
+      "max": 1800,
+      "step": 1,
+      "unit": "s"
+    },
+    "pidMinTemperature": {
+      "type": "number",
+      "min": -99,
+      "max": 99,
+      "step": 1,
+      "unit": "°C"
+    },
+    "pidMaxTemperature": {
+      "type": "number",
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "unit": "°C"
+    },
+    "pidDeadbandEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "pidDeadbandPMultiplier": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    "pidDeadbandIMultiplier": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    "pidDeadbandDMultiplier": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    "pidDeadbandThresholdHigh": {
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 0.01,
+      "unit": "°C"
+    },
+    "pidDeadbandThresholdLow": {
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 0.01,
+      "unit": "°C"
+    },
+    "equithermEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "equithermSlope": {
+      "type": "number",
+      "min": 0.001,
+      "max": 10,
+      "step": 0.001
+    },
+    "equithermExponent": {
+      "type": "number",
+      "min": 0.011,
+      "max": 2,
+      "step": 0.001
+    },
+    "equithermShift": {
+      "type": "number",
+      "min": -15,
+      "max": 15,
+      "step": 0.01,
+      "unit": "°C"
+    },
+    "equithermTargetDiffFactor": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "step": 0.001
+    },
+    "heatingRequested": {
+      "type": "binary"
+    },
+    "heatingActive": {
+      "type": "binary"
+    },
+    "heatingBlocking": {
+      "type": "binary"
+    },
+    "heatingOverheat": {
+      "type": "binary"
+    },
+    "heatingFreezing": {
+      "type": "binary"
+    },
+    "heatingIndoorTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "heatingOutdoorTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "emergencyState": {
+      "type": "binary"
+    },
+    "dhwEnabled": {
+      "type": "toggle",
+      "control": true
+    },
+    "dhwTargetTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 99.9,
+      "step": 0.1,
+      "unit": "°C"
+    },
+    "dhwMinTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "°C"
+    },
+    "dhwMaxTemperature": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "°C"
+    },
+    "dhwRequested": {
+      "type": "binary"
+    },
+    "dhwActive": {
+      "type": "binary"
+    },
+    "dhwOverheat": {
+      "type": "binary"
+    },
+    "openthermConnectionState": {
+      "type": "binary"
+    },
+    "flameState": {
+      "type": "binary"
+    },
+    "coolingActive": {
+      "type": "binary"
+    },
+    "faultState": {
+      "type": "binary"
+    },
+    "faultCode": {
+      "type": "sensor"
+    },
+    "faultReset": {
+      "type": "button"
+    },
+    "diagState": {
+      "type": "binary"
+    },
+    "diagCode": {
+      "type": "sensor"
+    },
+    "diagReset": {
+      "type": "button"
+    },
+    "externalPumpState": {
+      "type": "binary"
+    },
+    "cascadeControlInputState": {
+      "type": "binary"
+    },
+    "cascadeControlOutputState": {
+      "type": "binary"
+    },
+    "uptime": {
+      "type": "sensor",
+      "unit": "s",
+      "class": "duration",
+      "state": "measurement",
+      "round": 0
+    },
+    "restart": {
+      "type": "button"
+    },
+    "outdoorTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "indoorTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "indoorTemperatureConnected": {
+      "type": "binary"
+    },
+    "heatingCurrentTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "heatingReturnTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "heatingSetpointTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "dhwCurrentTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "dhwFlowRate": {
+      "type": "sensor",
+      "unit": "L/min",
+      "class": "volume_flow_rate",
+      "state": "measurement",
+      "round": 1
+    },
+    "exhaustTemperature": {
+      "type": "sensor",
+      "unit": "°C",
+      "class": "temperature",
+      "state": "measurement",
+      "round": 1
+    },
+    "pressure": {
+      "type": "sensor",
+      "unit": "bar",
+      "class": "pressure",
+      "state": "measurement",
+      "round": 2
+    },
+    "modulationLevel": {
+      "type": "sensor",
+      "unit": "%",
+      "state": "measurement",
+      "round": 0
+    },
+    "power": {
+      "type": "sensor",
+      "unit": "kW",
+      "class": "power",
+      "state": "measurement",
+      "round": 2
+    }
+  },
+  "bindings": {
+    "heatingEnabled": {
+      "inTopic": "<prefix>/settings/heating/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/heating/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingTargetTemperature": {
+      "inTopic": "<prefix>/settings/heating/target",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/heating/target/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingMinTemperature": {
+      "inTopic": "<prefix>/settings/heating/min_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/heating/min_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingMaxTemperature": {
+      "inTopic": "<prefix>/settings/heating/max_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/heating/max_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingTurbo": {
+      "inTopic": "<prefix>/settings/heating/turbo",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/heating/turbo/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingHysteresisEnabled": {
+      "inTopic": "<prefix>/settings/heating/hysteresis/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/heating/hysteresis/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingHysteresis": {
+      "inTopic": "<prefix>/settings/heating/hysteresis/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/heating/hysteresis/value/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidEnabled": {
+      "inTopic": "<prefix>/settings/pid/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/pid/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidPFactor": {
+      "inTopic": "<prefix>/settings/pid/p_factor",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/p_factor/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidIFactor": {
+      "inTopic": "<prefix>/settings/pid/i_factor",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/i_factor/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDFactor": {
+      "inTopic": "<prefix>/settings/pid/d_factor",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/d_factor/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDt": {
+      "inTopic": "<prefix>/settings/pid/dt",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/dt/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidMinTemperature": {
+      "inTopic": "<prefix>/settings/pid/min_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/min_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidMaxTemperature": {
+      "inTopic": "<prefix>/settings/pid/max_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/max_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandEnabled": {
+      "inTopic": "<prefix>/settings/pid/deadband/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/pid/deadband/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandPMultiplier": {
+      "inTopic": "<prefix>/settings/pid/deadband/p_multiplier",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/deadband/p_multiplier/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandIMultiplier": {
+      "inTopic": "<prefix>/settings/pid/deadband/i_multiplier",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/deadband/i_multiplier/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandDMultiplier": {
+      "inTopic": "<prefix>/settings/pid/deadband/d_multiplier",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/deadband/d_multiplier/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandThresholdHigh": {
+      "inTopic": "<prefix>/settings/pid/deadband/threshold_high",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/deadband/threshold_high/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "pidDeadbandThresholdLow": {
+      "inTopic": "<prefix>/settings/pid/deadband/threshold_low",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/pid/deadband/threshold_low/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "equithermEnabled": {
+      "inTopic": "<prefix>/settings/equitherm/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/equitherm/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "equithermSlope": {
+      "inTopic": "<prefix>/settings/equitherm/slope",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/equitherm/slope/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "equithermExponent": {
+      "inTopic": "<prefix>/settings/equitherm/exponent",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/equitherm/exponent/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "equithermShift": {
+      "inTopic": "<prefix>/settings/equitherm/shift",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/equitherm/shift/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "equithermTargetDiffFactor": {
+      "inTopic": "<prefix>/settings/equitherm/target_diff_factor",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/equitherm/target_diff_factor/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "heatingRequested": {
+      "inTopic": "<prefix>/state/master/heating/enabled",
+      "inPattern": "{{ value }}"
+    },
+    "heatingActive": {
+      "inTopic": "<prefix>/state/slave/heating/active",
+      "inPattern": "{{ value }}"
+    },
+    "heatingBlocking": {
+      "inTopic": "<prefix>/state/master/heating/blocking",
+      "inPattern": "{{ value }}"
+    },
+    "heatingOverheat": {
+      "inTopic": "<prefix>/state/master/heating/overheat",
+      "inPattern": "{{ value }}"
+    },
+    "heatingFreezing": {
+      "inTopic": "<prefix>/state/master/heating/freezing",
+      "inPattern": "{{ value }}"
+    },
+    "heatingIndoorTemperature": {
+      "inTopic": "<prefix>/state/master/heating/indoor_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "heatingOutdoorTemperature": {
+      "inTopic": "<prefix>/state/master/heating/outdoor_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "emergencyState": {
+      "inTopic": "<prefix>/state/master/emergency/state",
+      "inPattern": "{{ value }}"
+    },
+    "dhwEnabled": {
+      "inTopic": "<prefix>/settings/dhw/enabled",
+      "inPattern": "{{ value }}",
+      "outTopic": "<prefix>/settings/dhw/enabled/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "dhwTargetTemperature": {
+      "inTopic": "<prefix>/settings/dhw/target",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/dhw/target/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "dhwMinTemperature": {
+      "inTopic": "<prefix>/settings/dhw/min_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/dhw/min_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "dhwMaxTemperature": {
+      "inTopic": "<prefix>/settings/dhw/max_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}",
+      "outTopic": "<prefix>/settings/dhw/max_temp/set",
+      "outPattern": "{{ value }}",
+      "retain": false
+    },
+    "dhwRequested": {
+      "inTopic": "<prefix>/state/master/dhw/enabled",
+      "inPattern": "{{ value }}"
+    },
+    "dhwActive": {
+      "inTopic": "<prefix>/state/slave/dhw/active",
+      "inPattern": "{{ value }}"
+    },
+    "dhwOverheat": {
+      "inTopic": "<prefix>/state/master/dhw/overheat",
+      "inPattern": "{{ value }}"
+    },
+    "openthermConnectionState": {
+      "inTopic": "<prefix>/state/slave/connected",
+      "inPattern": "{{ value }}"
+    },
+    "flameState": {
+      "inTopic": "<prefix>/state/slave/flame",
+      "inPattern": "{{ value }}"
+    },
+    "coolingActive": {
+      "inTopic": "<prefix>/state/slave/cooling/active",
+      "inPattern": "{{ value }}"
+    },
+    "faultState": {
+      "inTopic": "<prefix>/state/slave/fault/active",
+      "inPattern": "{{ value }}"
+    },
+    "faultCode": {
+      "inTopic": "<prefix>/state/slave/fault/code",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "faultReset": {
+      "outTopic": "<prefix>/actions/reset_fault/set",
+      "outPattern": "true",
+      "retain": false
+    },
+    "diagState": {
+      "inTopic": "<prefix>/state/slave/diag/active",
+      "inPattern": "{{ value }}"
+    },
+    "diagCode": {
+      "inTopic": "<prefix>/state/slave/diag/code",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "diagReset": {
+      "outTopic": "<prefix>/actions/reset_diagnostic/set",
+      "outPattern": "true",
+      "retain": false
+    },
+    "externalPumpState": {
+      "inTopic": "<prefix>/state/master/ext_pump/state",
+      "inPattern": "{{ value }}"
+    },
+    "cascadeControlInputState": {
+      "inTopic": "<prefix>/state/master/cascade_control/input",
+      "inPattern": "{{ value }}"
+    },
+    "cascadeControlOutputState": {
+      "inTopic": "<prefix>/state/master/cascade_control/output",
+      "inPattern": "{{ value }}"
+    },
+    "uptime": {
+      "inTopic": "<prefix>/state/master/uptime",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "restart": {
+      "outTopic": "<prefix>/actions/restart/set",
+      "outPattern": "true",
+      "retain": false
+    },
+    "outdoorTemperature": {
+      "inTopic": "<prefix>/sensors/outdoor_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "indoorTemperature": {
+      "inTopic": "<prefix>/sensors/indoor_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "indoorTemperatureConnected": {
+      "inTopic": "<prefix>/sensors/indoor_temp/connected",
+      "inPattern": "{{ value }}"
+    },
+    "heatingCurrentTemperature": {
+      "inTopic": "<prefix>/sensors/heating_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "heatingReturnTemperature": {
+      "inTopic": "<prefix>/sensors/heating_return_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "heatingSetpointTemperature": {
+      "inTopic": "<prefix>/state/master/heating/setpoint_temp",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "dhwCurrentTemperature": {
+      "inTopic": "<prefix>/sensors/dhw_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "dhwFlowRate": {
+      "inTopic": "<prefix>/sensors/dhw_flow_rate/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "exhaustTemperature": {
+      "inTopic": "<prefix>/sensors/exhaust_temp/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "pressure": {
+      "inTopic": "<prefix>/sensors/pressure/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "modulationLevel": {
+      "inTopic": "<prefix>/sensors/modulation_level/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    },
+    "power": {
+      "inTopic": "<prefix>/sensors/power/value",
+      "inPattern": "{{ value if value is number else _NULL_ }}"
+    }
+  },
+  "availabilityTopic": "<prefix>/status",
+  "availabilityPattern": "{{ value }}"
+}

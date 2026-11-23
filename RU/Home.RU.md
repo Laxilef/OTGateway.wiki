@@ -90,7 +90,7 @@ flowchart TB
 Для собственных приложений доступны два интерфейса.
 
 - **[REST](https://github.com/Laxilef/OTGateway/wiki/REST.RU)** возвращает данные по HTTP-запросу и принимает изменения настроек в JSON.
-- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)** публикует данные через настроенный брокер и принимает команды в топиках управления. Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)** OTGateway автоматически публикует конфигурации сущностей.
+- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)** публикует данные через настроенный брокер и принимает команды в топиках управления. Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)** OTGateway автоматически публикует конфигурации сущностей. Для **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd.RU)** доступно готовое описание устройства Custom.
 
 Опрос Slave устройства идёт по расписанию фоновых задач. REST возвращает последние полученные данные из памяти, MQTT отправляет их при публикации. Состояние подключения показывает, доступен ли источник показания.
 

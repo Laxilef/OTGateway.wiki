@@ -21,6 +21,7 @@
 - [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)
 - [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU)
 - [Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)
+- [HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd.RU)
 
 ## Диагностика
 - [Частые вопросы и диагностика](https://github.com/Laxilef/OTGateway/wiki/FAQ-%26-Troubleshooting.RU)

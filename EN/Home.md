@@ -90,7 +90,7 @@ The built-in **web interface** opens in a browser at the ESP32's address. The Da
 Your applications can use two interfaces.
 
 - **[REST](https://github.com/Laxilef/OTGateway/wiki/REST)** returns data in response to HTTP requests and accepts settings changes in JSON.
-- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations.
+- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations. A Custom device template is available for **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd)**.
 
 Background tasks poll the Slave device on their own schedule. REST returns the latest data held in memory, while MQTT sends it when publishing. Connection status shows whether a reading's source is available.
 
