@@ -1,4 +1,6 @@
-<center>[English](https://github.com/Laxilef/OTGateway/wiki) · **Русский**</center>
+<p align="center">
+  <a href="https://github.com/Laxilef/OTGateway/wiki">English</a> · <strong>Русский</strong>
+</p>
 
 ## Установка
 - [Первая установка](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#первая-установка)

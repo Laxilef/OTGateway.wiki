@@ -1,6 +1,6 @@
 # Платы
 
-<center>[English](https://github.com/Laxilef/OTGateway/wiki/Boards) · **Русский**</center>
+[English](https://github.com/Laxilef/OTGateway/wiki/Boards) · **Русский**
 
 ## ESP32
 
