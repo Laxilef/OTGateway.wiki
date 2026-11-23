@@ -1,8 +1,8 @@
 # Installation and upgrade
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU)
 
-Installation uses two images — the firmware and the filesystem containing the web interface. Download both for [your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards), **from the same version and build environment**. Before updating a configured device, [back up its settings](#backup-update-and-restore).
+Installation uses two images — the firmware and the filesystem containing the web interface. Download both for [your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards), **from the same version and build environment**. Before updating a configured device, [back up its settings](#backup-update-and-restore).
 
 ## First installation
 
@@ -50,7 +50,7 @@ From the project root, build the environment for your board. Use the following c
 pio run -e s3_mini
 ```
 
-The build for your [PlatformIO board environment](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) runs Gulp, builds the filesystem and copies the versioned artifacts into `build/`. Keep the corresponding `.elf` with the binaries if you want to analyze a core dump later.
+The build for your [PlatformIO board environment](https://github.com/Laxilef/OTGateway/wiki/Boards) runs Gulp, builds the filesystem and copies the versioned artifacts into `build/`. Keep the corresponding `.elf` with the binaries if you want to analyze a core dump later.
 
 ## Backup, update and restore
 

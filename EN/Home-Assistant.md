@@ -1,6 +1,6 @@
 # Home Assistant
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Home-Assistant)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)
 
 OTGateway exchanges readings and commands with Home Assistant over MQTT. Enabling Discovery creates an OTGateway device and its entities in Home Assistant.
 

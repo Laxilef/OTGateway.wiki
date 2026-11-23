@@ -1,6 +1,6 @@
 # FAQ and troubleshooting
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-FAQ-%26-Troubleshooting)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/FAQ-%26-Troubleshooting.RU)
 
 ## Installation and connection
 
@@ -12,7 +12,7 @@ If an update leaves pages loading only partly or controls behaving incorrectly, 
 
 ### Which build do I need for my board?
 
-Find your board in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards). It lists the build name and GPIO map. For example, a Wemos S3 mini uses `s3_mini`. Download the firmware and filesystem with that name from the same release. The [first installation instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) list the files and flash offsets.
+Find your board in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Boards). It lists the build name and GPIO map. For example, a Wemos S3 mini uses `s3_mini`. Download the firmware and filesystem with that name from the same release. The [first installation instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) list the files and flash offsets.
 
 ### Can I keep my original OpenTherm thermostat on the same bus?
 
@@ -24,7 +24,7 @@ An on/off thermostat can signal demand through the **Cascade control input**. Ch
 
 1. On the Dashboard, check **OpenTherm connection**. Wi-Fi and MQTT have their own indicators.
 2. Make sure the Slave device supports OpenTherm and the adapter is connected to its OpenTherm terminals.
-3. Compare the [adapter wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection) and [board GPIOs](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) with **In GPIO** and **Out GPIO** in OTGateway settings.
+3. Compare the [adapter wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection) and [board GPIOs](https://github.com/Laxilef/OTGateway/wiki/Boards) with **In GPIO** and **Out GPIO** in OTGateway settings.
 
 > [!IMPORTANT]
 > On the project's adapter boards through revision 1.3, the printed input and output labels are reversed.
@@ -43,7 +43,7 @@ If the link works and only one reading is missing, continue with the [sensor che
 1. On the Dashboard, compare **Heating target temp**, **Heating setpoint temp** and **Heating enabled**. The [selected mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#choose-what-the-heating-target-means) determines whether you set indoor or heating fluid temperature.
 2. If OTGateway blocks heating, check hysteresis, overheat protection and the cascade control input.
 3. Check **Heating active** and **Flame**, which the Slave device reports. The appliance may take some time to respond after a setting is accepted.
-4. If [OTGateway requests heating](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm) and the Slave device stays idle, check limits on its panel and the [settings for your model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers). It may require a particular **Master member ID**, summer/winter mode or CH2 configuration.
+4. If [OTGateway requests heating](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm) and the Slave device stays idle, check limits on its panel and the [settings for your model](https://github.com/Laxilef/OTGateway/wiki/Boilers). It may require a particular **Master member ID**, summer/winter mode or CH2 configuration.
 
 <a name="my-boiler-display-does-not-update-with-the-new-setpoint"></a>
 
@@ -83,7 +83,7 @@ Turn off DHW support in **OpenTherm settings**.
 
 Check DHW support in **OpenTherm settings**, the DHW enable switch, target temperature and overheat indicator.
 
-If DHW works while heating is on, check the heating circuit's disabling action. Review the [settings for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers), including DHW blocking and CH2.
+If DHW works while heating is on, check the heating circuit's disabling action. Review the [settings for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Boilers), including DHW blocking and CH2.
 
 ### How can the flame be on at 0% modulation?
 
@@ -111,7 +111,7 @@ Until recovery, OTGateway uses the temperature in **Emergency mode settings**.
 
 ### Why are pressure, flow or fault codes missing on a connected boiler?
 
-An OpenTherm connection means that the Slave device answers status requests. Support for each reading depends on the [model and control board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers).
+An OpenTherm connection means that the Slave device answers status requests. Support for each reading depends on the [model and control board](https://github.com/Laxilef/OTGateway/wiki/Boilers).
 
 For **pressure and DHW flow**, check that the sensor is enabled and connected. A working flow sensor can read zero with the tap closed.
 
@@ -136,7 +136,7 @@ Yes, several probes can share a Dallas bus. [Configure each one separately](http
 
 Check these three conditions.
 
-1. The [board and build support BLE](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors).
+1. The [board and build support BLE](https://github.com/Laxilef/OTGateway/wiki/Boards).
 2. A Bluetooth sensor is enabled and the thermometer's address is set.
 3. The thermometer advertises a supported format — ATC1441, PVVX or unencrypted BTHome v2.
 

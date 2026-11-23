@@ -1,6 +1,6 @@
 # Analyzing ESP32 core dumps
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Core-dump-analysis)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis.RU)
 
 After an ESP32 crash, you can download a memory dump and turn it into a report of the cause, call stack and task state. Use `tools/analyze_coredump.py` for this.
 

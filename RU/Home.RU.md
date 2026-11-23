@@ -10,12 +10,31 @@ OTGateway — прошивка для ESP32, с которой можно упр
 
 OTGateway ведёт обмен со Slave устройством всё время, пока устройство работает. По OpenTherm он передаёт запросы отопления и горячего водоснабжения (ГВС), целевые температуры — уставки — и другие параметры управления. В ответах получает состояние контуров, показания датчиков, сведения об ошибках и ограничения, которые сообщает Slave устройство.
 
-Вы задаёте температуру в веб-интерфейсе или приложении. При [прямом управлении](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#прямое-управление) OTGateway передаёт Slave устройству установленную вами уставку теплоносителя. [Погодозависимая автоматика](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#погодозависимая-автоматика-equitherm) рассчитывает уставку с учётом погоды, а [ПИД-регулятор](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#пид-регулятор) использует температуру в помещении. Их можно применять [совместно](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#совместная-работа-пза-и-пид).
+Вы задаёте температуру в веб-интерфейсе или приложении. При [прямом управлении](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#прямое-управление) OTGateway передаёт Slave устройству установленную вами уставку теплоносителя. [Погодозависимая автоматика](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#погодозависимая-автоматика-equitherm) рассчитывает уставку с учётом погоды, а [ПИД-регулятор](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#пид-регулятор) использует температуру в помещении. Их можно применять [совместно](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#совместная-работа-пза-и-пид).
 
 Уставки и ответы Slave устройства хранятся в памяти ESP32. Благодаря этому OTGateway одновременно обслуживает обмен по OpenTherm, регулирование и сетевые приложения.
 
 ```mermaid
+---
+config:
+  layout: dagre
+  look: classic
+  flowchart:
+    diagramPadding: 8
+    padding: 8
+    minNodeWidth: 64
+    wrappingWidth: 210
+    nodeSpacing: 16
+    rankSpacing: 20
+    subGraphTitleMargin:
+      top: 6
+      bottom: 14
+---
 flowchart TB
+    accTitle: Управление и обратная связь в OTGateway
+    accDescr: Приложения читают состояние и меняют настройки по HTTP или через брокер MQTT. ESP32 хранит в памяти показания датчиков и ответы устройства. По этим данным и настройкам он рассчитывает уставки, применяет защиты и отправляет команды через адаптер OpenTherm.
+
+    apps["Браузер и приложения<br/>HTTP · MQTT через брокер"]
     slave["OpenTherm Slave устройство"]
 
     subgraph esp["ESP32 с OTGateway"]
@@ -32,8 +51,13 @@ flowchart TB
 
     slave <-->|OpenTherm через адаптер| exchange
     sensors["Датчики ESP32"] --> data
-    data -->|Чтение| apps["Браузер и приложения<br/>HTTP · MQTT через брокер"]
+    data -->|Чтение| apps
     apps -->|Изменение настроек| settings
+    classDef external fill:#87929f12,stroke:#808c99
+    classDef internal fill:#388bfd16,stroke:#5989b7
+    class apps,sensors,slave external
+    class settings,data,control,exchange internal
+    style esp fill:transparent,stroke:#808c99
 ```
 
 ## Фоновые задачи
@@ -47,7 +71,7 @@ flowchart TB
 
 Внутри группы задачи выполняются по очереди. Группы работают независимо и обмениваются результатами через общие данные в памяти. Каждая задача использует последние доступные значения при своём очередном запуске.
 
-Источником температуры может служить само Slave устройство, [проводной или Bluetooth-датчик ESP32](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors), а также [другая система](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors#передача-показаний-из-другой-системы). Назначение датчика определяет, в каких расчётах используется его показание.
+Источником температуры может служить само Slave устройство, [проводной или Bluetooth-датчик ESP32](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU), а также [другая система](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#передача-показаний-из-другой-системы). Назначение датчика определяет, в каких расчётах используется его показание.
 
 ## Настройки, состояние и показания
 
@@ -65,8 +89,8 @@ flowchart TB
 
 Для собственных приложений доступны два интерфейса.
 
-- **[REST](https://github.com/Laxilef/OTGateway/wiki/RU-REST)** возвращает данные по HTTP-запросу и принимает изменения настроек в JSON.
-- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT)** публикует данные через настроенный брокер и принимает команды в топиках управления. Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/RU-Home-Assistant)** OTGateway автоматически публикует конфигурации сущностей.
+- **[REST](https://github.com/Laxilef/OTGateway/wiki/REST.RU)** возвращает данные по HTTP-запросу и принимает изменения настроек в JSON.
+- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)** публикует данные через настроенный брокер и принимает команды в топиках управления. Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)** OTGateway автоматически публикует конфигурации сущностей.
 
 Опрос Slave устройства идёт по расписанию фоновых задач. REST возвращает последние полученные данные из памяти, MQTT отправляет их при публикации. Состояние подключения показывает, доступен ли источник показания.
 
@@ -74,7 +98,7 @@ flowchart TB
 
 Для новой платы начните [с последнего релиза](https://github.com/Laxilef/OTGateway/releases).
 
-1. Выберите [поддерживаемую плату ESP32](https://github.com/Laxilef/OTGateway/wiki/RU-Compatibility#платы) и [адаптер OpenTherm](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters). Соедините GPIO платы с адаптером, а его клеммы OpenTherm — со Slave устройством.
-2. [Загрузите на свою ESP32 прошивку и соответствующий ей образ файловой системы](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#первая-установка).
+1. Выберите [поддерживаемую плату ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU) и [адаптер OpenTherm](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU). Соедините GPIO платы с адаптером, а его клеммы OpenTherm — со Slave устройством.
+2. [Загрузите на свою ESP32 прошивку и соответствующий ей образ файловой системы](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#первая-установка).
 3. После первого запуска подключитесь к точке доступа OTGateway и откройте `http://192.168.4.1`. В **Настройках сети** укажите свою сеть Wi-Fi. После подключения открывайте веб-интерфейс по адресу, который роутер выдаст ESP32.
-4. В **Настройках OpenTherm** проверьте **Вход GPIO**, **Выход GPIO** и необходимые для вашего Slave устройства параметры. Убедитесь, что на Дашборде активен индикатор **Подключение к OpenTherm**, затем переходите к [настройке отопления и ГВС](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm).
+4. В **Настройках OpenTherm** проверьте **Вход GPIO**, **Выход GPIO** и необходимые для вашего Slave устройства параметры. Убедитесь, что на Дашборде активен индикатор **Подключение к OpenTherm**, затем переходите к [настройке отопления и ГВС](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU).

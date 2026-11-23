@@ -1,8 +1,6 @@
-# Совместимость
+# Котлы
 
-[English](https://github.com/Laxilef/OTGateway/wiki/Compatibility) · **Русский**
-
-## Котлы
+[English](https://github.com/Laxilef/OTGateway/wiki/Boilers) · **Русский**
 
 > [!IMPORTANT]
 > Если вашего котла нет в списке, это **не означает**, что он несовместим с OTGateway.<br>
@@ -10,11 +8,11 @@
 
 В таблицах собраны пользовательские отчёты о подключении котлов к OTGateway. В этой паре котёл работает как OpenTherm Slave, ESP32 — как Master.
 
-Для каждой модели указаны **Master member ID** для настройки ESP32, проверенные [параметры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#контуры-и-ограничения) и ограничения. ✅ означает включённую настройку, ❌ — отключённую.
+Для каждой модели указаны **Master member ID** для настройки ESP32, проверенные [параметры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#контуры-и-ограничения) и ограничения. ✅ означает включённую настройку, ❌ — отключённую.
 
 Учитывайте версию прошивки и плату управления из отчёта. Для модели, которой нет в таблице, уточните поддержку OpenTherm у производителя.
 
-### Baxi
+## Baxi
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -33,7 +31,7 @@
 | Baxi Slim 1.620 IN | по умолчанию | Плата **Siemens** — настройки по умолчанию.<br>Плата **Bertelli**:<br>✅ Летний/зимний режим в качестве состояния отопления.<br><br>**Любая плата** с бойлером косвенного нагрева:<br>❌ DHW blocking<br>✅ DHW blocking в качестве состояния ГВС<br>Настройки ГВС → Защита от перегрева → верхний порог 80, нижний 75.<br><br>**Любая плата** без бойлера косвенного нагрева:<br>✅ DHW blocking<br>❌ DHW blocking в качестве состояния ГВС | Недоступны давление и расход ГВС.<br><br>По отчёту пользователя, котёл зависает при запуске еженедельного цикла защиты от легионеллы. Для описанной установки потребовалось отключить этот цикл. На некоторых платах Bertelli 2023–2024 годов отключение невозможно. Автор отчёта указывает на возможность гарантийной замены. |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | по умолчанию | ✅ Канал 2 всегда вкл. | При `P67=0` и `P10=0` в сервисном меню котла |
 
-### Beretta
+## Beretta
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -41,14 +39,14 @@
 | Beretta MyNute X 30 R.S.I. | по умолчанию | ❌ Летний/зимний режим | Недоступные функции и показания<br>• Частота вращения вентилятора<br>• Расход ГВС<br>• Датчик CO₂ вытяжного воздуха |
 | Beretta MySmart 20 R.S.I. | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Датчик давления<br>• Частота вращения вентилятора<br>• Расход ГВС<br>• Датчик CO₂ вытяжного воздуха |
 
-### De Dietrich
+## De Dietrich
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
 | [De Dietrich PMC-M 24/28MI PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2117965798) | 11 | ✅ Летний/зимний режим<br>❌ Канал 2 всегда вкл. | Недоступные функции и показания<br>• Датчик давления<br>• Расход ГВС<br>• Температура дымовых газов |
 | [De Dietrich MS 24 FF](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2238776414) | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Код ошибки<br><br>Индикатор диагностики постоянно активен |
 
-### Ferroli
+## Ferroli
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -60,7 +58,7 @@
 | [Ferroli Fortuna F24](https://t.me/otgateway/9333/11878) | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Датчик давления<br>• Температура обратки отопления |
 | [Ferroli Bluehelix 25K50](https://t.me/otgateway/9333/10519) | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Датчик давления<br>• Температура дымовых газов |
 
-### Ideal
+## Ideal
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -68,7 +66,7 @@
 | [Ideal Vogue Max 32](https://community.home-assistant.io/t/opentherm-gateway-thermostat-with-full-integration-for-home-assistant/617228/86) | по умолчанию | по умолчанию | - |
 | [Ideal Logic Heat2 H18](https://github.com/Laxilef/OTGateway/issues/87) | по умолчанию | по умолчанию | Прибор передаёт пламя, состояния ошибки и диагностики с кодами, модуляцию и температуры подачи и обратки. Регулятор температуры на панели котла задаёт жёсткий верхний предел для команд OpenTherm. Выставите на панели значение не ниже наибольшей температуры, которую планируете запрашивать. |
 
-### Immergas
+## Immergas
 
 > [!NOTE]
 > Шина IMG-BUS у Immergas основана на OpenTherm с небольшими изменениями протокола.
@@ -79,21 +77,21 @@
 | [Immergas Victrix Zeus 25](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2453361792) | по умолчанию | ✅ Фикс для котлов Immergas | Недоступные функции и показания<br>• Расход ГВС |
 | [Immergas Eolo Mythos 24 4 R](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2503912005) | по умолчанию | ✅ Фикс для котлов Immergas<br>✅ Канал 2 всегда вкл. | - |
 
-### Intergas
+## Intergas
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
 | [Intergas Kombi Kompakt](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1842225464) | по умолчанию | по умолчанию | - |
 | [Intergas Xtreme 36](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2543886246) | 173 | по умолчанию | - |
 
-### Remeha
+## Remeha
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
 | [Remeha Calenta Ace 40C](https://github.com/Laxilef/OTGateway/issues/1#issuecomment-1726081554) | по умолчанию | по умолчанию | - |
 | [Remeha Avanta Plus 28C](https://t.me/otgateway/9333/9753) | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Датчик давления<br>• Расход ГВС<br>• Температура ГВС<br>• Температура дымовых газов |
 
-### Viessmann
+## Viessmann
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -101,7 +99,7 @@
 | [Viessmann Vitodens 100-W B1HC042](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2477352621) | по умолчанию | ✅ Дублировать параметры ГВС в канал 2 | - |
 | [Viessmann Vitodens 100-W B1KC150](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2481340813) | по умолчанию | ✅ Летний/зимний режим<br>✅ Дублировать параметры отопления в канал 2 | - |
 
-### Другие производители
+## Другие производители
 
 | Котёл | Master member ID | Необходимые настройки | Примечания |
 | --- | --- | --- | --- |
@@ -123,48 +121,3 @@
 | [Warmhaus Enerwa Plus](https://github.com/Laxilef/OTGateway/issues/131) | по умолчанию | ✅ Летний/зимний режим в качестве состояния отопления | - |
 | [EVAN EXPERT PLUS](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2726752852) | по умолчанию | по умолчанию | - |
 | [RED by Termet](https://t.me/otgateway/9333/10725) | по умолчанию | по умолчанию | Недоступные функции и показания<br>• Температура дымовых газов |
-
-## Платы
-
-### ESP32
-
-Имя окружения в таблице определяет, какие [образы прошивки и файловой системы](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#первая-установка) скачивать или собирать для платы.
-
-Карта GPIO показывает назначения по умолчанию со стороны ESP32. **Вход OpenTherm** принимает сигнал с адаптера, **Выход OpenTherm** передаёт сигнал на адаптер. Сверьте их со [схемой подключения своей ревизии адаптера](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters#подключение).
-
-| Плата | Карта GPIO по умолчанию | Окружение сборки | BLE |
-| --- | --- | --- | --- |
-| [Wemos S2 mini](https://www.wemos.cc/en/latest/s2/s2_mini.html) | <pre>Индикатор статуса:  11<br>Вход OpenTherm:     33<br>Выход OpenTherm:    35<br>Индикатор OT RX:    12<br>Наружный датчик:    9<br>Датчик в помещении: 7</pre> | `s2_mini` | Нет |
-| [Wemos S3 mini](https://www.wemos.cc/en/latest/s3/s3_mini.html) | <pre>Индикатор статуса:  11<br>Вход OpenTherm:     35<br>Выход OpenTherm:    36<br>Индикатор OT RX:    10<br>Наружный датчик:    13<br>Датчик в помещении: 12</pre> | `s3_mini` | Да |
-| [Wemos C3 mini](https://www.wemos.cc/en/latest/c3/c3_mini.html) | <pre>Индикатор статуса:  4<br>Вход OpenTherm:     8<br>Выход OpenTherm:    10<br>Индикатор OT RX:    5<br>Наружный датчик:    0<br>Датчик в помещении: 1</pre> | `c3_mini` | Да |
-| ESP32-C6 DevKitC-1 | <pre>Индикатор статуса:  11<br>Вход OpenTherm:     15<br>Выход OpenTherm:    23<br>Индикатор OT RX:    10<br>Наружный датчик:    0<br>Датчик в помещении: 0</pre> | `esp32_c6` | Да |
-| Wemos D1 mini 32 | <pre>Индикатор статуса:  2<br>Вход OpenTherm:     21<br>Выход OpenTherm:    22<br>Индикатор OT RX:    19<br>Наружный датчик:    12<br>Датчик в помещении: 18</pre> | `d1_mini32` | Да |
-| NodeMCU-32S | <pre>Индикатор статуса:  2<br>Вход OpenTherm:     16<br>Выход OpenTherm:    4<br>Индикатор OT RX:    19<br>Наружный датчик:    15<br>Датчик в помещении: 26</pre> | `nodemcu_32`<br>`nodemcu_32_160mhz` (160 МГц) | Да |
-| OT Thing (ESP32-C3) | <pre>Индикатор статуса:  8<br>Вход OpenTherm:     3<br>Выход OpenTherm:    1<br>Индикатор OT RX:    2<br>Наружный датчик:    не назначен<br>Датчик в помещении: не назначен<br>Реле обхода:        20</pre> | `otthing` | Да |
-
-По умолчанию датчики температуры на улице и в помещении отключены. Источником наружной температуры выбрано Slave устройство по OpenTherm. При [подключении проводного уличного датчика](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors#подключение-датчика-температуры) выберите его тип и фактически подключённый GPIO.
-
-> [!NOTE]
-> На ESP32-C6 у обоих датчиков по умолчанию указан GPIO 0. Несколько датчиков Dallas могут работать на общей шине, если в настройках каждого датчика задан его адрес.
-
-## Датчики температуры
-
-Отметка **Протестирован** означает проверку с OTGateway. Для остальных моделей Dallas приведены сведения о поддержке библиотекой.
-
-Bluetooth-термометры Xiaomi из таблицы проверены с [прошивкой PVVX](https://github.com/pvvx/ATC_MiThermometer). Установите её перед подключением этих моделей к OTGateway.
-
-| Датчик | Подключение | Тип | Показания | Протестирован |
-| --- | --- | --- | --- | --- |
-| DS18B20 | Проводное | Dallas | Температура | Да |
-| DS18S20 | Проводное | Dallas | Температура | [Нет, модель не рекомендуется](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| DS1822 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| DS1820 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| MAX31820 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| MAX31850 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| NTC 10 кОм | Проводное | Аналоговый | Температура | Да |
-| DHT11 | Проводное | DHT11 | Температура и относительная влажность | Да |
-| DHT22 | Проводное | DHT22 | Температура и относительная влажность | Да |
-| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Беспроводное | BLE | Температура, относительная влажность и заряд батареи | Да |
-| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Беспроводное | BLE | Температура, относительная влажность и заряд батареи | Да |
-
-Выберите модель в таблице и [настройте датчик](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors#подключение-датчика-температуры) в OTGateway.

@@ -1,6 +1,6 @@
 # Heating and OpenTherm
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU)
 
 ## Choose what the heating target means
 
@@ -22,7 +22,7 @@ On the Dashboard, use **Heating** to enable the circuit and set its target. Unde
 
 Use **Max modulation level** to set the upper limit on relative modulation that OTGateway sends to the Slave device. For example, with a **60%** limit, a boiler that supports this setting can raise burner modulation only to **60%**, even when heat demand calls for **100%**.
 
-Some models need specific settings for the second circuit (CH2) or the summer/winter signal. Check the [settings reported for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boilers).
+Some models need specific settings for the second circuit (CH2) or the summer/winter signal. Check the [settings reported for your Slave device model](https://github.com/Laxilef/OTGateway/wiki/Boilers).
 
 ### Domestic hot water (DHW)
 

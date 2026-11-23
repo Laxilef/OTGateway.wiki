@@ -1,6 +1,6 @@
 # Sensors
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU)
 
 ## Default sensors
 
@@ -24,9 +24,31 @@ REST counts from zero and the portal counts from one. For example, **Heating tem
 
 The readings reported over OpenTherm depend on the Slave device. Check the sensor's connection status on the Dashboard, through [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics) or [REST](https://github.com/Laxilef/OTGateway/wiki/REST#default-sensor-ids).
 
+## Temperature sensors
+
+**Tested** refers to testing with OTGateway. Other Dallas models show their library support status.
+
+The Xiaomi Bluetooth thermometers in the table were tested with [PVVX firmware](https://github.com/pvvx/ATC_MiThermometer). Install it before connecting these models to OTGateway.
+
+| Sensor | Connection | Type | Sensor readings | Tested |
+| --- | --- | --- | --- | --- |
+| DS18B20 | Wired | Dallas | Temperature | Yes |
+| DS18S20 | Wired | Dallas | Temperature | [No and is not recommended](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1822 | Wired | Dallas | Temperature | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1820 | Wired | Dallas | Temperature | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31820 | Wired | Dallas | Temperature | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31850 | Wired | Dallas | Temperature | [No, but should work](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| NTC 10k | Wired | Analog | Temperature | Yes |
+| DHT11 | Wired | DHT11 | Temperature, relative humidity | Yes |
+| DHT22 | Wired | DHT22 | Temperature, relative humidity | Yes |
+| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
+| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
+
+Once you have chosen a probe, [configure the sensor](#connect-a-temperature-sensor) on OTGateway.
+
 ## Connect a temperature sensor
 
-Tested models are listed in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Compatibility#temperature-sensors). For a wired sensor, choose a GPIO using the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards). If you use an adapter connector, check [its pinout](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
+Tested models are listed in the [compatibility table](#temperature-sensors). For a wired sensor, choose a GPIO using the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards). If you use an adapter connector, check [its pinout](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
 
 1. Under **Sensors settings**, open **Indoor temp**, **Outdoor temp** or an unnamed entry for a new sensor.
 2. Give the sensor a distinct name and enable it.

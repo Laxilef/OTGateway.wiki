@@ -1,28 +1,25 @@
-[**OTGateway**](https://github.com/Laxilef/OTGateway/wiki/RU-Home) · [English](https://github.com/Laxilef/OTGateway/wiki)
+<center>[English](https://github.com/Laxilef/OTGateway/wiki) · **Русский**</center>
 
-**Установка**
+## Установка
+- [Первая установка](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#первая-установка)
+- [Сборка из исходного кода](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#сборка-из-исходного-кода)
+- [Обновление и восстановление](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#резервная-копия-обновление-и-восстановление)
 
-- [Первая установка](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#первая-установка)
-- [Сборка из исходного кода](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#сборка-из-исходного-кода)
-- [Обновление и восстановление](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#резервная-копия-обновление-и-восстановление)
+## Оборудование
+- [Котлы](https://github.com/Laxilef/OTGateway/wiki/Boilers.RU)
+- [Платы ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU)
+- [Датчики температуры](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#датчики-температуры)
+- [Адаптеры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU)
 
-**Оборудование**
+## Настройка
+- [Отопление и OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU)
+- [Настройка датчиков](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#подключение-датчика-температуры)
 
-- [Совместимость](https://github.com/Laxilef/OTGateway/wiki/RU-Compatibility)
-- [Адаптеры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters)
+## Интеграции
+- [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)
+- [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU)
+- [Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)
 
-**Настройка**
-
-- [Отопление и OpenTherm](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm)
-- [Датчики](https://github.com/Laxilef/OTGateway/wiki/RU-Sensors)
-
-**Интеграции**
-
-- [MQTT](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT)
-- [REST API](https://github.com/Laxilef/OTGateway/wiki/RU-REST)
-- [Home Assistant](https://github.com/Laxilef/OTGateway/wiki/RU-Home-Assistant)
-
-**Диагностика**
-
-- [Частые вопросы и диагностика](https://github.com/Laxilef/OTGateway/wiki/RU-FAQ-%26-Troubleshooting)
-- [Анализ дампа памяти](https://github.com/Laxilef/OTGateway/wiki/RU-Core-dump-analysis)
+## Диагностика
+- [Частые вопросы и диагностика](https://github.com/Laxilef/OTGateway/wiki/FAQ-%26-Troubleshooting.RU)
+- [Анализ дампа памяти](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis.RU)

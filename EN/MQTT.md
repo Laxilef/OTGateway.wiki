@@ -1,6 +1,6 @@
 # MQTT
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)
 
 Use MQTT to read OTGateway and sensor state, change settings and send commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
 

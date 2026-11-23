@@ -1,6 +1,6 @@
 # OT adapters
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU)
 
 ## Adapters on sale
 

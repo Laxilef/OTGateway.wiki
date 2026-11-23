@@ -1,6 +1,6 @@
 # OTGateway
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-Home)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Home.RU)
 
 OTGateway is ESP32 firmware that lets you control an OpenTherm appliance from a browser, Home Assistant or your own application. The ESP32 connects to the appliance through an OpenTherm adapter and to your home network over Wi-Fi.
 
@@ -15,7 +15,26 @@ You choose a temperature in the web interface or an application. With [direct co
 Setpoints and Slave device replies are stored in ESP32 memory. This lets OTGateway handle OpenTherm communication, regulation and network applications at the same time.
 
 ```mermaid
+---
+config:
+  layout: dagre
+  look: classic
+  flowchart:
+    diagramPadding: 8
+    padding: 8
+    minNodeWidth: 64
+    wrappingWidth: 210
+    nodeSpacing: 16
+    rankSpacing: 20
+    subGraphTitleMargin:
+      top: 6
+      bottom: 14
+---
 flowchart TB
+    accTitle: OTGateway control and feedback
+    accDescr: Apps read state and change settings over HTTP or through an MQTT broker. The ESP32 stores sensor readings and device replies in memory. It uses these readings and settings to calculate setpoints, apply protections and send commands through the OpenTherm adapter.
+
+    apps["Browser and applications<br/>HTTP · MQTT through broker"]
     slave["OpenTherm Slave device"]
 
     subgraph esp["ESP32 with OTGateway"]
@@ -32,8 +51,13 @@ flowchart TB
 
     slave <-->|OpenTherm through adapter| exchange
     sensors["ESP32 sensors"] --> data
-    data -->|Read| apps["Browser and applications<br/>HTTP · MQTT through broker"]
+    data -->|Read| apps
     apps -->|Change settings| settings
+    classDef external fill:#87929f12,stroke:#808c99
+    classDef internal fill:#388bfd16,stroke:#5989b7
+    class apps,sensors,slave external
+    class settings,data,control,exchange internal
+    style esp fill:transparent,stroke:#808c99
 ```
 
 ## Background tasks
@@ -74,7 +98,7 @@ Background tasks poll the Slave device on their own schedule. REST returns the l
 
 For a new board, start [with the latest release](https://github.com/Laxilef/OTGateway/releases).
 
-1. Choose a [supported ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Compatibility#boards) and an [OpenTherm adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
+1. Choose a [supported ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards) and an [OpenTherm adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
 2. [Upload the firmware and its matching filesystem image to the ESP32](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation).
 3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32.
 4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).

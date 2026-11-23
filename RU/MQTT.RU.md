@@ -113,7 +113,7 @@ OTGateway публикует данные с QoS 0. При потере соед
 
 Если цель отопления, ГВС или аварийного режима выходит за допустимый диапазон, OTGateway подставляет для этого режима значение по умолчанию и ограничивает его текущими пределами.
 
-Сеть, шину OpenTherm и датчики можно настроить в портале или через [REST API](https://github.com/Laxilef/OTGateway/wiki/RU-REST#настройки).
+Сеть, шину OpenTherm и датчики можно настроить в портале или через [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU#настройки).
 
 ### Отопление
 
@@ -199,7 +199,7 @@ OTGateway публикует данные с QoS 0. При потере соед
 
 ## Топики датчиков
 
-В топике датчика используется **slug** — идентификатор, полученный из имени. Например, `Heating return temp` превращается в `heating_return_temp`. Текущий slug возвращает `GET /api/sensors?detailed=1` из [REST API](https://github.com/Laxilef/OTGateway/wiki/RU-REST#датчики). После переименования датчика обновите подписки и адрес для отправки показаний.
+В топике датчика используется **slug** — идентификатор, полученный из имени. Например, `Heating return temp` превращается в `heating_return_temp`. Текущий slug возвращает `GET /api/sensors?detailed=1` из [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU#датчики). После переименования датчика обновите подписки и адрес для отправки показаний.
 
 Чтобы OTGateway публиковал показания, включите датчик и задайте ему имя, тип и назначение.
 
@@ -282,7 +282,7 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/settings/heating/target/set'
 | Горит ли пламя по данным Slave устройства? | `<prefix>/state/slave/flame` | `true` |
 | Какова измеренная температура подачи? | `<prefix>/sensors/heating_temp/value` | `46.5` °C |
 
-Если цель изменилась, а горелка не включилась, сравните разрешение отопления от OTGateway в `state/master/heating/enabled` с ответом Slave устройства в `state/slave/heating/active`. Проверьте [режим отопления и ограничения контура](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#контуры-и-ограничения). Проверяйте температуру подачи вместе с состоянием связи датчика — `connected` должно быть `true`.
+Если цель изменилась, а горелка не включилась, сравните разрешение отопления от OTGateway в `state/master/heating/enabled` с ответом Slave устройства в `state/slave/heating/active`. Проверьте [режим отопления и ограничения контура](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#контуры-и-ограничения). Проверяйте температуру подачи вместе с состоянием связи датчика — `connected` должно быть `true`.
 
 ### Работа с датчиком через MQTT
 
@@ -296,7 +296,7 @@ mosquitto_sub -h broker.domain -v -t 'otgateway_abcdef/sensors/heating_temp/+'
 
 #### Передача измерения из другой системы
 
-Настройте новый датчик в портале или [добавьте датчик MANUAL через REST API](https://github.com/Laxilef/OTGateway/wiki/RU-REST#передача-измерения-из-другой-системы). Например, выберите **Вручную через MQTT/API**, укажите имя `Indoor probe`, включите датчик и выберите назначение. **Температура** подходит для просмотра, а **Внутренняя температура** включает показание в расчёт температуры в помещении.
+Настройте новый датчик в портале или [добавьте датчик MANUAL через REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU#передача-измерения-из-другой-системы). Например, выберите **Вручную через MQTT/API**, укажите имя `Indoor probe`, включите датчик и выберите назначение. **Температура** подходит для просмотра, а **Внутренняя температура** включает показание в расчёт температуры в помещении.
 
 Откройте подписку в первом терминале, чтобы получить принятое показание и состояние связи датчика.
 
@@ -317,4 +317,4 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/sensors/indoor_probe/value/s
 > [!IMPORTANT]
 > Обновляйте показание чаще одного раза в десять минут. OTGateway считает датчик MANUAL подключённым, даже если вы повторяете прежнее значение.
 
-Если автоматизации рассчитаны на прежнюю прошивку с общим JSON-сообщением, используйте [инструкцию по переходу на новые MQTT-топики](https://github.com/Laxilef/OTGateway/wiki/RU-Installation-and-upgrade#переход-на-новую-версию-mqtt-и-home-assistant).
+Если автоматизации рассчитаны на прежнюю прошивку с общим JSON-сообщением, используйте [инструкцию по переходу на новые MQTT-топики](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#переход-на-новую-версию-mqtt-и-home-assistant).

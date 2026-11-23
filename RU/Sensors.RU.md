@@ -22,11 +22,33 @@
 | 9 | Modulation level | Относительная модуляция горелки | Да |
 | 10 | Power | Расчётная мощность по модуляции Slave устройства и заданным пределам мощности | Да |
 
-Перечень показаний, передаваемых по OpenTherm, зависит от Slave устройства. Проверьте состояние связи с датчиком на Дашборде, через [MQTT](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT#топики-датчиков-по-умолчанию) или [REST](https://github.com/Laxilef/OTGateway/wiki/RU-REST#id-датчиков-по-умолчанию).
+Перечень показаний, передаваемых по OpenTherm, зависит от Slave устройства. Проверьте состояние связи с датчиком на Дашборде, через [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU#топики-датчиков-по-умолчанию) или [REST](https://github.com/Laxilef/OTGateway/wiki/REST.RU#id-датчиков-по-умолчанию).
+
+## Датчики температуры
+
+Отметка **Протестирован** означает проверку с OTGateway. Для остальных моделей Dallas приведены сведения о поддержке библиотекой.
+
+Bluetooth-термометры Xiaomi из таблицы проверены с [прошивкой PVVX](https://github.com/pvvx/ATC_MiThermometer). Установите её перед подключением этих моделей к OTGateway.
+
+| Датчик | Подключение | Тип | Показания | Протестирован |
+| --- | --- | --- | --- | --- |
+| DS18B20 | Проводное | Dallas | Температура | Да |
+| DS18S20 | Проводное | Dallas | Температура | [Нет, модель не рекомендуется](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1822 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1820 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31820 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31850 | Проводное | Dallas | Температура | [Нет, ожидается совместимость](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| NTC 10 кОм | Проводное | Аналоговый | Температура | Да |
+| DHT11 | Проводное | DHT11 | Температура и относительная влажность | Да |
+| DHT22 | Проводное | DHT22 | Температура и относительная влажность | Да |
+| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Беспроводное | BLE | Температура, относительная влажность и заряд батареи | Да |
+| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Беспроводное | BLE | Температура, относительная влажность и заряд батареи | Да |
+
+Выберите модель в таблице и [настройте датчик](#подключение-датчика-температуры) в OTGateway.
 
 ## Подключение датчика температуры
 
-Проверенные модели перечислены в [таблице совместимости](https://github.com/Laxilef/OTGateway/wiki/RU-Compatibility#датчики-температуры). Для проводного датчика выберите GPIO по [карте своей платы ESP32](https://github.com/Laxilef/OTGateway/wiki/RU-Compatibility#платы). Если используете разъём адаптера, проверьте [его назначение](https://github.com/Laxilef/OTGateway/wiki/RU-OT-adapters#подключение).
+Проверенные модели перечислены в [таблице совместимости](#датчики-температуры). Для проводного датчика выберите GPIO по [карте своей платы ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU). Если используете разъём адаптера, проверьте [его назначение](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU#подключение).
 
 1. В **Настройках сенсоров** откройте **Indoor temp**, **Outdoor temp** или строку без имени для нового датчика.
 2. Задайте уникальное имя и включите датчик.
@@ -57,7 +79,7 @@
 
 1. В настройках датчиков выберите существующий датчик нужного назначения. У датчика **Indoor temp** по умолчанию выбрано назначение **Внутренняя температура**. Чтобы добавить отдельный источник, откройте строку без имени и задайте имя, например **Indoor probe**.
 2. Выберите **Вручную через MQTT/API**, проверьте назначение, включите датчик и сохраните настройки.
-3. Настройте передачу показания через [MQTT](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT#работа-с-датчиком-через-mqtt), [REST API](https://github.com/Laxilef/OTGateway/wiki/RU-REST#передача-измерения-из-другой-системы) или [шаблон Home Assistant](https://github.com/Laxilef/OTGateway/wiki/RU-Home-Assistant#передача-температуры-с-датчика).
+3. Настройте передачу показания через [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU#работа-с-датчиком-через-mqtt), [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU#передача-измерения-из-другой-системы) или [шаблон Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU#передача-температуры-с-датчика).
 4. После первой отправки проверьте на Дашборде значение и состояние связи.
 
 В REST используйте числовой ID выбранного датчика. В MQTT используйте идентификатор (slug), который OTGateway формирует из имени датчика. Для **Indoor temp** это `indoor_temp`, для **Indoor probe** — `indoor_probe`. После переименования меняется MQTT-адрес, а числовой ID сохраняется.

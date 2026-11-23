@@ -382,7 +382,7 @@ REST API доступен по адресу ESP32 через HTTP на порт�
 }
 ```
 
-Описание коэффициентов ПЗА приведено в разделе [Параметры кривой](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#параметры-кривой).
+Описание коэффициентов ПЗА приведено в разделе [Параметры кривой](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#параметры-кривой).
 
 ### Дополнительный насос — `/api/settings/ext_pump`
 
@@ -650,7 +650,7 @@ curl --user 'user:password' -H 'Content-Type: application/json' \
 }
 ```
 
-OTGateway рассчитывает `master.heating.setpoint_temp` по выбранному [режиму отопления](https://github.com/Laxilef/OTGateway/wiki/RU-Heating-and-OpenTherm#какую-температуру-задаёт-пользователь). Slave устройство сообщает об активности отопления в `slave.heating.active`, о работе горелки — в `slave.flame`. Фактическую температуру подачи показывает [датчик **Heating temp**](#чтение-физического-датчика).
+OTGateway рассчитывает `master.heating.setpoint_temp` по выбранному [режиму отопления](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#какую-температуру-задаёт-пользователь). Slave устройство сообщает об активности отопления в `slave.heating.active`, о работе горелки — в `slave.flame`. Фактическую температуру подачи показывает [датчик **Heating temp**](#чтение-физического-датчика).
 
 ### Как изменить одну настройку
 
@@ -739,4 +739,4 @@ POST возвращает HTTP `201` и принятое показание. GET
 > [!IMPORTANT]
 > Обновляйте показание чаще одного раза в десять минут, даже если температура постоянна.
 
-Чтобы отключить датчик, отправьте POST с `{"enabled":false}` на `/api/sensor?id=11`. После переименования обновите slug и в [MQTT-топиках этого датчика](https://github.com/Laxilef/OTGateway/wiki/RU-MQTT#работа-с-датчиком-через-mqtt).
+Чтобы отключить датчик, отправьте POST с `{"enabled":false}` на `/api/sensor?id=11`. После переименования обновите slug и в [MQTT-топиках этого датчика](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU#работа-с-датчиком-через-mqtt).

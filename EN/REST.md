@@ -1,6 +1,6 @@
 # REST API
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/RU-REST)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/REST.RU)
 
 The REST API is available at the ESP32's address over HTTP on port 80. It returns OTGateway state, OpenTherm Slave device data and sensor readings, and accepts settings changes and commands.
 
