@@ -9,7 +9,7 @@ OTGateway подключается к [HOMEd](https://wiki.homed.dev/) чере�
 ## Подключение
 
 1. Подключите HOMEd Custom и OTGateway к одному MQTT-брокеру. В OTGateway откройте **Настройки → Настройки MQTT**, включите MQTT и сохраните настройки.
-2. Скачайте [описание устройства homed-otgateway.json](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/homed-otgateway.json).
+2. Скачайте файл для импорта: [homed-otgateway.json](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/homed-otgateway.json).
 3. В файле замените **все** вхождения `<prefix>` на префикс из настроек MQTT вашего OTGateway, включая поле `availabilityTopic`. Задайте уникальные `id` и `name`, если добавляете несколько устройств.
 4. Откройте HOMEd Web в настольном браузере, выберите нужный сервис **Custom**, нажмите **Import** и выберите изменённый файл. Импорт сразу добавляет устройство. Оставьте `real: true`: этот параметр включает обработку биндингов.
 5. Подождите не менее 30 секунд после подключения OTGateway к брокеру и проверьте состояния и показания в HOMEd.

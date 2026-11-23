@@ -9,7 +9,7 @@ The template supports current OTGateway firmware with separate [MQTT topics](htt
 ## Connect
 
 1. Connect HOMEd Custom and OTGateway to the same MQTT broker. In OTGateway, open **Settings → MQTT settings**, enable MQTT and save.
-2. Download the [homed-otgateway.json device template](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/homed-otgateway.json).
+2. Download the import file: [homed-otgateway.json](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/homed-otgateway.json).
 3. Replace **every** occurrence of `<prefix>` with the prefix from your OTGateway MQTT settings, including `availabilityTopic`. Use unique `id` and `name` values if adding several devices.
 4. Open HOMEd Web in a desktop browser, select the appropriate **Custom** service, click **Import** and select the edited file. Import adds the device immediately. Keep `real: true` to enable bindings.
 5. Wait at least 30 seconds after OTGateway connects to the broker, then check the states and readings in HOMEd.
