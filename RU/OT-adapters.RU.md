@@ -11,15 +11,19 @@
 - [SmartKot на Ozon](https://www.ozon.ru/product/komplekt-shield-adapter-opentherm-dlya-esp32-wemos-d1-mini-wi-fi-1770646239/) (Россия)
 - [Smart Therm](https://www.umkikit.ru/index.php?route=product/product&product_id=103) (Россия), также продаётся [на Ozon](https://www.ozon.ru/product/kontroller-kotla-otopleniya-smarttherm-bez-datchikov-temperatury-1838491362/)
 - [Адаптер Xyzroe OpenTherm-TTL](https://xyzroe.cc/OpenTherm-TTL-adapter/)
-
-На [схеме Master-адаптера](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png) клеммы OT1 и OT2 подключаются к Slave устройству, а IN и OUT — к GPIO ESP32.
-
-[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_schematic_o.png|alt=Схема адаптера Master с клеммами OT1 и OT2 и контактами IN и OUT для подключения ESP32]]
+- И другие адаптеры, соответствующие этой [схеме](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_schematic_o.png).
 
 ## DIY
 
-[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png" alt="Плата адаптера в сборе" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png" alt="Верхняя плата" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png" alt="Нижняя плата" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png)
-[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Адаптер в корпусе" width="60%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png" alt="Плата адаптера в сборе" width="27%" /></a>
+  <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png" alt="Верхняя плата" width="27%" /></a>
+  <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png" alt="Нижняя плата" width="27%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Адаптер в корпусе" width="60%" /></a>
+</p>
 
 У DIY-адаптера есть собственный блок питания. Плата помещается в двухмодульный [корпус D2MG для DIN-рейки](https://www.gainta.com/en/d2mg.html).
 
