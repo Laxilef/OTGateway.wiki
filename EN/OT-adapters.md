@@ -14,12 +14,12 @@
 
 In this [Master adapter circuit](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png), OT1 and OT2 connect to the Slave device, and IN and OUT connect to the ESP32 GPIOs.
 
-[[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/adapter_schematic_o.png|alt=Master adapter circuit showing OpenTherm terminals OT1 and OT2 and IN and OUT contacts for connecting the ESP32]]
+[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_schematic_o.png|alt=Master adapter circuit showing OpenTherm terminals OT1 and OT2 and IN and OUT contacts for connecting the ESP32]]
 
 ## DIY
 
-[<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/3D_PCB.png" alt="Assembled adapter PCB" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_top.png" alt="Top PCB layout" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_bottom.png" alt="Bottom PCB layout" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_bottom.png)
-[<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/adapter_enclosure_preview.jpg" alt="Assembled adapter in its enclosure" width="60%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/adapter_enclosure.jpg)
+[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png" alt="Assembled adapter PCB" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png" alt="Top PCB layout" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png" alt="Bottom PCB layout" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png)
+[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Assembled adapter in its enclosure" width="60%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg)
 
 The DIY adapter has its own power supply and fits a two-module [D2MG DIN-rail enclosure](https://www.gainta.com/en/d2mg.html).
 
@@ -31,10 +31,10 @@ The upper and lower boards are manufactured as one panel. Separate them before a
 ### Files for production
 
 - [Project on oshwlab](https://oshwlab.com/lazydev/otgateway)
-- [Schematic](https://github.com/Laxilef/OTGateway/blob/master/assets/Schematic.pdf)
-- [BOM](https://github.com/Laxilef/OTGateway/blob/master/assets/BOM.xlsx)
-- [CPL](https://github.com/Laxilef/OTGateway/blob/master/assets/CPL.csv)
-- [Gerber](https://github.com/Laxilef/OTGateway/blob/master/assets/gerber.zip)
+- [Schematic](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/Schematic.pdf)
+- [BOM](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/BOM.xlsx)
+- [CPL](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/CPL.csv)
+- [Gerber](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/gerber.zip)
 
 ### Connection
 

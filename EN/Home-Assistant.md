@@ -18,7 +18,7 @@ Use this when the indoor or outdoor probe is already connected to Home Assistant
 2. Select **Manual via MQTT/API** as the source and **Indoor temperature** or **Outdoor temperature** as the purpose. Enable the sensor and save its settings.
 3. Import the temperature sensor blueprint into Home Assistant and create an automation from it.
 
-   [![Import the temperature sensor blueprint](https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway.yaml)
+   [![Import the temperature sensor blueprint](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/ha/report_temp_to_otgateway.yaml)
 
 4. For **Source entity**, select the **sensor** entity of the indoor or outdoor probe.
 5. For **Target entity**, select the **number** entity OTGateway created for the sensor you chose in step 1.
@@ -32,11 +32,11 @@ Use this when the indoor or outdoor probe is already connected to Home Assistant
 
 1. In the OTGateway sensor settings, open **Outdoor temp** or choose another sensor for outdoor temperature. Select **Manual via MQTT/API** and the **Outdoor temperature** purpose. Enable the sensor and save its settings.
 
-   [[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/manual-outdoor-en.png|alt=Outdoor temp sensor configured for outdoor temperature with Manual via MQTT/API as its source]]
+   [[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/manual-outdoor-en.png|alt=Outdoor temp sensor configured for outdoor temperature with Manual via MQTT/API as its source]]
 
 2. Import the weather blueprint into Home Assistant and create an automation from it.
 
-   [![Import the outdoor temperature blueprint for a weather integration](https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/Laxilef/OTGateway/master/assets/ha/report_temp_to_otgateway_from_weather.yaml)
+   [![Import the outdoor temperature blueprint for a weather integration](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/ha/report_temp_to_otgateway_from_weather.yaml)
 
 3. For **Source entity**, select the **weather** entity for your location. The blueprint reads its current `temperature` attribute.
 4. For **Target entity**, select the **number** entity OTGateway created for the sensor in the first step.
@@ -48,7 +48,7 @@ Use this when the indoor or outdoor probe is already connected to Home Assistant
 The **DHW flow rate** sensor reports the current hot water flow. The DHW meter package integrates that rate over time and creates a sensor for the volume consumed.
 
 1. Confirm that the Slave device reports **DHW flow rate** and that the value rises when a hot tap opens. On the OTGateway device page in Home Assistant, enable the flow entity if it is disabled.
-2. Download the [DHW meter package](https://github.com/Laxilef/OTGateway/blob/master/assets/ha/dhw_meter.yaml) and set its `source:` field to the actual flow-rate sensor entity ID. The sample uses a flow rate per minute.
+2. Download the [DHW meter package](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/ha/dhw_meter.yaml) and set its `source:` field to the actual flow-rate sensor entity ID. The sample uses a flow rate per minute.
 3. Configure the directory for [Home Assistant packages](https://www.home-assistant.io/docs/configuration/packages/). For example, use this path under `homeassistant` in `configuration.yaml`.
 
    ```yaml
@@ -60,7 +60,7 @@ The **DHW flow rate** sensor reports the current hot water flow. The DHW meter p
 5. Check the configuration, restart Home Assistant and confirm that the total increases as water runs.
 6. On the Energy dashboard, select the resulting sensor to [track water consumption](https://www.home-assistant.io/docs/energy/water/).
 
-[[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/dhw_meter.png|alt=Hot water consumption in litres by time of day on the Home Assistant dashboard]]
+[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dhw_meter.png|alt=Hot water consumption in litres by time of day on the Home Assistant dashboard]]
 
 ## Existing dashboards and automations
 

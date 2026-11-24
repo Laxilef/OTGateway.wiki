@@ -74,7 +74,7 @@
 
 В разделе **Настройки → Настройки ПЗА** график показывает, какую температуру подачи OTGateway запросит при разных температурах на улице. Поправка по датчику в помещении применяется отдельно.
 
-[[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/equitherm-ru.png|alt=Отопительная кривая ПЗА при целевой температуре в помещении 21 °C]]
+[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/equitherm-ru.png|alt=Отопительная кривая ПЗА при целевой температуре в помещении 21 °C]]
 
 ### Параметры кривой
 

@@ -74,7 +74,7 @@ Under **Sensors settings**, enable an outdoor temperature source and [set its pu
 
 The chart in **Settings → Equitherm settings** shows the flow temperature OTGateway requests at each outdoor temperature. Any correction from the indoor sensor is applied separately.
 
-[[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/equitherm-en.png|alt=Equitherm heating curve with an indoor target of 21 °C]]
+[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/equitherm-en.png|alt=Equitherm heating curve with an indoor target of 21 °C]]
 
 ### Curve parameters
 

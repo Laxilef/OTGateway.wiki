@@ -14,12 +14,12 @@
 
 На [схеме Master-адаптера](http://ihormelnyk.com/Content/Pages/opentherm_adapter/opentherm_adapter_schematic_o.png) клеммы OT1 и OT2 подключаются к Slave устройству, а IN и OUT — к GPIO ESP32.
 
-[[https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/adapter_schematic_o.png|alt=Схема адаптера Master с клеммами OT1 и OT2 и контактами IN и OUT для подключения ESP32]]
+[[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_schematic_o.png|alt=Схема адаптера Master с клеммами OT1 и OT2 и контактами IN и OUT для подключения ESP32]]
 
 ## DIY
 
-[<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/3D_PCB.png" alt="Плата адаптера в сборе" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_top.png" alt="Верхняя плата" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/2D_PCB_bottom.png" alt="Нижняя плата" width="27%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/2D_PCB_bottom.png)
-[<img src="https://raw.githubusercontent.com/Laxilef/OTGateway/async/assets/wiki/adapter_enclosure_preview.jpg" alt="Адаптер в корпусе" width="60%" />](https://github.com/Laxilef/OTGateway/blob/async/assets/wiki/adapter_enclosure.jpg)
+[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png" alt="Плата адаптера в сборе" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/3D_PCB.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png" alt="Верхняя плата" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_top.png) [<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png" alt="Нижняя плата" width="27%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/2D_PCB_bottom.png)
+[<img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Адаптер в корпусе" width="60%" />](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg)
 
 У DIY-адаптера есть собственный блок питания. Плата помещается в двухмодульный [корпус D2MG для DIN-рейки](https://www.gainta.com/en/d2mg.html).
 
@@ -31,10 +31,10 @@
 ### Файлы для изготовления
 
 - [Проект на OSHWLab](https://oshwlab.com/lazydev/otgateway)
-- [Принципиальная схема](https://github.com/Laxilef/OTGateway/blob/master/assets/Schematic.pdf)
-- [Перечень компонентов (BOM)](https://github.com/Laxilef/OTGateway/blob/master/assets/BOM.xlsx)
-- [Координаты установки компонентов (CPL)](https://github.com/Laxilef/OTGateway/blob/master/assets/CPL.csv)
-- [Файлы Gerber](https://github.com/Laxilef/OTGateway/blob/master/assets/gerber.zip)
+- [Принципиальная схема](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/Schematic.pdf)
+- [Перечень компонентов (BOM)](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/BOM.xlsx)
+- [Координаты установки компонентов (CPL)](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/CPL.csv)
+- [Файлы Gerber](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/gerber.zip)
 
 ### Подключение
 
