@@ -14,6 +14,7 @@
 - [OT adapters](https://github.com/Laxilef/OTGateway/wiki/OT-adapters)
 
 ## Configuration
+- [Wi-Fi and Ethernet](https://github.com/Laxilef/OTGateway/wiki/Network)
 - [Heating and OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm)
 - [Sensor setup](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor)
 

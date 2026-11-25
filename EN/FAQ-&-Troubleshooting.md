@@ -6,13 +6,23 @@
 
 ### Where do I open the portal after flashing or updating?
 
-After the first flash, join the ESP32 access point and open `http://192.168.4.1`. Configure Wi-Fi. Once the ESP32 joins your home network, open the address assigned to it by your router.
+After the first flash, join the ESP32 access point and open `http://192.168.4.1`. Configure Wi-Fi. Once the ESP32 joins your home network, open the address assigned to it by your router. For a wired connection, follow the [Ethernet setup instructions](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet).
 
 If an update leaves pages loading only partly or controls behaving incorrectly, check the images. The firmware and filesystem must be for the same version and board. After uploading both images, reload the browser page.
 
 ### Which build do I need for my board?
 
 Find your board in the [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Boards). It lists the build name and GPIO map. For example, a Wemos S3 mini uses `s3_mini`. Download the firmware and filesystem with that name from the same release. The [first installation instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) list the files and flash offsets.
+
+### Why is Ethernet missing from Network settings?
+
+Ethernet requires a supported build: `s3_mini` or `esp32_c6_ethernet`. The standard `esp32_c6` build has Bluetooth support instead. Check the [board table](https://github.com/Laxilef/OTGateway/wiki/Boards) and install matching firmware and filesystem images.
+
+### Will Wi-Fi take over if I unplug the Ethernet cable?
+
+No. Ethernet mode disables Wi-Fi and the ESP32 access point. Loss of the cable connection or IP address leaves Ethernet selected. Restore the cable connection and check DHCP or the static address.
+
+OTGateway switches to Wi-Fi only when Ethernet cannot start, for example because its configuration is incomplete or driver initialization fails. See [switching and connection failures](https://github.com/Laxilef/OTGateway/wiki/Network#switching-and-connection-failures).
 
 ### Can I keep my original OpenTherm thermostat on the same bus?
 
@@ -22,7 +32,7 @@ An on/off thermostat can signal demand through the **Cascade control input**. Ch
 
 ### The portal opens, but OpenTherm is disconnected
 
-1. On the Dashboard, check **OpenTherm connection**. Wi-Fi and MQTT have their own indicators.
+1. On the Dashboard, check **OpenTherm connection**. Network and MQTT connections have separate indicators.
 2. Make sure the Slave device supports OpenTherm and the adapter is connected to its OpenTherm terminals.
 3. Compare the [adapter wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection) and [board GPIOs](https://github.com/Laxilef/OTGateway/wiki/Boards) with **In GPIO** and **Out GPIO** in OTGateway settings.
 
@@ -146,7 +156,8 @@ Check the sensor's connection status after the next broadcast.
 
 Configure each sensor separately. Assign the [**Indoor temperature** purpose](https://github.com/Laxilef/OTGateway/wiki/Sensors#choose-a-purpose) to sensors used for regulation. Under **Heating settings**, choose the average, minimum or maximum reading. Assign **Temperature** to sensors used for display.
 
-These readings feed one controller with a shared indoor target. Zones with separate schedules and valves require zone control.
+> [!NOTE]
+> These readings feed one controller with a shared indoor target. Zones with separate schedules and valves require zone control.
 
 You can [send a Zigbee sensor or weather reading from Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#report-a-temperature-sensor) to a MANUAL sensor. Refresh it within ten minutes, even if the value stays the same.
 
@@ -198,7 +209,7 @@ For a pump wired to the ESP32 output, use **External pump settings**. OTGateway 
 
 Check **Uptime** and **Last reset reason** on the Dashboard. The same information is available in `system.uptime` and `system.reset_reason` through `GET /api/info`.
 
-- If uptime keeps increasing, check the Wi-Fi and broker connections.
+- If uptime keeps increasing, check the Wi-Fi or Ethernet connection and the broker connection.
 - If uptime started over, note the reset reason, firmware version and board.
 
 After an exception or panic, save the available core dump and the ELF for that build for [analysis](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis).

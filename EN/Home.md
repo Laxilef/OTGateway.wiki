@@ -2,7 +2,7 @@
 
 **English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Home.RU)
 
-OTGateway is ESP32 firmware that lets you control an OpenTherm appliance from a browser, Home Assistant or your own application. The ESP32 connects to the appliance through an OpenTherm adapter and to your home network over Wi-Fi.
+OTGateway is ESP32 firmware that lets you control an OpenTherm appliance from a browser, Home Assistant or your own application. The ESP32 connects to the appliance through an OpenTherm adapter and to your home network over [Wi-Fi or Ethernet](https://github.com/Laxilef/OTGateway/wiki/Network).
 
 OpenTherm connects two devices. The **Master** selects operating modes, sends target temperatures and requests data. The **Slave** accepts commands and replies to requests. OTGateway on the ESP32 takes the Master role. Any device that supports the OpenTherm Slave role can be connected. Its capabilities determine which functions are available.
 
@@ -100,5 +100,5 @@ For a new board, start [with the latest release](https://github.com/Laxilef/OTGa
 
 1. Choose a [supported ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards) and an [OpenTherm adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
 2. [Upload the firmware and its matching filesystem image to the ESP32](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation).
-3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32.
+3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32. For a wired connection, continue with [Ethernet setup](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet).
 4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).

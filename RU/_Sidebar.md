@@ -14,6 +14,7 @@
 - [Адаптеры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU)
 
 ## Настройка
+- [Wi-Fi и Ethernet](https://github.com/Laxilef/OTGateway/wiki/Network.RU)
 - [Отопление и OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU)
 - [Настройка датчиков](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#подключение-датчика-температуры)
 
