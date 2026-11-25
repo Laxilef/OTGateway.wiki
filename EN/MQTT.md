@@ -6,6 +6,14 @@ Use MQTT to read OTGateway and sensor state, change settings and send commands. 
 
 Set the prefix under **MQTT settings**. Substitute it for `<prefix>` in the tables. The default is `otgateway_` followed by the ESP32 chip ID in hexadecimal.
 
+## Connection settings
+
+Open **Settings → MQTT settings**, enable MQTT and enter the broker address, port and credentials. The publish interval is 3–60 seconds, with a default of 5 seconds.
+
+For Home Assistant, enable **Home Assistant Discovery**. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
+
+The discovery prefix accepts 1–32 bytes without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed.
+
 ## Topic structure and access
 
 | Topic | Access | Meaning |
@@ -29,9 +37,10 @@ All state topics are **RO** and refresh at the configured MQTT publish interval
 (3–60 seconds, default 5). Read `<prefix>/status` for OTGateway availability.
 Its values are `online` and `offline`.
 
-Firmware publications use QoS 0. The broker last will announces `offline` at
-QoS 1. After the ESP reconnects, allow at least 30 seconds for fresh telemetry.
-Retained values from the previous connection can arrive sooner.
+> [!NOTE]
+> Firmware publications use QoS 0. The broker last will announces `offline` at
+> QoS 1. After the ESP reconnects, allow at least 30 seconds for fresh telemetry.
+> Retained values from the previous connection can arrive sooner.
 
 ### Heating and domestic hot water (DHW) as reported by OTGateway
 
@@ -62,8 +71,9 @@ Retained values from the previous connection can arrive sooner.
 
 | State topic (RO) | Payload | Meaning |
 | --- | --- | --- |
-| `<prefix>/state/master/network/connected` | Boolean | ESP32 network connection |
-| `<prefix>/state/master/network/rssi` | dBm | Wi-Fi signal strength |
+| `<prefix>/state/master/network/connected` | Boolean | ESP32 has a Wi-Fi or Ethernet network connection |
+| `<prefix>/state/master/network/connection_type` | Text | `wifi`, `ethernet`, `wifi-ap` or `none`, for the currently selected network interface |
+| `<prefix>/state/master/network/rssi` | dBm | Wi-Fi signal strength; interpret only when `connection_type` is `wifi` |
 | `<prefix>/state/master/emergency/state` | Boolean | Emergency mode is active |
 | `<prefix>/state/master/ext_pump/state` | Boolean | External pump is on |
 | `<prefix>/state/master/cascade_control/input` | Boolean | Cascade control input state |

@@ -75,7 +75,8 @@ OTGateway validates changes and publishes the accepted settings back to HOMEd. C
 
 See the [heating documentation](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm) for controller settings. Configure protection thresholds, modulation caps, the emergency target and sensor aggregation in the OTGateway web interface.
 
-If you switch OTGateway to imperial units, adapt the template's units, numeric ranges and steps. Changing a `°C` label to `°F` alone is insufficient.
+> [!IMPORTANT]
+> If you switch OTGateway to imperial units, adapt the template's units, numeric ranges and steps. Changing a `°C` label to `°F` alone is insufficient.
 
 ## Sensors
 

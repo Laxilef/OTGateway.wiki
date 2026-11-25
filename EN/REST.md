@@ -19,7 +19,7 @@ The REST API is available at the ESP32's address over HTTP on port 80. It return
 | GET | `/api/settings/<section>` | Yes | One of the eleven [settings objects](#settings) |
 | POST | `/api/settings/<section>` | Yes | Update one settings object as JSON, up to 3072 bytes |
 | GET | `/api/network/settings` | Yes | Configured network settings, including credentials |
-| POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 512 bytes |
+| POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 1024 bytes |
 | GET | `/api/network/scan` | Yes | Start or poll a Wi-Fi scan, then retrieve the result array |
 | GET | `/api/backup/save` | Yes | Download a JSON configuration backup |
 | POST | `/api/restart` | Yes | Schedule a restart, no body |
@@ -34,11 +34,12 @@ Requests through OTGateway's own access point are accepted without authenticatio
 
 ### Request and response conventions
 
-Send writes as a JSON object with `Content-Type: application/json`. Write numbers and booleans without quotes. Responses containing data also use JSON.
+Send writes as a non-empty JSON object with `Content-Type: application/json`. Arrays and scalar values are rejected. Write numbers and booleans without quotes. Responses containing data also use JSON.
 
 The reference uses `//` comments to describe fields. Remove comments before sending a request.
 
-Check the POST response to see which values OTGateway accepted. Valid fields are applied even when the same request contains unknown keys or invalid values.
+> [!IMPORTANT]
+> Check the POST response to see which values OTGateway accepted. Valid fields are applied even when the same request contains unknown keys or invalid values.
 
 If you only need the HTTP status, append `?noresponse` when posting device settings, network settings, a sensor configuration or a sensor reading. A successful write then returns an empty body.
 
@@ -50,6 +51,7 @@ If you only need the HTTP status, append `?noresponse` when posting device setti
 | `400 Bad Request` | Missing/malformed JSON, empty update, missing sensor ID, or an unacceptable measurement |
 | `401 Unauthorized` | The route requires portal authentication. Supply your portal username and password |
 | `404 Not Found` | Unknown settings section, invalid or unavailable sensor ID, absent core dump, or a fresh scan has just been started |
+| `409 Conflict` | Wi-Fi scan requested while Ethernet is selected in network settings |
 | `413 Content Too Large` | JSON body exceeded the limit for that route |
 | `503 Service Unavailable` | A restart is pending/active or an upgrade is in progress. Configuration, sensor, action and restart writes are blocked during this time |
 
@@ -89,7 +91,8 @@ Example response from `GET /api/vars` with temperatures in °C. OTGateway reques
     },
     "network": {
       "connected": true,       // ESP32 is connected to the network
-      "rssi": -65              // Wi-Fi signal strength, dBm
+      "rssi": -65,             // Wi-Fi signal strength, dBm; 0 outside Wi-Fi mode
+      "connection_type": "wifi" // Active connection: wifi, ethernet, wifi-ap or none
     },
     "mqtt": {
       "connected": true        // OTGateway is connected to the MQTT broker
@@ -149,25 +152,29 @@ Example response from `GET /api/vars` with temperatures in °C. OTGateway reques
 
 ## Device information
 
-Example response from `GET /api/info` for an ESP32-S3 that has yet to connect to Wi-Fi.
+Example response from `GET /api/info` for an ESP32-S3 connected to Wi-Fi, using a build with Ethernet support.
 
 ```jsonc
 {
+  "features": {
+    "ethernet": true                 // Ethernet support is compiled in
+  },
   "system": {
     "reset_reason": "...",           // Reason for the last reset
     "uptime": 3600                   // ESP32 uptime, s
   },
   "network": {
     "hostname": "otgateway",         // Device hostname on the local network
-    "mac": "02:00:00:00:00:01",      // MAC address of the Wi-Fi STA interface
-    "connected": false,              // ESP32 is connected to the network
-    "ssid": null,                    // Configured Wi-Fi network name
-    "signal_quality": 0,             // Wi-Fi signal quality, %
-    "channel": 0,                    // Configured Wi-Fi channel
-    "ip": "",                        // ESP32 IP address
-    "subnet": "",                    // Subnet mask
-    "gateway": "",                   // Network gateway address
-    "dns": ""                        // DNS server address
+    "mac": "02:00:00:00:00:01",      // MAC address of the active interface
+    "connected": true,               // Wi-Fi or Ethernet uplink has an IP address
+    "connection_type": "wifi",       // wifi, ethernet, wifi-ap or none
+    "ssid": "example-network",       // Current Wi-Fi SSID; empty outside Wi-Fi mode
+    "signal_quality": 70,            // Wi-Fi signal quality, %; 0 outside Wi-Fi mode
+    "channel": 6,                    // Current Wi-Fi channel; 0 outside Wi-Fi mode
+    "ip": "192.0.2.10",              // Uplink IP address; empty when disconnected
+    "subnet": "255.255.255.0",       // Subnet mask
+    "gateway": "192.0.2.1",          // Network gateway address
+    "dns": "192.0.2.1"               // DNS server address
   },
   "build": {
     "version": "2.0.0",              // Firmware version
@@ -283,16 +290,20 @@ Read a section with GET. To change a setting, POST to the same URL. Include only
 
 ```jsonc
 {
-  "enabled": true,               // Connect to the MQTT broker
-  "server": "broker.domain",     // Broker hostname or address
-  "port": 1883,                  // Broker port
-  "user": "",                    // Broker username
-  "password": "",                // Broker password
-  "prefix": "otgateway_abcdef",  // Device topic prefix
-  "interval": 5,                 // State publication interval, s
-  "ha_discovery": true           // Enable Home Assistant Discovery
+  "enabled": true,                        // Connect to the MQTT broker
+  "server": "broker.domain",              // Broker hostname or address
+  "port": 1883,                           // Broker port
+  "user": "",                             // Broker username
+  "password": "",                         // Broker password
+  "prefix": "otgateway_abcdef",           // Device topic prefix
+  "interval": 5,                          // State publication interval, s
+  "ha_discovery": true,                   // Enable Home Assistant Discovery
+  "ha_discovery_prefix": "homeassistant"  // Home Assistant discovery topic prefix
 }
 ```
+
+> [!NOTE]
+> `ha_discovery_prefix` accepts 1–32 bytes without `+`, `#` or embedded NUL characters. It is separate from the device topic `prefix`; see [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
 
 ### Emergency mode — `/api/settings/emergency`
 
@@ -434,22 +445,42 @@ The Equitherm coefficients are described under [Curve parameters](https://github
     "subnet": "255.255.255.0",       // Subnet mask
     "dns": "192.0.2.1"               // DNS server address
   },
-  "ap": {                            // OTGateway access point
-    "ssid": "example-ap",            // Access point name
-    "password": "example-password",  // Access point password
-    "channel": 6                     // Access point channel
+  "wifi": {
+    "ap": {                          // OTGateway access point
+      "ssid": "example-ap",          // Access point name
+      "password": "example-password", // Access point password
+      "channel": 6                   // Access point channel
+    },
+    "sta": {                         // Wi-Fi network connection
+      "ssid": "example-network",     // Wi-Fi network name
+      "password": "",                // Wi-Fi network password
+      "channel": 0                   // 0: automatic channel selection
+    }
   },
-  "sta": {                           // Wi-Fi network connection
-    "ssid": "",                      // Wi-Fi network name
-    "password": "",                  // Wi-Fi network password
-    "channel": 0                     // Configured Wi-Fi channel
-  }
+  "ethernet": {                      // Present only in Ethernet-enabled builds
+    "gpio": {
+      "clk": 255,                    // SPI clock GPIO
+      "mosi": 255,                   // SPI MOSI GPIO
+      "miso": 255,                   // SPI MISO GPIO
+      "cs": 255,                     // Chip select GPIO
+      "irq": 255,                    // Interrupt GPIO
+      "rst": 255                     // Reset GPIO
+    },
+    "configured": false              // Read-only: all six GPIOs are valid
+  },
+  "type": 2                          // 2: Wi-Fi; 3: Ethernet
 }
 ```
+
+Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all six GPIOs are valid. Builds without Ethernet support omit `ethernet` and do not accept `type: 3`.
+
+`type` selects Wi-Fi (`2`) or Ethernet (`3`). The active interface appears as `connection_type` in `/api/info` and `/api/vars`: `wifi`, `ethernet`, `wifi-ap` or `none`. The fallback access point (`wifi-ap`) does not count as a network connection: `connected` is `false` and the uplink address fields are empty. `features.ethernet` is present only in Ethernet-enabled builds. See [network setup](https://github.com/Laxilef/OTGateway/wiki/Network).
 
 The device reconnects after you change its network settings. Add `?noreconnect` to a POST to defer reconnection. This lets you make several changes and restart OTGateway once at the end.
 
 ### Wi-Fi scan — `GET /api/network/scan`
+
+Scanning is available only with Wi-Fi selected (`type: 2`). If Ethernet is selected (`type: 3`), the endpoint returns `409`, including during a temporary Wi-Fi fallback.
 
 1. Send the request. If no result is ready, OTGateway starts a scan and returns `404`.
 2. Repeat the request after a few seconds. A `202` response means the scan is still running.

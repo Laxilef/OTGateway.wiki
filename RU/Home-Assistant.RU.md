@@ -7,8 +7,19 @@ OTGateway передаёт показания и принимает команд
 ## Подключение
 
 1. Подключите OTGateway и [интеграцию MQTT в Home Assistant](https://www.home-assistant.io/integrations/mqtt/) к одному брокеру.
-2. В OTGateway откройте **Настройки → Настройки MQTT**, включите MQTT и **Home Assistant Discovery** и сохраните настройки.
+2. В OTGateway откройте **Настройки → Настройки MQTT**, включите MQTT и **Home Assistant Discovery** и сохраните настройки. Оставьте префикс Discovery `homeassistant`, если не меняли его в Home Assistant.
 3. В Home Assistant откройте **Настройки → Устройства и службы → MQTT** и выберите своё устройство OTGateway. Проверьте, что доступны управление отоплением и ГВС, состояния и показания датчиков.
+
+> [!NOTE]
+> При подключении по Ethernet сущность уровня сигнала Wi-Fi RSSI недоступна.
+
+## Префикс Discovery
+
+По умолчанию префикс Discovery — `homeassistant`. Если используете другое значение, задайте одинаковый префикс в настройках MQTT OTGateway и [настройках MQTT Discovery в Home Assistant](https://www.home-assistant.io/integrations/mqtt/#discovery-options).
+
+Для обновления Discovery после перезапуска Home Assistant в его [Birth-сообщении](https://www.home-assistant.io/integrations/mqtt/#birth-and-last-will-messages) укажите топик `<discovery_prefix>/status` и сообщение `online`.
+
+После смены префикса вручную удалите из брокера старые retained-сообщения `config` этого OTGateway.
 
 ## Передача температуры с датчика
 

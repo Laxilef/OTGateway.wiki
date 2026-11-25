@@ -75,6 +75,8 @@ The filesystem contains the web pages and scripts. Update it with the firmware s
 2. Check network access, units and GPIO assignments. Under sensor settings, check names, types and addresses, then check the readings on the Dashboard.
 3. Check the control mode, temperature limits, setpoints and disabled circuits.
 
+The web interface converts older settings to the current format when restoring a JSON backup.
+
 > [!IMPORTANT]
 > Settings are restored through several requests. If restoration stops partway, accepted changes remain applied. Before retrying, check which sections were restored.
 

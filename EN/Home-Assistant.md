@@ -7,8 +7,19 @@ OTGateway exchanges readings and commands with Home Assistant over MQTT. Enablin
 ## Connection
 
 1. Connect OTGateway and the [Home Assistant MQTT integration](https://www.home-assistant.io/integrations/mqtt/) to the same broker.
-2. In OTGateway, open **Settings → MQTT settings**, enable MQTT and **Home Assistant Discovery**, then save the settings.
+2. In OTGateway, open **Settings → MQTT settings**, enable MQTT and **Home Assistant Discovery**, then save the settings. Leave the discovery prefix at `homeassistant` unless you changed it in Home Assistant.
 3. In Home Assistant, open **Settings → Devices & services → MQTT** and select your OTGateway device. Check the available heating and DHW controls, states and sensor readings.
+
+> [!NOTE]
+> The Wi-Fi RSSI entity is unavailable while Ethernet is active.
+
+## Discovery prefix
+
+The default discovery prefix is `homeassistant`. If you use another value, enter the same prefix in OTGateway's MQTT settings and the [Home Assistant MQTT discovery options](https://www.home-assistant.io/integrations/mqtt/#discovery-options).
+
+To refresh discovery after Home Assistant restarts, set its [Birth message](https://www.home-assistant.io/integrations/mqtt/#birth-and-last-will-messages) topic to `<discovery_prefix>/status` and payload to `online`.
+
+After changing the prefix, manually clear this OTGateway's old retained `config` messages from the broker.
 
 ## Report a temperature sensor
 

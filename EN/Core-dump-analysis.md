@@ -172,7 +172,8 @@ and contain the SDK's `multi_heap_info_t` statistics:
 | Free blocks (`free_blocks`) | Number of free allocator blocks. Many free blocks with a small largest block can indicate fragmentation. |
 | Total blocks (`total_blocks`) | Total number of allocator blocks in the measured memory type. |
 
-The report uses the last completed measurement before the crash. The usual interval is 100 ms and can be longer under load. Internal RAM and PSRAM are sampled in turn. The sample age is available if the panic timestamp was captured.
+> [!NOTE]
+> The report uses the last completed measurement before the crash. The usual interval is 100 ms and can be longer under load. Internal RAM and PSRAM are sampled in turn. The sample age is available if the panic timestamp was captured.
 
 A large free total with a small largest block suggests fragmentation.
 
