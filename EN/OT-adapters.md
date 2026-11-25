@@ -25,12 +25,12 @@
   <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Assembled adapter in its enclosure" width="60%" /></a>
 </p>
 
-The DIY adapter has its own power supply and fits a two-module [D2MG DIN-rail enclosure](https://www.gainta.com/en/d2mg.html).
+The DIY adapter has its own power supply and fits a 2-module [D2MG DIN-rail enclosure](https://www.gainta.com/en/d2mg.html).
 
-The upper and lower boards are manufactured as one panel. Separate them before assembly, and choose components from the schematic for your board revision.
+The upper and lower boards are manufactured as one panel and need to be separated before assembly. Component selection follows the schematic for the chosen board revision.
 
 > [!IMPORTANT]
-> On DIY boards up to and including revision 1.3, the OpenTherm IN and OUT labels are reversed. Swap the two GPIO assignments in the OTGateway settings. For example, a documented IN of 4 and OUT of 5 becomes IN 5 and OUT 4 on those revisions.
+> On DIY boards up to and including revision 1.3, the OpenTherm IN and OUT labels are reversed. These revisions require the 2 GPIO assignments to be swapped in the OTGateway settings. For example, a documented IN of 4 and OUT of 5 becomes IN 5 and OUT 4 on those revisions.
 
 ### Files for production
 
@@ -42,7 +42,7 @@ The upper and lower boards are manufactured as one panel. Separate them before a
 
 ### Connection
 
-Connect the Slave device's OpenTherm terminals to `OT` using shielded twisted pair. Either polarity works on this adapter.
+The Slave device's OpenTherm terminals connect to `OT` using shielded twisted pair. Either polarity works on this adapter.
 
 The other connectors have the following uses.
 
@@ -57,7 +57,7 @@ The other connectors have the following uses.
 Several Dallas probes can share a bus and use the same connector.
 
 > [!CAUTION]
-> Power the sensors from **3.3 V**. A **5 V** supply can damage the ESP32.
+> A **3.3 V** supply is recommended for the sensors. A **5 V** supply can damage the ESP32.
 
 ### LEDs on board
 
@@ -69,5 +69,5 @@ Several Dallas probes can share a bus and use the same connector.
 | Status | 2 flashes | Network connection lost |
 | Status | 3 flashes | No OpenTherm response |
 | Status | 4 flashes | The Slave device reports a fault |
-| Status | 5 flashes | [Emergency mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#protections-and-emergency-mode) is active. Check the temperature sensor required by the selected controller |
+| Status | 5 flashes | [Emergency mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#protections-and-emergency-mode) is active. The temperature sensor required by the selected controller needs to be checked |
 | Status | 10 fast flashes | End of the sequence |

@@ -6,7 +6,7 @@
 
 The build environment in the table determines which [firmware and filesystem images](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation) to download or build for the board.
 
-The GPIO map shows the default assignments from the ESP32's point of view. **OpenTherm In** receives a signal from the adapter, and **OpenTherm Out** sends a signal to it. Match these to [your adapter revision's wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
+The GPIO map shows the default assignments from the ESP32's point of view. **OpenTherm In** receives a signal from the adapter, and **OpenTherm Out** sends a signal to it. These assignments must match [your adapter revision's wiring](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
 
 | Board | Default GPIO map | Build environment | BLE | Ethernet |
 | --- | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ The GPIO map shows the default assignments from the ESP32's point of view. **Ope
 | NodeMCU-32S | <pre>Status LED:     2<br>OpenTherm In:   16<br>OpenTherm Out:  4<br>OT RX LED:      19<br>Outdoor sensor: 15<br>Indoor sensor:  26</pre> | `nodemcu_32`<br>`nodemcu_32_160mhz` (160 MHz) | Yes | No |
 | OT Thing (ESP32-C3) | <pre>Status LED:     8<br>OpenTherm In:   3<br>OpenTherm Out:  1<br>OT RX LED:      2<br>Outdoor sensor: Unassigned<br>Indoor sensor:  Unassigned<br>Bypass relay:   20</pre> | `otthing` | Yes | No |
 
-See [Ethernet setup](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet) for connection instructions. The `esp32_c6_ethernet` build has no Bluetooth support. Wi-Fi is available in all listed builds.
+Connection instructions are available under [Ethernet setup](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet). The `esp32_c6_ethernet` build has no Bluetooth support. Wi-Fi is available in all listed builds.
 
-The outdoor and indoor temperature sensors are disabled by default. The default source for outdoor temperature is the OpenTherm Slave device. When [connecting a wired outdoor probe](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor), select its physical type and the GPIO you connected.
+The outdoor and indoor temperature sensors are disabled by default. The default source for outdoor temperature is the OpenTherm Slave device. A [wired outdoor probe](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor) requires its physical type and connected GPIO to be set in **Sensors settings**.
 
 > [!NOTE]
 > On the ESP32-C6 both sensors default to GPIO 0. Dallas probes can share a bus if you configure each sensor with its own probe address.

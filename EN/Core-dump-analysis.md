@@ -8,15 +8,15 @@ Analysis runs on your computer with PlatformIO's Python, `esp_coredump` and GDB.
 
 ## The dump and its matching ELF
 
-1. After the device restarts, download the binary dump from `GET /api/coredump`. The endpoint uses the portal's authentication settings.
+1. After the device restarts, open **System** on the portal's main page and click **Core dump** under **Last reset reason**. The [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#endpoints) also supports programmatic dump downloads.
 2. Copy the **`firmware.elf` with debug symbols from the exact build running on the ESP32 when it crashed**. PlatformIO places it in `.pio/build/<environment>/firmware.elf`, for example `.pio/build/s3_mini/firmware.elf` for S3.
 3. Keep the source revision and local changes used for that build alongside these files.
 
 > [!IMPORTANT]
-> Archive the ELF before rebuilding or flashing another version. A newly rebuilt
+> The ELF must be archived before rebuilding or flashing another version. A newly rebuilt
 > ELF is not a substitute, even when the version string is unchanged.
 
-The decoder checks the dump and compares the ELF identity when it is recorded in the dump. Debug symbols come from the ELF. Keep this file for decoding even if you have the `.bin` firmware image.
+The decoder checks the dump and compares the ELF identity when it is recorded in the dump. Debug symbols come from the ELF. This file is required for decoding even if you have the `.bin` firmware image.
 
 The download can fail in the following ways.
 
@@ -31,7 +31,7 @@ The download can fail in the following ways.
 
 ## Windows (PowerShell)
 
-Open a terminal in the project directory. The examples assume that PlatformIO is
+The commands below run in a terminal in the project directory. The examples assume that PlatformIO is
 installed in its default location and that the input files have been copied into
 `crashes`.
 
@@ -52,7 +52,7 @@ the output filename also prints the report, without requiring `--stdout`.
 
 ## Linux (shell)
 
-Run the equivalent commands from the project directory:
+The equivalent Linux commands run from the project directory:
 
 ```sh
 "$HOME/.platformio/penv/bin/python" tools/analyze_coredump.py crashes/crash.bin crashes/firmware.elf --stdout
@@ -62,13 +62,13 @@ Run the equivalent commands from the project directory:
 "$HOME/.platformio/penv/bin/python" tools/analyze_coredump.py crashes/crash.bin crashes/firmware.elf crashes/report.txt
 ```
 
-Use the same `--stdout` option to save and print together. These commands use Linux GDB executables from the local PlatformIO installation.
+The same `--stdout` option saves and prints the report together. These commands use Linux GDB executables from the local PlatformIO installation.
 
 ## Dependencies and nonstandard installations
 
 ### Python modules
 
-Use PlatformIO's Python. If `esp_coredump` and `pygdbmi` are missing, install them into that environment.
+Analysis requires PlatformIO's Python with `esp_coredump` and `pygdbmi`. If these modules are missing, the following commands install them into that environment.
 
 ```powershell
 & "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" -m pip install esp-coredump pygdbmi
@@ -82,7 +82,7 @@ Use PlatformIO's Python. If `esp_coredump` and `pygdbmi` are missing, install th
 
 The script detects the chip from the dump container, checks the ELF architecture and selects the matching Xtensa or RISC-V GDB. Available chip names depend on the installed `esp_coredump` version and are listed in `--help`.
 
-GDB is located under `~/.platformio/packages`. Build your board's environment in PlatformIO to install the required tools.
+GDB is located under `~/.platformio/packages`. The required tools are installed when your board's environment is built in PlatformIO.
 
 ### Additional options
 
@@ -106,7 +106,7 @@ symbols are selected from `tool-esp-rom-elfs`. Otherwise analysis continues
 without ROM symbols. ROM frames may lack names or source information. `--rom`
 allows an explicit matching ROM ELF but is not required to generate a report.
 
-Function names, source paths and line numbers come from the ELF's DWARF information. `--source-map` adds a diagnostic test source excerpt if you have its archived source. Use `--help` for the full command syntax.
+Function names, source paths and line numbers come from the ELF's DWARF information. `--source-map` adds a diagnostic test source excerpt if you have its archived source. The full command syntax is available with `--help`.
 
 ### Command results
 
@@ -140,7 +140,7 @@ in `CRASHED THREAD REGISTERS`.
 
 ### Build and board information
 
-In `BUILD INFORMATION`, match the version, Git revision and build environment to the saved ELF. Local source changes also affect the build.
+In `BUILD INFORMATION`, you can compare the version, Git revision and build environment with the saved ELF. Local source changes also affect the build.
 
 The date and time in this section refer to compilation on the build computer. ESP32 uptime at the crash appears in the panic metrics.
 
@@ -155,7 +155,7 @@ Chip model and revision, core count, CPU frequency (MHz) and flash capacity (byt
 | CPU core at panic | The core that entered the panic handler. The fault may have originated on another core. |
 | Uptime at panic | Time since boot in milliseconds, stored as a 64-bit value without the 49.7-day wraparound of 32-bit `millis()`. It is not wall-clock time. |
 | Heap snapshot uptime | Saved measurement time since boot, in milliseconds. |
-| Heap snapshot age at panic | Difference between panic uptime and snapshot uptime, in milliseconds. Zero is valid. Age is unavailable if either uptime was not captured. Check the age before treating the memory statistics as representative of the crash. |
+| Heap snapshot age at panic | Difference between panic uptime and snapshot uptime, in milliseconds. A value of 0 is valid. Age is unavailable if either uptime was not captured. It shows how close the measurement was to the crash. |
 
 ### Memory
 
@@ -166,7 +166,7 @@ and contain the SDK's `multi_heap_info_t` statistics:
 | --- | --- |
 | Total free (`total_free_bytes`) | Free bytes in the measured memory type. Internal heap and PSRAM are measured separately. |
 | Total allocated (`total_allocated_bytes`) | Bytes currently allocated according to the allocator. This does not identify owners or requested object sizes. |
-| Largest free block (`largest_free_block`) | Size in bytes of the largest free block. Compare it with free bytes in the same memory section to assess fragmentation. |
+| Largest free block (`largest_free_block`) | Size in bytes of the largest free block. Comparing it with free bytes in the same memory section helps assess fragmentation. |
 | Minimum free, SDK counter (`minimum_free_bytes`) | The SDK's minimum-free counter since boot, as observed at measurement time. A much lower minimum than the latest free value suggests earlier memory pressure. |
 | Allocated blocks (`allocated_blocks`) | Number of allocated allocator blocks, not a count of application objects. |
 | Free blocks (`free_blocks`) | Number of free allocator blocks. Many free blocks with a small largest block can indicate fragmentation. |
@@ -184,7 +184,7 @@ If sampling was interrupted, the decoder skips both memory records. The panic CP
 Older firmware using `CrashRecorder::ext` remains supported. Those dumps provide
 only heap, core, and whole-second uptime, with the original 32-bit `millis()`
 wraparound at about 49.7 days. Earlier `CoreDumpMetrics` formats may show a
-smaller set of panic-time heap fields instead of cached memory sections. Follow the labels in that report. Additional metrics cannot be recovered retroactively.
+smaller set of panic-time heap fields instead of cached memory sections. The report labels distinguish these formats. Additional metrics cannot be recovered retroactively.
 
 ## Finding the likely cause
 
@@ -207,8 +207,8 @@ smaller set of panic-time heap fields instead of cached memory sections. Follow 
 and `Failed to start System task manager` identify an unsuccessful worker
 startup. The firmware also aborts if the Sensors worker fails to start. The
 current analyzer recognizes the first three messages explicitly. For the
-Sensors worker, use the caller frame in `src/main.cpp` and the available heap
-measurements to identify the failure.
+Sensors worker, the caller frame in `src/main.cpp` and the available heap
+measurements can help identify the failure.
 
 ### Diagnostic test
 
@@ -229,5 +229,5 @@ evidence of stack overflow.
 The report deliberately excludes arbitrary runtime arguments, strings, and
 local variables. An omitted panic string or unrecognized task name is therefore
 not necessarily missing from the binary dump. Source paths in the report are
-the paths stored in the matching firmware's debug information. Inspect the
-corresponding archived sources rather than a subsequently edited working tree.
+the paths stored in the matching firmware's debug information. The corresponding
+archived sources provide the relevant code; a subsequently edited working tree may differ.

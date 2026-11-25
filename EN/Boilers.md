@@ -10,7 +10,7 @@ The tables collect user reports of boilers connected to OTGateway. The boiler is
 
 For each model, they list the **Master member ID** to set on the ESP32, the tested [OpenTherm settings](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) and any limitations. ✅ means a setting is enabled, ❌ means it is disabled.
 
-Check the firmware version and control board described in the report. For an unlisted model, check OpenTherm support with the manufacturer.
+The firmware version and control board matter when comparing your setup with a report. The manufacturer can confirm OpenTherm support for an unlisted model.
 
 ## Baxi
 
@@ -28,7 +28,7 @@ Check the firmware version and control board described in the report. For an unl
 | [Baxi ECO Life 1.24 F](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-1938172212)<br>[Telegram report](https://t.me/otgateway/9333/11022) | default | default | Not supported:<br>• Pressure sensor |
 | [Baxi ECO-4s](https://github.com/Laxilef/OTGateway/issues/57#issuecomment-1992336251)<br>[report in issue #3](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2233700390) | default | default | Not supported:<br>• DHW flow rate sensor<br>• Set max modulation level |
 | [Baxi Eco 5 Compact](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2074130130) | default | default | Not supported:<br>• Pressure sensor |
-| Baxi Slim 1.620 IN | default | **Siemens** board: default<br>**Bertelli** board:<br>✅ Heating state as summer/winter mode<br><br>**Any** board, with indirect heating boiler:<br>❌ DHW blocking<br>✅ DHW state as DHW blocking<br>DHW Settings ➔ Overheating protection ➔ High temperature = 80<br>DHW Settings ➔ Overheating protection ➔ Low temperature = 75<br><br>**Any** board, without indirect heating boiler:<br>✅ DHW blocking<br>❌ DHW state as DHW blocking | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br><br>It is necessary to disable the weekly anti-legionella mode,<br>otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards:<br> the anti-legionella mode cannot be disabled<br>(such boards can be replaced under warranty) |
+| Baxi Slim 1.620 IN | default | **Siemens** board: default<br>**Bertelli** board:<br>✅ Heating state as summer/winter mode<br><br>**Any** board, with indirect heating boiler:<br>❌ DHW blocking<br>✅ DHW state as DHW blocking<br>**DHW Settings ➔ Overheating protection** ➔ High temperature = 80<br>**DHW Settings ➔ Overheating protection** ➔ Low temperature = 75<br><br>**Any** board, without indirect heating boiler:<br>✅ DHW blocking<br>❌ DHW state as DHW blocking | Not supported:<br>• Pressure sensor<br>• DHW flow rate sensor<br><br>It is necessary to disable the weekly anti-legionella mode,<br>otherwise the boiler hangs when it starts.<br>There is a error in some Bertelli 2023-2024 boards:<br> the anti-legionella mode cannot be disabled<br>(such boards can be replaced under warranty) |
 | [Baxi Luna Duo-Tec 1.24](https://github.com/Laxilef/OTGateway/issues/3#issuecomment-2558542954) | default | ✅ CH2 always enabled | With `P67=0`, `P10=0` in the boiler service menu |
 
 ## Beretta

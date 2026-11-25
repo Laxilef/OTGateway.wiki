@@ -2,15 +2,15 @@
 
 **English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)
 
-Use MQTT to read OTGateway and sensor state, change settings and send commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
+MQTT provides access to OTGateway and sensor state, settings and commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
 
-Set the prefix under **MQTT settings**. Substitute it for `<prefix>` in the tables. The default is `otgateway_` followed by the ESP32 chip ID in hexadecimal.
+The prefix is set under **MQTT settings** and represented by `<prefix>` in the tables. The default is `otgateway_` followed by the ESP32 chip ID in hexadecimal.
 
 ## Connection settings
 
-Open **Settings → MQTT settings**, enable MQTT and enter the broker address, port and credentials. The publish interval is 3–60 seconds, with a default of 5 seconds.
+MQTT can be enabled under **Settings → MQTT settings**, where the broker address, port and credentials are also set. The publish interval is 3–60 seconds, with a default of 5 seconds.
 
-For Home Assistant, enable **Home Assistant Discovery**. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
+**Home Assistant Discovery** enables entity discovery in Home Assistant. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
 
 The discovery prefix accepts 1–32 bytes without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed.
 
@@ -29,17 +29,17 @@ The discovery prefix accepts 1–32 bytes without `+`, `#` or a NUL character. N
 
 **RO** is a topic you subscribe to for readings. **WO** is a topic you publish commands to. **RW** means you can read and change a value. Reading and writing use separate topics, as shown in the table.
 
-Command payloads are plain text. Use `true` or `false` for booleans. For numbers, omit quotes and unit symbols, for example `21.5`. Numbers must be finite and use the units selected in OTGateway. The command topic limit is 128 bytes including the prefix, and the payload limit is 64 bytes.
+Command payloads are plain text. Booleans are written as `true` or `false`, and numbers without quotes or unit symbols, for example `21.5`. Numbers must be finite and use the units selected in OTGateway. The command topic limit is 128 bytes including the prefix, and the payload limit is 64 bytes.
 
 ## State topics
 
 All state topics are **RO** and refresh at the configured MQTT publish interval
-(3–60 seconds, default 5). Read `<prefix>/status` for OTGateway availability.
+(3–60 seconds, default 5). `<prefix>/status` reports OTGateway availability.
 Its values are `online` and `offline`.
 
 > [!NOTE]
 > Firmware publications use QoS 0. The broker last will announces `offline` at
-> QoS 1. After the ESP reconnects, allow at least 30 seconds for fresh telemetry.
+> QoS 1. Fresh telemetry starts at least 30 seconds after the ESP reconnects.
 > Retained values from the previous connection can arrive sooner.
 
 ### Heating and domestic hot water (DHW) as reported by OTGateway
@@ -121,13 +121,13 @@ Its values are `online` and `offline`.
 
 ## Settings
 
-Settings support reading and writing (RW). The tables list read topics. Append `/set` to write a new value. For example, read the DHW target from `<prefix>/settings/dhw/target` and send a new temperature to `<prefix>/settings/dhw/target/set`.
+Settings support reading and writing (RW). The tables list read topics. Writing uses the same topic with the `/set` suffix. For example, the DHW target is read from `<prefix>/settings/dhw/target`, and a new temperature is sent to `<prefix>/settings/dhw/target/set`.
 
-After writing a setting, check the value on its read topic. OTGateway publishes settings after an accepted change and every ten MQTT publish intervals.
+OTGateway publishes accepted settings on their read topics after a change and every 10 MQTT publish intervals.
 
 If a heating, DHW or emergency target is outside the allowed range, OTGateway substitutes the default for that mode and bounds it by the current limits.
 
-Configure the network, OpenTherm and sensors in the portal or through the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#settings).
+You can configure the network, OpenTherm and sensors in the web interface. Programmatic changes to these settings are described in the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#settings).
 
 ### Heating
 
@@ -197,14 +197,14 @@ Configure the network, OpenTherm and sensors in the portal or through the [REST 
 
 ## Units of measurement
 
-Metric temperatures use °C, DHW flow uses L/min and pressure uses bar. In the imperial system these are °F, US gal/min and psi. Power is always in kW and modulation is a percentage. Send just the number when writing a setting.
+Metric temperatures use °C, DHW flow uses L/min and pressure uses bar. In the imperial system these are °F, US gal/min and psi. Power is always in kW and modulation is a percentage. A setting write contains only the number.
 
 Hysteresis, PID deadband and Equitherm shift keep their numeric values when units change. Standalone PID limits set the flow temperature range. With Equitherm, they limit the correction to the heating curve.
 
 ## Actions
 
-Action topics are **WO**. Publish `true` with retain off to request the action.
-`false` takes no action. Check the corresponding status after the next update.
+Action topics are **WO**. A `true` payload with retain off requests the action.
+`false` takes no action. The corresponding status can be checked after the next update.
 
 | Command topic (WO) | What it does | Where to check the result |
 | --- | --- | --- |
@@ -214,9 +214,9 @@ Action topics are **WO**. Publish `true` with retain off to request the action.
 
 ## Sensor topics
 
-A sensor topic uses the **slug** derived from its name. For example, `Heating return temp` becomes `heating_return_temp`. The [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#sensors) returns the current slug in `GET /api/sensors?detailed=1`. After renaming a sensor, update its subscriptions and the topic used to supply readings.
+A sensor topic uses the **slug** derived from its name. For example, `Heating return temp` becomes `heating_return_temp`. The current slug is available through the [sensor REST API](https://github.com/Laxilef/OTGateway/wiki/REST#sensors). After a sensor is renamed, its subscriptions and the topic used to supply readings use the new slug.
 
-To publish readings, enable the sensor and set its name, type and purpose.
+Readings are published for enabled sensors with a name, type and purpose.
 
 | Topic | Access | Applies to | Payload |
 | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ To publish readings, enable the sensor and set its name, type and purpose.
 | `<prefix>/sensors/<slug>/signal_quality` | RO | Bluetooth, Dallas, DHT11, DHT22 | Signal quality, 0–100% |
 | `<prefix>/sensors/<slug>/value/set` | WO | Enabled MANUAL sensors only | Reading in the units for the sensor’s purpose. Zero is valid. OTGateway stores the number directly, without calibration or filtering |
 
-Sensor readings refresh on change and about every five minutes while
+Sensor readings refresh on change and about every 5 minutes while
 unchanged.
 
 ### Default sensor topics
@@ -254,12 +254,12 @@ The Dallas indoor sensor additionally publishes
 | 10 | Power | `<prefix>/sensors/power/value` | kW | Yes |
 
 OTGateway calculates the heating setpoint and estimates power from modulation reported by the Slave device and the configured power range.
-The other measurements enabled by default depend on what the Slave device reports. To see whether the burner is firing, read `<prefix>/state/slave/flame`.
+The other measurements enabled by default depend on what the Slave device reports. `<prefix>/state/slave/flame` shows whether the burner is firing.
 Zero modulation is valid while the flame is on.
 
 ## Examples
 
-In the commands, replace `broker.domain` with your broker address and `otgateway_abcdef` with the device prefix.
+The commands use `broker.domain` as a placeholder for your broker address and `otgateway_abcdef` for the device prefix.
 
 ### Follow a heating request over OpenTherm
 
@@ -309,9 +309,9 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/settings/heating/target/set'
 | Does the Slave device report a flame? | `<prefix>/state/slave/flame` | `true` |
 | What is the measured flow temperature? | `<prefix>/sensors/heating_temp/value` | `46.5` °C |
 
-If the target changes while the burner stays idle, compare the heating request from OTGateway in
-`state/master/heating/enabled` with the activity the Slave device reports in `state/slave/heating/active`. Check the
-[heating mode and circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits) and check the flow temperature together with the sensor's connection status — `connected` should be `true`.
+If the target changes while the burner stays idle, you can compare the heating request from OTGateway in
+`state/master/heating/enabled` with the activity the Slave device reports in `state/slave/heating/active`. Further details are in
+[heating mode and circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits). The flow temperature reading is current when the sensor is connected: `connected` must be `true`.
 
 ### Work with a sensor over MQTT
 
@@ -329,11 +329,12 @@ mosquitto_sub -h broker.domain -v -t 'otgateway_abcdef/sensors/heating_temp/+'
 
 #### Supply a reading from another system
 
-Configure a new sensor in the portal or
-[add a MANUAL sensor through REST](https://github.com/Laxilef/OTGateway/wiki/REST#supply-a-reading-from-another-system). For example, select
+A new sensor can be configured in the [web interface](https://github.com/Laxilef/OTGateway/wiki/Sensors#supply-a-reading-from-another-system). For example, select
 **Manual via MQTT/API**, name the sensor `Indoor probe`, enable it and choose its purpose.
 **Temperature** exposes a generic reading. **Indoor temperature** includes it in the indoor temperature that
 OTGateway uses for heating.
+
+For programmatic sensor creation, see the [REST API example](https://github.com/Laxilef/OTGateway/wiki/REST#supply-a-reading-from-another-system).
 
 Subscribe in one terminal to receive the accepted reading and sensor connection status.
 
@@ -352,7 +353,6 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/sensors/indoor_probe/value/s
 Once processed, the command sets `value` to `21.5` and `connected` to `true`. If the reading does not update, check that the sensor is enabled, uses the MANUAL type and has the slug `indoor_probe`.
 
 > [!IMPORTANT]
-> Send a reading more often than every ten minutes. Repeating the same value keeps the MANUAL sensor connected.
+> Send a reading more often than every 10 minutes. Repeating the same value keeps the MANUAL sensor connected.
 
-If you already have automations built for firmware that published aggregate
-JSON, see the [MQTT migration instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration).
+Migration from firmware that published aggregate JSON is covered in the [MQTT migration instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration).

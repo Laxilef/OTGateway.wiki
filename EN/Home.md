@@ -79,26 +79,28 @@ Your selected modes, target temperatures, controller parameters, sensor configur
 
 Current state is held in RAM. For OTGateway, this includes calculated setpoints, circuit enables, protections and emergency mode status. For the Slave device, it includes reported heating and DHW activity, flame status, modulation and faults. RAM also holds the latest sensor readings.
 
-When troubleshooting, compare OTGateway's request with the Slave device's response. The heating enable shows that the firmware allows the circuit to operate. Actual heating activity is reported by the Slave device itself.
+When troubleshooting, you can compare OTGateway's request with the Slave device's response. The heating enable shows that the firmware allows the circuit to operate. Actual heating activity is reported by the Slave device itself.
 
 After a restart, OTGateway polls its data sources again, recalculates setpoints and checks protection conditions.
 
 ## Local network access
 
-The built-in **web interface** opens in a browser at the ESP32's address. The Dashboard provides heating and DHW controls, status and readings.
+The built-in **web interface** is the main way to configure OTGateway. It opens in a browser at the ESP32's address. The **Dashboard** provides heating and DHW controls, status and readings.
 
 Your applications can use two interfaces.
 
 - **[REST](https://github.com/Laxilef/OTGateway/wiki/REST)** returns data in response to HTTP requests and accepts settings changes in JSON.
-- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics. For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations. A Custom device template is available for **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd)**.
+- **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics.
+  - For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations.
+  - A Custom device template is available for **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd)**.
 
 Background tasks poll the Slave device on their own schedule. REST returns the latest data held in memory, while MQTT sends it when publishing. Connection status shows whether a reading's source is available.
 
 ## Quick start
 
-For a new board, start [with the latest release](https://github.com/Laxilef/OTGateway/releases).
+For a new board, we recommend starting [with the latest release](https://github.com/Laxilef/OTGateway/releases).
 
 1. Choose a [supported ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards) and an [OpenTherm adapter](https://github.com/Laxilef/OTGateway/wiki/OT-adapters). Connect the board's GPIOs to the adapter and its OpenTherm terminals to the Slave device.
 2. [Upload the firmware and its matching filesystem image to the ESP32](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#first-installation).
-3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, open the web interface at the address your router assigns to the ESP32. For a wired connection, continue with [Ethernet setup](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet).
-4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the Dashboard, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).
+3. After the first boot, connect to the OTGateway access point and open `http://192.168.4.1`. Enter your Wi-Fi network under **Network settings**. Once connected, the web interface is available at the address your router assigns to the ESP32. A wired connection is covered in [Ethernet setup](https://github.com/Laxilef/OTGateway/wiki/Network#ethernet).
+4. Under **OpenTherm settings**, check **In GPIO**, **Out GPIO** and any settings your Slave device requires. On the **Dashboard**, confirm that **OpenTherm connection** is active, then continue with [heating and DHW configuration](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).

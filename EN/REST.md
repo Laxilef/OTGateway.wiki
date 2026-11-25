@@ -16,7 +16,7 @@ The REST API is available at the ESP32's address over HTTP on port 80. It return
 | POST | `/api/sensor?id=N` | Yes | Update settings for sensor ID `N` as JSON, up to 1024 bytes |
 | GET | `/api/sensor/value?id=N` | Yes | Current readings and connection status for sensor ID `N` |
 | POST | `/api/sensor/value?id=N` | Yes | Supply a measurement for an enabled MANUAL sensor as JSON, up to 1024 bytes |
-| GET | `/api/settings/<section>` | Yes | One of the eleven [settings objects](#settings) |
+| GET | `/api/settings/<section>` | Yes | One of the 11 [settings objects](#settings) |
 | POST | `/api/settings/<section>` | Yes | Update one settings object as JSON, up to 3072 bytes |
 | GET | `/api/network/settings` | Yes | Configured network settings, including credentials |
 | POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 1024 bytes |
@@ -28,7 +28,7 @@ The REST API is available at the ESP32's address over HTTP on port 80. It return
 
 ### Authentication
 
-In the **Authentication** column, **Yes** means the endpoint uses the portal access settings. When authentication is enabled and a password is set, send the username and password using HTTP Basic. **No** means the endpoint is available without authentication.
+In the **Authentication** column, **Yes** means the endpoint uses the web interface access settings. When authentication is enabled and a password is set, send the username and password using HTTP Basic. **No** means the endpoint is available without authentication.
 
 Requests through OTGateway's own access point are accepted without authentication when the ESP32 identifies that interface.
 
@@ -211,7 +211,7 @@ Example response from `GET /api/info` for an ESP32-S3 connected to Wi-Fi, using 
 
 ## Settings
 
-Read a section with GET. To change a setting, POST to the same URL. Include only the fields you want to change, nested as shown in the examples. OTGateway returns the settings in use.
+GET returns a settings section; POST to the same URL changes its settings. The request can contain only the fields being changed, nested as shown in the examples. OTGateway returns the settings in use.
 
 ### System — `/api/settings/system`
 
@@ -234,7 +234,7 @@ Read a section with GET. To change a setting, POST to the same URL. Include only
 }
 ```
 
-### Web portal — `/api/settings/portal`
+### Web interface — `/api/settings/portal`
 
 ```jsonc
 {
@@ -246,7 +246,7 @@ Read a section with GET. To change a setting, POST to the same URL. Include only
 ```
 
 > [!WARNING]
-> Portal, MQTT and Wi-Fi settings responses contain saved passwords. Remove the passwords before sharing a response.
+> Web interface, MQTT and Wi-Fi settings responses contain saved passwords. Remove the passwords before sharing a response.
 
 ### OpenTherm — `/api/settings/opentherm`
 
@@ -466,17 +466,17 @@ The Equitherm coefficients are described under [Curve parameters](https://github
       "irq": 255,                    // Interrupt GPIO
       "rst": 255                     // Reset GPIO
     },
-    "configured": false              // Read-only: all six GPIOs are valid
+    "configured": false              // Read-only: all 6 GPIOs are valid
   },
   "type": 2                          // 2: Wi-Fi; 3: Ethernet
 }
 ```
 
-Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all six GPIOs are valid. Builds without Ethernet support omit `ethernet` and do not accept `type: 3`.
+Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all 6 GPIOs are valid. Builds without Ethernet support omit `ethernet` and do not accept `type: 3`.
 
 `type` selects Wi-Fi (`2`) or Ethernet (`3`). The active interface appears as `connection_type` in `/api/info` and `/api/vars`: `wifi`, `ethernet`, `wifi-ap` or `none`. The fallback access point (`wifi-ap`) does not count as a network connection: `connected` is `false` and the uplink address fields are empty. `features.ethernet` is present only in Ethernet-enabled builds. See [network setup](https://github.com/Laxilef/OTGateway/wiki/Network).
 
-The device reconnects after you change its network settings. Add `?noreconnect` to a POST to defer reconnection. This lets you make several changes and restart OTGateway once at the end.
+The device reconnects after you change its network settings. The `?noreconnect` parameter on a POST defers reconnection. This lets you make several changes and restart OTGateway once at the end.
 
 ### Wi-Fi scan — `GET /api/network/scan`
 
@@ -519,7 +519,7 @@ curl --user 'user:password' -i -H 'Content-Type: application/json' \
   -d '{"actions":{"reset_diagnostic":true}}' 'http://gateway.example/api/vars'
 ```
 
-A `201 Created` response means OTGateway queued the command. If it is already queued, OTGateway returns `200 OK`. Read the state again after the next OpenTherm exchange.
+A `201 Created` response means OTGateway queued the command. If it is already queued, OTGateway returns `200 OK`. The state can be read again after the next OpenTherm exchange.
 
 ```sh
 curl 'http://gateway.example/api/vars'
@@ -531,7 +531,7 @@ To restart the device, you can also send `POST /api/restart` without a request b
 
 ## Sensors
 
-REST sensor IDs start at zero. For example, **Heating temp** has ID `2` and appears as **#3** in the portal. Renaming a sensor changes its MQTT slug and preserves its REST ID.
+REST sensor IDs start at 0. For example, **Heating temp** has ID `2` and appears as **#3** in the web interface. Renaming a sensor changes its MQTT slug and preserves its REST ID.
 
 - `GET /api/sensors` returns names. The array index is the ID, including disabled sensors and unused entries.
 - `GET /api/sensors?detailed=1` returns `enabled`, `name`, `slug`, `purpose` and readings at those same indices.
@@ -540,9 +540,9 @@ REST sensor IDs start at zero. For example, **Heating temp** has ID `2` and appe
 ### Default sensor IDs
 
 The standard build supports sensor IDs 0–19. These are the default assignments before any saved
-configuration is loaded. To read a row's settings, use `/api/sensor?id=N` with the same
+configuration is loaded. Configuration is available at `/api/sensor?id=N` with the same
 number as its reading URL. Sensor values remain readable while disabled or disconnected.
-Check `enabled` and `connected` before using a measurement.
+The `enabled` and `connected` fields show whether the sensor is enabled and connected.
 
 | ID | Default name | MQTT slug | Type | Purpose | Enabled | Reading URL |
 | --- | --- | --- | ---: | ---: | --- | --- |
@@ -559,7 +559,7 @@ Check `enabled` and `connected` before using a measurement.
 | 10 | Power | `power` | 11 | 249 | Yes | `/api/sensor/value?id=10` |
 | 11–19 | Unnamed | Empty | 255 | 255 | No | Use the individual sensor ID |
 
-A modulation reading of `0` is valid while the burner is running. Check `slave.flame` in `/api/vars` for flame status.
+A modulation reading of `0` is valid while the burner is running. `slave.flame` in `/api/vars` reports flame status.
 
 ### Sensor configuration
 
@@ -635,8 +635,8 @@ value or show its initial value.
 | DHT11, DHT22 | `temperature`, `humidity` (%) |
 | Dallas, NTC, OpenTherm, controller setpoint, MANUAL sensors and unconfigured entries | `value` |
 
-Bluetooth and MANUAL sensors time out after ten minutes without activity. The other types use
-a three-minute inactivity timeout. A driver can also report a disconnection earlier.
+Bluetooth and MANUAL sensors time out after 10 minutes without activity. The other types use
+a 3-minute inactivity timeout. A driver can also report a disconnection earlier.
 
 ### Write a MANUAL reading
 
@@ -648,7 +648,7 @@ A `400` response means the value is missing or quoted, the sensor is disabled, o
 
 ## Examples
 
-In the curl examples, replace `http://gateway.example` with your device's address and replace `user` and `password` with your portal username and password. If authentication is disabled, omit `--user 'user:password'`.
+In the curl examples, replace `http://gateway.example` with your device's address and replace `user` and `password` with your web interface username and password. If authentication is disabled, omit `--user 'user:password'`.
 
 ### Follow a heating request over OpenTherm
 
@@ -749,7 +749,7 @@ Request the list of sensors with their readings.
 curl --user 'user:password' 'http://gateway.example/api/sensors?detailed=1'
 ```
 
-Find the sensor in the array by its `name`. The default name for the flow temperature sensor is **Heating temp**. These three fields show its reading at a flow temperature of 46.5 °C.
+Find the sensor in the array by its `name`. The default name for the flow temperature sensor is **Heating temp**. These 3 fields show its reading at a flow temperature of 46.5 °C.
 
 ```json
 {
@@ -772,7 +772,7 @@ curl --user 'user:password' 'http://gateway.example/api/sensor?id=1'
 curl --user 'user:password' 'http://gateway.example/api/sensor/value?id=1'
 ```
 
-With no address assigned, OTGateway can select the first unclaimed probe on the bus. After discovery, the second request shows its eight-byte `address` and the third returns its `value`. To select a specific probe, include its `address` in the first request.
+With no address assigned, OTGateway can select the first unclaimed probe on the bus. After discovery, the second request shows its 8-byte `address` and the third returns its `value`. To select a specific probe, include its `address` in the first request.
 
 #### Supply a reading from another system
 
@@ -807,6 +807,6 @@ POST returns HTTP `201` with the accepted reading. GET returns the current readi
 ```
 
 > [!IMPORTANT]
-> Keep the interval between readings under ten minutes, even if the temperature stays the same.
+> Keep the interval between readings under 10 minutes, even if the temperature stays the same.
 
 To disable the sensor, POST `{"enabled":false}` to `/api/sensor?id=11`. After renaming it, update the slug in its [MQTT topics](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt) as well.
