@@ -48,6 +48,10 @@ Under **OpenTherm settings → Circuit disabling action**, choose what OTGateway
 
 If the circulation pump stops as soon as the heating flag clears, check whether your Slave device supports pump overrun with the flag set and a zero setpoint.
 
+### OpenTherm connection status
+
+Changing the OpenTherm input or output GPIO disconnects the current session and starts communication again. A driver failure also clears the connection status. While disconnected, the Slave device's heating, DHW, CH2 and flame indicators are inactive, and its fault and diagnostic flags and codes are cleared. This means that current status is unavailable; it does not confirm that a fault on the Slave device has been resolved. OpenTherm sensors are marked disconnected until fresh replies arrive.
+
 ## Heating hysteresis
 
 Heating hysteresis sets two indoor temperature thresholds. OTGateway blocks the heating request when the temperature reaches the upper threshold and clears the block when it falls to the lower one. This requires a connected sensor with the **Indoor temperature** purpose. You can use hysteresis with Equitherm, PID or the Slave device’s native weather compensation (native OTC).
@@ -210,6 +214,8 @@ In this mode OTGateway sends the desired indoor temperature to the Slave device.
 2. Under **Sensors settings**, enable a sensor with the **Indoor temperature** purpose.
 3. Set the desired indoor temperature on the Dashboard.
 
+During emergency mode, OTGateway sends the configured **emergency indoor target** instead. Your normal heating target remains saved and is used again when emergency mode ends. If heating is mirrored to CH2, the same emergency room target is sent to CH2.
+
 ## Protections and emergency mode
 
 ### Overheat protection
@@ -230,4 +236,65 @@ If a required temperature source remains unavailable for the configured delay, O
 | PID without Equitherm | Indoor temperature | Flow temperature |
 | Native OTC | Indoor temperature | Indoor temperature |
 
+Under **Emergency mode settings**, **State change delay** applies both when entering emergency mode and when leaving it. The default is **120 seconds**: a required source must remain unavailable for that delay before the fallback takes effect, and the required sources must remain available for the same delay before normal control resumes. If the condition changes again during the delay, the pending transition is cancelled.
+
 Use [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#follow-a-heating-request-over-opentherm) or the [REST API](https://github.com/Laxilef/OTGateway/wiki/REST#follow-a-heating-request-over-opentherm) to check the calculated setpoint, the Slave device's reply and the actual flow temperature.
+
+## Additional circulation pump
+
+Under **External pump settings**, enable the pump, select its relay GPIO and set **Invert GPIO state** to match the relay. The pump starts when OTGateway permits heating. When that request ends, it continues for the configured post-circulation time.
+
+| Setting | Unit | Default |
+| --- | --- | ---: |
+| Post circulation time | Minutes | 10 |
+| Anti stuck interval | Days | 30 |
+| Anti stuck time | Minutes | 5 |
+
+When the pump stays off for the anti-stuck interval, OTGateway runs it for the specified time. The interval is counted from the last switch-off.
+
+> [!NOTE]
+> The timer starts again after a restart; if the pump is enabled and there is no heating request, an initial anti-stuck run can start immediately.
+
+## Cascade control
+
+Under **Cascade control settings**, the input receives an external heating permission signal, while the output signals another OTGateway or controls a relay. They can be used independently.
+
+Input and output have separate **State change delay** settings: 5–600 seconds, with a default of **60 seconds**. The delay applies to activation and deactivation. The new state must persist throughout the delay; shorter pulses are ignored.
+
+### Input
+
+An external device can use the input to allow or block heating. DHW and freeze protection are unaffected.
+
+1. Select **Enabled input** and enter the GPIO connected to the other controller's signal.
+2. Set **Invert GPIO state**. Without inversion, a high level permits heating and a low level blocks it. With inversion, the levels are reversed.
+3. Set the state change delay and save. If no external signal is used, leave the input disabled.
+
+**Example: two OTGateway devices with a main and a backup boiler.** Each OTGateway controls its own boiler. The first device's output connects to the second device's input, with their GND connections joined. On the first device, enable the output and select only **If the fault state is active**. On the second device, enable the input. Set the polarity so an active output on the first device produces an active input on the second.
+
+When the main boiler reports a fault, the first OTGateway activates its output. After the output and input delays, the second OTGateway permits heating on the backup boiler in its selected mode. Once the fault clears, the first device's output becomes inactive and the second blocks heating again, subject to the same delays.
+
+**Example: a thermostat with a dry contact.** Connect the thermostat's relay contact between the input GPIO and GND, with an external pull-up from the GPIO to 3.3 V. If the thermostat closes the contact when heat is needed, enable **Invert GPIO state**. A closed contact permits heating; an open contact blocks it. Changes take effect after the configured input delay.
+
+> [!NOTE]
+> The input has no internal pull-up or pull-down enabled. The external circuit must provide a stable logic level.
+
+### Output
+
+The output can send heating permission to another OTGateway's input or control a relay module, for example to start a second boiler through a dry contact. Select **Enabled output**, enter its GPIO and set **Invert GPIO state** to match the connected device.
+
+Under **Events**, select the conditions that should activate the output. Any one of the selected events is sufficient.
+
+| Event | When the output is active |
+| --- | --- |
+| **If the fault state is active** | The Slave device reports a fault |
+| **If the connection via Opentherm is lost** | There is no connection to the main Slave device |
+| **If heating is enabled** | Heating is enabled in settings and permitted by the cascade input. Actual burner activity is not considered |
+
+**Example: starting a backup boiler through a dry contact.**
+
+1. Connect the relay module's control input to the output GPIO. Connect the relay's dry contacts to the backup boiler's designated control input according to its instructions.
+2. Select the fault and OpenTherm connection loss events. Leave **If heating is enabled** off so the backup boiler does not start during normal operation of the main boiler.
+3. With a 60-second delay, the relay activates if a fault or connection loss persists for one minute. Once both conditions clear, the relay deactivates after another minute.
+
+> [!NOTE]
+> Fault and connection loss events activate the output even when heating is disabled in OTGateway. Set the temperature and operating mode on the backup boiler.

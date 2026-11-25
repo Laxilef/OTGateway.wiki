@@ -46,6 +46,9 @@ The Xiaomi Bluetooth thermometers in the table were tested with [PVVX firmware](
 
 Once you have chosen a probe, [configure the sensor](#connect-a-temperature-sensor) on OTGateway.
 
+> [!IMPORTANT]
+> Bluetooth scanning pauses while a client is connected to the OTGateway access point. Disconnect from the access point after setup so BLE sensors can update again.
+
 ## Connect a temperature sensor
 
 Tested models are listed in the [compatibility table](#temperature-sensors). For a wired sensor, choose a GPIO using the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards). If you use an adapter connector, check [its pinout](https://github.com/Laxilef/OTGateway/wiki/OT-adapters#connection).
@@ -56,6 +59,9 @@ Tested models are listed in the [compatibility table](#temperature-sensors). For
 4. Choose the [sensor's purpose](#choose-a-purpose) and save its settings.
 5. Check the reading and connection status on the Dashboard. For a heating control input, also check the combined indoor or outdoor temperature that OTGateway uses.
 
+> [!NOTE]
+> Enabling or disabling a sensor, or changing its type, GPIO or address, clears its readings and filter history. The sensor then waits for new data from its source.
+
 | Source | What to configure |
 | --- | --- |
 | OpenTherm | Select the measurement reported by the Slave device. For a probe wired to the Slave device's outdoor sensor input, select the OpenTherm outdoor temperature source. |
@@ -64,6 +70,9 @@ Tested models are listed in the [compatibility table](#temperature-sensors). For
 | DHT11 / DHT22 | Select the matching model and data GPIO. The sensor reports temperature and relative humidity. |
 | Bluetooth | Select **BLE sensor** and enter the sensor's address. Use a BLE-capable build and a supported advertising format. |
 | **Manual via MQTT/API** | Supply readings through MQTT, REST or Home Assistant. |
+
+> [!NOTE]
+> Dallas and DHT sensors need a GPIO that supports both input and output. For NTC, use an analog input. Choose GPIOs that are not used by OpenTherm, Ethernet or relays.
 
 ## Choose a purpose
 
