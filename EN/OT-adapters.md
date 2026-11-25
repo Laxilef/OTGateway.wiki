@@ -25,12 +25,18 @@
   <a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure.jpg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/adapter_enclosure_preview.jpg" alt="Assembled adapter in its enclosure" width="60%" /></a>
 </p>
 
-The DIY adapter has its own power supply and fits a 2-module [D2MG DIN-rail enclosure](https://www.gainta.com/en/d2mg.html).
+The DIY adapter fits a [D2MG DIN-rail enclosure](https://www.gainta.com/en/d2mg.html) occupying 2 DIN modules. The board already includes 220 V → 5 V and 5 V → 3.3 V converters, so no additional power supply is needed.
 
-The upper and lower boards are manufactured as one panel and need to be separated before assembly. Component selection follows the schematic for the chosen board revision.
+To reduce manufacturing costs, the adapter's upper and lower levels are ordered as a single PCB. After manufacturing, it is separated into 2 parts: the upper and lower boards.
+
+The PCBs can be manufactured inexpensively at [JLCPCB](https://jlcpcb.com/help/article/how-do-i-place-an-order), with prices starting at $2 for 5 boards. Use **Remove Order Number → Specify a location** when placing the order.
+
+Some components can be replaced with suitable equivalents, such as a fuse and LED with leads. Some SMD components, such as optocouplers, can be replaced with equivalents in SOT packages. Component selection follows the schematic for the chosen board revision.
+
+Most components can be purchased inexpensively on AliExpress, with the rest available from local stores.
 
 > [!IMPORTANT]
-> On DIY boards up to and including revision 1.3, the OpenTherm IN and OUT labels are reversed. These revisions require the 2 GPIO assignments to be swapped in the OTGateway settings. For example, a documented IN of 4 and OUT of 5 becomes IN 5 and OUT 4 on those revisions.
+> On DIY boards **up to and including revision 1.3**, the OpenTherm IN and OUT labels are reversed. These revisions require the 2 GPIO assignments to be swapped in the OTGateway settings. For example, a documented IN of 4 and OUT of 5 becomes IN 5 and OUT 4 on those revisions.
 
 ### Files for production
 
