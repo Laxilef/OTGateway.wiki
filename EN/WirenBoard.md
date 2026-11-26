@@ -7,7 +7,7 @@ OTGateway connects to [WirenBoard](https://wirenboard.com/) through MQTT. The re
 ## Connection
 
 1. OTGateway uses the same MQTT broker as WirenBoard. The connection is configured in the OTGateway web interface under **Settings → MQTT settings**, with MQTT enabled and the broker's address, port and credentials saved. If the broker runs on WirenBoard, its address is the controller's network address. The device's **Prefix** is shown in these settings.
-2. The module file [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) must be saved on WirenBoard at `/etc/wb-rules-modules/otgateway.js`. For example, over SSH:
+2. The module file [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) must be saved to the `/etc/wb-rules-modules/` directory on WirenBoard. For example, over SSH:
 
    ```bash
    wget -O /etc/wb-rules-modules/otgateway.js https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js

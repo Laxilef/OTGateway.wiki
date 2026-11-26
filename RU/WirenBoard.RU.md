@@ -7,7 +7,7 @@ OTGateway подключается к [WirenBoard](https://wirenboard.com/) че
 ## Подключение
 
 1. Для интеграции OTGateway и WirenBoard нужен общий MQTT-брокер. В разделе **Настройки → Настройки MQTT** веб-интерфейса OTGateway можно включить MQTT и указать адрес, порт и данные доступа к брокеру. Если брокер работает на WirenBoard, используется сетевой адрес контроллера. После сохранения настроек значение **Префикс** понадобится в сценарии подключения.
-2. Файл модуля [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) необходимо сохранить на WirenBoard по пути `/etc/wb-rules-modules/otgateway.js`. Пример загрузки через SSH:
+2. Файл модуля [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) необходимо сохранить на WirenBoard в директорию `/etc/wb-rules-modules/`. Пример загрузки через SSH:
 
    ```bash
    wget -O /etc/wb-rules-modules/otgateway.js https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js
