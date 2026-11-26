@@ -31,6 +31,15 @@ OTGateway connects to [WirenBoard](https://wirenboard.com/) through MQTT. The re
 > [!IMPORTANT]
 > The module requires OTGateway's metric units: °C, L/min, bar and kW. Imperial units require changes to the module's units, numeric ranges and steps.
 
+<details>
+<summary>Example device card</summary>
+
+Example **Baxi Slim** device card in the WirenBoard web interface.
+
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/baxi-slim-card-ru.png"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/baxi-slim-card-ru.png" alt="Baxi Slim device card in the WirenBoard web interface" width="500" /></a>
+
+</details>
+
 ## Available functions
 
 The tables list control IDs for wb-rules. **RW** means the setting can be read and changed; **RO** means the state or reading is read only.

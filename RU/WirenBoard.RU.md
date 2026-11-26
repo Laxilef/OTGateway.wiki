@@ -31,6 +31,15 @@ OTGateway подключается к [WirenBoard](https://wirenboard.com/) че
 > [!IMPORTANT]
 > Модуль рассчитан на метрические единицы OTGateway: °C, л/мин, бар и кВт. При использовании имперских единиц требуется адаптация единиц, диапазонов и шагов числовых элементов модуля.
 
+<details>
+<summary>Пример карточки устройства</summary>
+
+Пример карточки **Baxi Slim** в веб-интерфейсе WirenBoard.
+
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/baxi-slim-card-ru.png"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/baxi-slim-card-ru.png" alt="Карточка Baxi Slim в веб-интерфейсе WirenBoard" width="500" /></a>
+
+</details>
+
 ## Что доступно
 
 В таблицах указаны ID элементов для правил wb-rules. **RW** — настройку можно читать и менять, **RO** — доступно только чтение состояния или показания.
