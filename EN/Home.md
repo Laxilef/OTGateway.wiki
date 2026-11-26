@@ -93,6 +93,7 @@ Your applications can use two interfaces.
 - **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT)** publishes data through the configured broker and accepts commands on control topics.
   - For **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)**, OTGateway automatically publishes entity configurations.
   - A Custom device template is available for **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd)**.
+  - A wb-rules module creates virtual devices for **[WirenBoard](https://github.com/Laxilef/OTGateway/wiki/WirenBoard)**.
 
 Background tasks poll the Slave device on their own schedule. REST returns the latest data held in memory, while MQTT sends it when publishing. Connection status shows whether a reading's source is available.
 

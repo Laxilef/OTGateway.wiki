@@ -23,6 +23,7 @@
 - [REST API](https://github.com/Laxilef/OTGateway/wiki/REST)
 - [Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant)
 - [HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd)
+- [WirenBoard](https://github.com/Laxilef/OTGateway/wiki/WirenBoard)
 
 ## Troubleshooting
 - [FAQ and troubleshooting](https://github.com/Laxilef/OTGateway/wiki/FAQ-%26-Troubleshooting)
