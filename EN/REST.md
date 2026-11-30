@@ -4,22 +4,24 @@
 
 The REST API is available at the ESP32's address over HTTP on port 80. It returns OTGateway state, OpenTherm Slave device data and sensor readings, and accepts settings changes and commands.
 
+Length limits are specified for ASCII text.
+
 ## Endpoints
 
 | Method | Path | Authentication | Request or response |
 | --- | --- | --- | --- |
 | GET | `/api/info` | No | Device, network, build and memory information |
 | GET | `/api/vars` | No | OTGateway status, OpenTherm link status and Slave device data |
-| POST | `/api/vars` | Yes | One or more actions as JSON, up to 1536 bytes. Returns the state |
+| POST | `/api/vars` | Yes | One or more actions as JSON, up to 1536 characters. Returns the state |
 | GET | `/api/sensors` | Yes | Array of sensor names. Add `?detailed=1` to include each sensor’s readings and connection status |
 | GET | `/api/sensor?id=N` | Yes | Settings for sensor ID `N` |
-| POST | `/api/sensor?id=N` | Yes | Update settings for sensor ID `N` as JSON, up to 1024 bytes |
+| POST | `/api/sensor?id=N` | Yes | Update settings for sensor ID `N` as JSON, up to 1024 characters |
 | GET | `/api/sensor/value?id=N` | Yes | Current readings and connection status for sensor ID `N` |
-| POST | `/api/sensor/value?id=N` | Yes | Supply a measurement for an enabled MANUAL sensor as JSON, up to 1024 bytes |
+| POST | `/api/sensor/value?id=N` | Yes | Supply a measurement for an enabled MANUAL sensor, up to 64 characters; [formats](#write-a-manual-reading) |
 | GET | `/api/settings/<section>` | Yes | One of the 11 [settings objects](#settings) |
-| POST | `/api/settings/<section>` | Yes | Update one settings object as JSON, up to 3072 bytes |
+| POST | `/api/settings/<section>` | Yes | Update one settings object as JSON, up to 3072 characters |
 | GET | `/api/network/settings` | Yes | Configured network settings, including credentials |
-| POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 1024 bytes |
+| POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 1024 characters |
 | GET | `/api/network/scan` | Yes | Start or poll a Wi-Fi scan, then retrieve the result array |
 | GET | `/api/backup/save` | Yes | Download a JSON configuration backup |
 | POST | `/api/restart` | Yes | Schedule a restart, no body |
@@ -34,7 +36,7 @@ Requests through OTGateway's own access point are accepted without authenticatio
 
 ### Request and response conventions
 
-Send writes as a non-empty JSON object with `Content-Type: application/json`. Arrays and scalar values are rejected. Write numbers and booleans without quotes. Responses containing data also use JSON.
+JSON writes use a non-empty object with `Content-Type: application/json`. Arrays and scalar values are rejected. Numbers and booleans are written without quotes. MANUAL readings also support [other formats](#write-a-manual-reading). Responses containing data also use JSON.
 
 The reference uses `//` comments to describe fields. Remove comments before sending a request.
 
@@ -52,7 +54,7 @@ If you only need the HTTP status, append `?noresponse` when posting device setti
 | `401 Unauthorized` | The route requires portal authentication. Supply your portal username and password |
 | `404 Not Found` | Unknown settings section, invalid or unavailable sensor ID, absent core dump, or a fresh scan has just been started |
 | `409 Conflict` | Wi-Fi scan requested while Ethernet is selected in network settings |
-| `413 Content Too Large` | JSON body exceeded the limit for that route |
+| `413 Content Too Large` | Request body exceeded the limit for that route |
 | `503 Service Unavailable` | A restart is pending/active or an upgrade is in progress. Configuration, sensor, action and restart writes are blocked during this time |
 
 <a name="otgateway-and-opentherm-slave-state"></a>
@@ -295,15 +297,15 @@ GET returns a settings section; POST to the same URL changes its settings. The r
   "port": 1883,                           // Broker port
   "user": "",                             // Broker username
   "password": "",                         // Broker password
-  "prefix": "otgateway_abcdef",           // Device topic prefix
-  "interval": 5,                          // State publication interval, s
+  "prefix": "otgateway_abcdef",           // Device prefix
+  "interval": 60,                         // Republish interval, s (15–3600)
   "ha_discovery": true,                   // Enable Home Assistant Discovery
   "ha_discovery_prefix": "homeassistant"  // Home Assistant discovery topic prefix
 }
 ```
 
 > [!NOTE]
-> `ha_discovery_prefix` accepts 1–32 bytes without `+`, `#` or embedded NUL characters. It is separate from the device topic `prefix`; see [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
+> `prefix` and `ha_discovery_prefix` accept 1–32 characters without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed. The discovery prefix is set separately from the device prefix; see [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
 
 ### Emergency mode — `/api/settings/emergency`
 
@@ -640,11 +642,20 @@ a 3-minute inactivity timeout. A driver can also report a disconnection earlier.
 
 ### Write a MANUAL reading
 
-Send `POST /api/sensor/value?id=N` for an enabled MANUAL sensor. In `value`, supply a finite JSON number in the units selected in OTGateway.
+A reading is sent with `POST /api/sensor/value?id=N` for an enabled MANUAL sensor. The value must be a number in the units selected in OTGateway.
+
+| Content-Type | Request body |
+| --- | --- |
+| `application/json` | `{"value":21.5}` — an unquoted number in `value` |
+| `application/x-www-form-urlencoded` | `value=21.5` — a form field |
+| `application/x-www-form-urlencoded` | `21.5` — the number itself without a field name |
+
+The maximum request body length is 64 characters. For `application/x-www-form-urlencoded`, the entire value must be a number of up to 32 characters, excluding surrounding whitespace.
 
 A successful write updates the reading and activity time, marks the sensor connected and requests MQTT publication. Repeating the same value also refreshes activity.
 
-A `400` response means the value is missing or quoted, the sensor is disabled, or its type is a physical source.
+> [!CAUTION]
+> A `400` response means the value is missing or invalid, the sensor is disabled, or its type is a physical source. Quoted JSON values are not accepted.
 
 ## Examples
 
@@ -794,6 +805,15 @@ the device's units, then read it back using the same sensor ID.
 curl --user 'user:password' -H 'Content-Type: application/json' \
   -d '{"value":21.5}' 'http://gateway.example/api/sensor/value?id=11'
 curl --user 'user:password' 'http://gateway.example/api/sensor/value?id=11'
+```
+
+The same reading can be sent as a form field or as the number itself:
+
+```sh
+curl --user 'user:password' -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'value=21.5' 'http://gateway.example/api/sensor/value?id=11'
+curl --user 'user:password' -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d '21.5' 'http://gateway.example/api/sensor/value?id=11'
 ```
 
 POST returns HTTP `201` with the accepted reading. GET returns the current reading with HTTP `200`. This example uses metric units.

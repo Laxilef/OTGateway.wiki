@@ -56,7 +56,7 @@ Changing the OpenTherm input or output GPIO disconnects the current session and 
 
 Heating hysteresis sets 2 indoor temperature thresholds. OTGateway blocks the heating request when the temperature reaches the upper threshold and clears the block when it falls to the lower one. This requires a connected sensor with the **Indoor temperature** purpose. You can use hysteresis with Equitherm, PID or the Slave device’s native weather compensation (native OTC).
 
-**Heating settings → Hysteresis** defines how far above and below the indoor target the temperature can move before OTGateway switches the heating request. The example below uses a target of **21 °C** and hysteresis of **0.5 °C**.
+**Heating settings → Hysteresis** defines how far above and below the indoor target the temperature can move before OTGateway switches the heating request. The range is **0.05–15**, in steps of **0.01**. The example below uses a target of **21 °C** and hysteresis of **0.5 °C**.
 
 | Indoor temperature | What OTGateway does |
 | --- | --- |
@@ -64,7 +64,7 @@ Heating hysteresis sets 2 indoor temperature thresholds. OTGateway blocks the he
 | Between 20.5 and 21.5 °C | Keeps the previous state. If heating was blocked, it stays blocked at 21 °C. |
 | 20.5 °C or lower | Clears the block. Heating can resume. |
 
-Larger hysteresis reduces frequent switching caused by small temperature changes. Smaller hysteresis reduces cooling during a pause. The hysteresis switch disables this function. Setting the value to 0 puts both thresholds at the target temperature.
+Larger hysteresis reduces the frequency of boiler burner starts caused by small temperature changes. Smaller hysteresis reduces cooling during a pause. The hysteresis switch disables this function.
 
 ## Direct control
 
@@ -140,8 +140,10 @@ For a slow heating system, tuning usually starts with **P** and **I**, with **D 
 | --- | ---: | --- |
 | P factor | 2 | Reacts to the current indoor temperature error. With P = 2, an indoor reading 1 °C below target contributes +2 °C to the flow temperature setpoint before limits and multipliers. |
 | I factor | 0.002 | Gradually removes an error that persists. Outside the deadband and away from limits, a steady 1 °C error for 300 seconds adds 0.6 °C to the accumulated flow temperature correction with I = 0.002. |
-| D factor | 0 | Responds to how fast the measured indoor temperature changes. The procedure below uses zero. |
+| D factor | 0 | Responds to how fast the difference between target and measured temperature changes. With D ≠ 0, changing the target also affects the setpoint. The procedure below uses zero. |
 | DT | 300 s | Time between PID calculations. The firmware includes this interval in its integral calculation. Comparing gains requires a fixed interval. |
+
+Disabling PID or switching between standalone PID and Equitherm + PID resets the accumulated correction.
 
 ### Tune PID using indoor temperature
 

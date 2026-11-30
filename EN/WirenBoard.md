@@ -6,14 +6,14 @@ OTGateway connects to [WirenBoard](https://wirenboard.com/) through MQTT. The re
 
 ## Connection
 
-1. OTGateway uses the same MQTT broker as WirenBoard. The connection is configured in the OTGateway web interface under **Settings → MQTT settings**, with MQTT enabled and the broker's address, port and credentials saved. If the broker runs on WirenBoard, its address is the controller's network address. The device's **Prefix** is shown in these settings.
+1. OTGateway uses the same MQTT broker as WirenBoard. The connection is configured in the OTGateway web interface under **Settings → MQTT settings**, with MQTT enabled and the broker's address, port and credentials saved. If the broker runs on WirenBoard, its address is the controller's network address. The **Device prefix** is shown in these settings.
 2. The module file [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) must be saved to the `/etc/wb-rules-modules/` directory on WirenBoard. For example, over SSH:
 
    ```bash
    wget -O /etc/wb-rules-modules/otgateway.js https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js
    ```
 
-3. An `otgateway.js` script with the example below can be created under [**Rules**](https://wiki.wirenboard.com/wiki/Wb-rules#Как_создавать_и_редактировать_правила) in the WirenBoard web interface. Its file will be stored at `/etc/wb-rules/otgateway.js`. The `otgateway_prefix` value must match **Prefix** in your OTGateway MQTT settings:
+3. An `otgateway.js` script with the example below can be created under [**Rules**](https://wiki.wirenboard.com/wiki/Wb-rules#Как_создавать_и_редактировать_правила) in the WirenBoard web interface. Its file will be stored at `/etc/wb-rules/otgateway.js`. The `otgateway_prefix` value must match **Device prefix** in your OTGateway MQTT settings:
 
    ```javascript
    var otgw = require("otgateway");
@@ -67,7 +67,7 @@ Target temperature ranges in WirenBoard follow OTGateway's current limits.
 | `pid_enabled` | RW | PID enable setting |
 | `pid_p_factor` | RW | P gain: response to the current difference between indoor temperature and its target |
 | `pid_i_factor` | RW | I gain: accumulated correction to remove a persistent deviation from the target |
-| `pid_d_factor` | RW | D gain: response to the rate of temperature change |
+| `pid_d_factor` | RW | D gain: response to the rate of change of the difference between target and measured temperature |
 | `pid_dt` | RW | PID calculation interval, seconds |
 | `pid_min_temp` | RW | Lower PID output limit, °C |
 | `pid_max_temp` | RW | Upper PID output limit, °C |
@@ -146,7 +146,7 @@ These indicators show the current state. Protection thresholds and emergency mod
 | --- | --- |
 | `id` | Required unique ID of the WirenBoard virtual device. Used in rules and MQTT topics `/devices/<id>/...` |
 | `name` | Required device display name |
-| `prefix` | Required OTGateway MQTT prefix, matching **Prefix** in its **MQTT settings** |
+| `prefix` | Required OTGateway MQTT prefix, matching **Device prefix** in its **MQTT settings** |
 | `sensors` | Optional object containing sensor definitions. `otgw.defaultSensors` adds the standard set; without this parameter, individual sensors are not added |
 | `disabledDefinitions` | Optional array of control names to exclude. By default, all controls and states are added |
 

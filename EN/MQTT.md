@@ -4,15 +4,19 @@
 
 MQTT provides access to OTGateway and sensor state, settings and commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
 
-The prefix is set under **MQTT settings** and represented by `<prefix>` in the tables. The default is `otgateway_` followed by the ESP32 chip ID in hexadecimal.
+Length limits are specified for ASCII text.
+
+> [!NOTE]
+> `<prefix>` in the tables is the value of **Device prefix** under **MQTT settings**. The default is `otgateway_` followed by the ESP32 chip ID in hexadecimal.
 
 ## Connection settings
 
-MQTT can be enabled under **Settings → MQTT settings**, where the broker address, port and credentials are also set. The publish interval is 3–60 seconds, with a default of 5 seconds.
+MQTT can be enabled under **Settings → MQTT settings**, where the broker address, port and credentials are also set. **Publish interval** sets how often unchanged values are republished: 15–3600 seconds, with a default of 60 seconds.
 
 **Home Assistant Discovery** enables entity discovery in Home Assistant. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
 
-The discovery prefix accepts 1–32 bytes without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed.
+> [!IMPORTANT]
+> The device and discovery prefixes accept 1–32 characters without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed.
 
 ## Topic structure and access
 
@@ -29,13 +33,11 @@ The discovery prefix accepts 1–32 bytes without `+`, `#` or a NUL character. N
 
 **RO** is a topic you subscribe to for readings. **WO** is a topic you publish commands to. **RW** means you can read and change a value. Reading and writing use separate topics, as shown in the table.
 
-Command payloads are plain text. Booleans are written as `true` or `false`, and numbers without quotes or unit symbols, for example `21.5`. Numbers must be finite and use the units selected in OTGateway. The command topic limit is 128 bytes including the prefix, and the payload limit is 64 bytes.
+Commands are plain text: `true` or `false`, or numbers without quotes or unit symbols, for example `21.5`. Numeric values can contain up to 32 characters. The maximum topic length, including the prefix, is 128 characters, and the message limit is 64 characters.
 
 ## State topics
 
-All state topics are **RO** and refresh at the configured MQTT publish interval
-(3–60 seconds, default 5). `<prefix>/status` reports OTGateway availability.
-Its values are `online` and `offline`.
+All state topics are **RO**. State fields are published individually when they change and repeated at the configured MQTT interval, even if the value has not changed. `<prefix>/status` reports OTGateway availability with values of `online` and `offline`.
 
 > [!NOTE]
 > Firmware publications use QoS 0. The broker last will announces `offline` at
@@ -71,9 +73,7 @@ Its values are `online` and `offline`.
 
 | State topic (RO) | Payload | Meaning |
 | --- | --- | --- |
-| `<prefix>/state/master/network/connected` | Boolean | ESP32 has a Wi-Fi or Ethernet network connection |
-| `<prefix>/state/master/network/connection_type` | Text | `wifi`, `ethernet`, `wifi-ap` or `none`, for the currently selected network interface |
-| `<prefix>/state/master/network/rssi` | dBm | Wi-Fi signal strength; interpret only when `connection_type` is `wifi` |
+| `<prefix>/state/master/network/rssi` | dBm | Wi-Fi signal strength: a negative value; `0` means Wi-Fi is disabled |
 | `<prefix>/state/master/emergency/state` | Boolean | Emergency mode is active |
 | `<prefix>/state/master/ext_pump/state` | Boolean | External pump is on |
 | `<prefix>/state/master/cascade_control/input` | Boolean | Cascade control input state |
@@ -114,16 +114,14 @@ Its values are `online` and `offline`.
 | `<prefix>/state/slave/protocol_version` | Number | OpenTherm protocol version |
 | `<prefix>/state/slave/fault/active` | Boolean | Fault flag |
 | `<prefix>/state/slave/fault/code` | Integer | Manufacturer's fault code |
-| `<prefix>/state/slave/fault/available` | Boolean | OpenTherm is connected and a fault is active |
 | `<prefix>/state/slave/diag/active` | Boolean | Diagnostic flag |
 | `<prefix>/state/slave/diag/code` | Integer | Manufacturer's diagnostic code |
-| `<prefix>/state/slave/diag/available` | Boolean | Diagnostic flag is set, or a fault is active with OpenTherm connected |
 
 ## Settings
 
 Settings support reading and writing (RW). The tables list read topics. Writing uses the same topic with the `/set` suffix. For example, the DHW target is read from `<prefix>/settings/dhw/target`, and a new temperature is sent to `<prefix>/settings/dhw/target/set`.
 
-OTGateway publishes accepted settings on their read topics after a change and every 10 MQTT publish intervals.
+OTGateway publishes settings individually when they change and repeats them at the configured MQTT interval.
 
 If a heating, DHW or emergency target is outside the allowed range, OTGateway substitutes the default for that mode and bounds it by the current limits.
 
@@ -141,7 +139,7 @@ You can configure the network, OpenTherm and sensors in the web interface. Progr
 | `<prefix>/settings/heating/turbo` | Boolean | Enable turbo heating with PID or Equitherm |
 | `<prefix>/settings/heating/turbo_factor` | 1.5–10 | Strength of the indoor temperature correction in turbo mode |
 | `<prefix>/settings/heating/hysteresis/enabled` | Boolean | Use indoor temperature hysteresis to pause and resume heating |
-| `<prefix>/settings/heating/hysteresis/value` | 0–15 | Distance on either side of the indoor target at which heating switches |
+| `<prefix>/settings/heating/hysteresis/value` | 0.05–15 | Distance on either side of the indoor target at which heating switches |
 | `<prefix>/settings/heating/indoor_temp_avg_type` | 0 / 1 / 2 | Combine indoor readings using mean / minimum / maximum |
 | `<prefix>/settings/heating/outdoor_temp_avg_type` | 0 / 1 / 2 | Combine outdoor readings using mean / minimum / maximum |
 | `<prefix>/settings/heating/overheat_protection/high_temp` | Temperature | Temperature that triggers heating overheat protection. Writing `0` sets the upper threshold to `low_temp`. |
@@ -172,7 +170,7 @@ You can configure the network, OpenTherm and sensors in the web interface. Progr
 | Read topic (RO) | Payload | What it controls |
 | --- | --- | --- |
 | `<prefix>/settings/pid/enabled` | Boolean | Enable PID control |
-| `<prefix>/settings/pid/p_factor` | 0 < value ≤ 1000 | Proportional gain |
+| `<prefix>/settings/pid/p_factor` | 0–1000 | Proportional gain |
 | `<prefix>/settings/pid/i_factor` | 0–100 | Integral gain |
 | `<prefix>/settings/pid/d_factor` | 0–100000 | Derivative gain |
 | `<prefix>/settings/pid/dt` | 30–1800 s | Time between PID calculations, in whole seconds |
@@ -191,7 +189,7 @@ You can configure the network, OpenTherm and sensors in the web interface. Progr
 | --- | --- | --- |
 | `<prefix>/settings/equitherm/enabled` | Boolean | Enable weather compensation |
 | `<prefix>/settings/equitherm/slope` | 0.001–10 | Slope of the heating curve |
-| `<prefix>/settings/equitherm/exponent` | 0.01 < value ≤ 2 | Curvature of the heating curve |
+| `<prefix>/settings/equitherm/exponent` | 0.2–2 | Curvature of the heating curve |
 | `<prefix>/settings/equitherm/shift` | −15 to +15 | Offset applied to the heating curve |
 | `<prefix>/settings/equitherm/target_diff_factor` | 0–10 | Strength of the correction for the difference between the indoor target and the indoor reading |
 

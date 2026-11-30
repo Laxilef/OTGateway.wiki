@@ -66,7 +66,7 @@ Slave device communication, sensor readings and networking need different update
 
 - **OpenTherm** handles bus communication. Its tasks send setpoints and circuit enables and read the Slave device's status, measurements and diagnostics.
 - **Sensors** reads ESP32 sensors, processes measurements and checks that they are up to date. It combines readings by purpose to provide indoor, outdoor and circuit temperatures.
-- **Core** calculates setpoints, checks protections, saves settings and publishes MQTT data.
+- **App** calculates setpoints, checks protections, saves settings and publishes MQTT data.
 - **System** maintains the network connection, monitors the ESP32 and performs maintenance, including device restarts.
 
 Tasks within a group run in turn. Groups run independently and exchange results through shared data in memory. Each task uses the latest available values when it next runs.

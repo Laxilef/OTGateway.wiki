@@ -314,7 +314,7 @@ var controlDefinitions = {
       title: {en: 'PID, P factor', ru: 'ПИД, коэффициент P'},
       type: "value",
       value: 2,
-      min: 0.001,
+      min: 0,
       max: 1000,
       precision: 0.001
     },
@@ -494,7 +494,7 @@ var controlDefinitions = {
       title: {en: 'Equitherm, exponent', ru: 'ПЗА, экспонента кривой'},
       type: "value",
       value: 1.3,
-      min: 0.011,
+      min: 0.2,
       max: 2,
       precision: 0.001
     },
@@ -540,9 +540,9 @@ var controlDefinitions = {
       title: {en: 'Heating, hysteresis value', ru: 'Отопление, величина гистерезиса'},
       type: "range",
       value: 0.5,
-      min: 0,
+      min: 0.05,
       max: 15,
-      precision: 0.1,
+      precision: 0.01,
       units: "deg C"
     },
     topic: "settings/heating/hysteresis/value",
