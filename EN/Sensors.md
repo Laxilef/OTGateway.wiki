@@ -52,6 +52,8 @@ GPIOs for wired sensors are shown on the [map for your ESP32 board](https://gith
 | [Bluetooth](#bluetooth) | **BLE sensor** and the sensor's address. |
 | [**Manual via MQTT/API**](#manual) | Readings from an external system through MQTT or REST. |
 
+---
+
 ### OpenTherm
 
 These sources use data received from the Slave device over OpenTherm. The available readings depend on the device's capabilities; no separate sensor connection to an ESP32 GPIO is required.
@@ -91,6 +93,8 @@ The sensor's connection status is available on the **Dashboard**, through [MQTT]
 | **OpenTherm, number of pump operating hours (DHW)** | Operating hours of the Slave device's DHW pump. |
 | **OpenTherm, number of cooling hours** | Device operating hours in cooling mode. |
 
+---
+
 ### Dallas (1-Wire)
 
 Wired Dallas sensors measure temperature only.
@@ -107,7 +111,7 @@ Wired Dallas sensors measure temperature only.
 > [!IMPORTANT]
 > The data GPIO must support input and output and must not be used by other functions.
 
-![DS18B20 connected to ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg" alt="DS18B20 connected to ESP32" width="500" /></a>
 
 On the diagram, `3V3` is the **3.3 V** supply, `VDD` the sensor's power pin, `DQ` the data line and `GND` ground. A **4.7 kΩ** resistor is needed between `DQ` and `3V3`; a ready-made module may already have it. Connect the pins according to the markings on your sensor or module.
 
@@ -123,6 +127,8 @@ Each probe on the shared bus needs a separate sensor configuration:
 > [!TIP]
 > To link addresses to rooms, new probes can be connected and configured one at a time, using clear names from the start.
 
+---
+
 <a name="ntc-10k"></a>
 
 ### NTC 10 kΩ
@@ -131,9 +137,11 @@ An analog NTC rated **10 kΩ at 25 °C**, with a **B3950** characteristic, has b
 
 For NTC, use an **analog** input that is not used by other functions.
 
-![NTC 10 kΩ connected to an ESP32 analog input](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-en.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-en.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-en.svg" alt="NTC 10 kΩ connected to an ESP32 analog input" width="500" /></a>
 
 The GPIO connects to the junction between the resistor and NTC. In the sensor settings, select **NTC sensor** under **Type/source** and specify the analog pin number in **GPIO**.
+
+---
 
 ### DHT11 / DHT22
 
@@ -147,9 +155,11 @@ In the sensor settings, select **DHT11 sensor** or **DHT22 sensor** under **Type
 > [!IMPORTANT]
 > The data GPIO must support input and output and must not be used by other functions.
 
-![DHT11 and DHT22 connected to ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg" alt="DHT11 and DHT22 connected to ESP32" width="500" /></a>
 
 On the diagram, `3V3` is the **3.3 V** supply, `VCC` the sensor's power pin, `DATA` the data line and `GND` ground. A **4.7 kΩ** resistor is needed between `DATA` and `3V3`; a ready-made module may already have it. Connect the pins according to the markings on your sensor or module.
+
+---
 
 ### Bluetooth
 
@@ -171,6 +181,8 @@ In the sensor settings, select **BLE sensor** under **Type/source** and enter th
 
 > [!IMPORTANT]
 > Bluetooth scanning pauses while a client is connected to the OTGateway access point. BLE updates resume after all clients disconnect from the access point.
+
+---
 
 ### MANUAL
 

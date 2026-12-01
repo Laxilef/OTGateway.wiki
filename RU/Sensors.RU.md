@@ -50,6 +50,8 @@ GPIO для проводных датчиков показаны на [карт�
 | [Bluetooth](#bluetooth) | **BLE датчик** и его адрес. |
 | [**Вручную через MQTT/API**](#manual) | Показания из внешней системы через MQTT или REST. |
 
+---
+
 ### OpenTherm
 
 Эти источники используют данные Slave устройства, полученные по OpenTherm. Доступные показания зависят от его возможностей; отдельное подключение датчика к GPIO ESP32 не требуется.
@@ -89,6 +91,8 @@ GPIO для проводных датчиков показаны на [карт�
 | **OpenTherm, кол-во часов работы насоса (ГВС)** | Наработка насоса ГВС в Slave устройстве, в часах. |
 | **OpenTherm, кол-во часов работы охлаждения** | Наработка устройства в режиме охлаждения, в часах. |
 
+---
+
 ### Dallas (1-Wire)
 
 Проводные датчики Dallas измеряют только температуру.
@@ -105,7 +109,7 @@ GPIO для проводных датчиков показаны на [карт�
 > [!IMPORTANT]
 > Для линии данных нужен GPIO, который поддерживает вход и выход и не занят другими функциями.
 
-![Подключение DS18B20 к ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg" alt="Подключение DS18B20 к ESP32" width="500" /></a>
 
 На схеме `3V3` — питание **3,3 В**, `VDD` — питание датчика, `DQ` — линия данных, `GND` — земля. Между `DQ` и `3V3` нужен резистор **4,7 кОм**; на готовом модуле он может быть уже установлен. Выводы подключаются по маркировке конкретного датчика или модуля.
 
@@ -123,15 +127,19 @@ GPIO для проводных датчиков показаны на [карт�
 > [!TIP]
 > Чтобы связать адреса с комнатами, новые датчики удобно подключать и настраивать по одному, сразу задавая понятные имена.
 
+---
+
 ### NTC 10 кОм
 
 Для измерения температуры протестирован аналоговый NTC **10 кОм при 25 °C** с характеристикой **B3950**. Для подключения также нужен обычный резистор **10 кОм**.
 
 Для NTC используйте **аналоговый** вход, не занятый другими функциями.
 
-![Подключение NTC 10 кОм к аналоговому входу ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-ru.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-ru.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-ru.svg" alt="Подключение NTC 10 кОм к аналоговому входу ESP32" width="500" /></a>
 
 GPIO подключается к точке между резистором и NTC. В настройках датчика необходимо выбрать **Тип/источник → NTC датчик** и указать номер **GPIO датчика**.
+
+---
 
 ### DHT11 / DHT22
 
@@ -145,9 +153,11 @@ GPIO подключается к точке между резистором и N
 > [!IMPORTANT]
 > Для линии данных нужен GPIO, который поддерживает вход и выход и не занят другими функциями.
 
-![Подключение DHT11 и DHT22 к ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg)
+<a href="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg"><img src="https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg" alt="Подключение DHT11 и DHT22 к ESP32" width="500" /></a>
 
 На схеме `3V3` — питание **3,3 В**, `VCC` — питание датчика, `DATA` — линия данных, `GND` — земля. Между `DATA` и `3V3` нужен резистор **4,7 кОм**; на готовом модуле он может быть уже установлен. Выводы подключаются по маркировке конкретного датчика или модуля.
+
+---
 
 ### Bluetooth
 
@@ -169,6 +179,8 @@ GPIO подключается к точке между резистором и N
 
 > [!IMPORTANT]
 > Пока к точке доступа OTGateway подключён клиент, сканирование Bluetooth приостановлено. Обновление показаний BLE-датчиков возобновляется после отключения всех клиентов от точки доступа.
+
+---
 
 ### MANUAL
 
