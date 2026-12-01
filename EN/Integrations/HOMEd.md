@@ -9,7 +9,7 @@ The template supports current OTGateway firmware with separate [MQTT topics](htt
 ## Connect
 
 1. Connect HOMEd Custom and OTGateway to the same MQTT broker. In OTGateway, open **Settings → MQTT settings**, enable MQTT and save.
-2. Download the import file: [otgateway.json](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/homed/otgateway.json).
+2. The [template ZIP archive](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/homed/otgateway.zip) contains `otgateway.json` ([view JSON source](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/homed/otgateway.json)). After extracting the archive, use `otgateway.json` for editing and import.
 3. In the file, replace **every** occurrence of `<prefix>` with the **Device prefix** value from your OTGateway **MQTT settings**, including `availabilityTopic`. Each device needs unique `id` and `name` values.
 4. Open HOMEd Web in a desktop browser, select the appropriate **Custom** service, click **Import** and select the edited file. Import adds the device immediately. Keep `real: true` to enable bindings.
 5. Wait at least 30 seconds after OTGateway connects to the broker, then check the states and readings in HOMEd.
@@ -26,9 +26,7 @@ The downloaded file describes **one device**. To edit the [HOMEd Custom database
 | Weather compensation | Enable, heating curve slope, exponent, shift and indoor temperature correction |
 | State | OpenTherm connection, circuit and cooling activity, flame, heating blocking, protections, emergency mode, pump and cascade control |
 | Diagnostics | Fault and diagnostic flags, codes and reset buttons, ESP32 uptime and restart |
-| Readings | Default sensors, indoor sensor connection, combined indoor and outdoor temperatures, calculated heating setpoint |
-
-Protection thresholds, modulation caps, the emergency target and sensor aggregation are configured in the OTGateway web interface.
+| Readings | All 11 default sensors, indoor and outdoor temperatures used for heating control |
 
 Device availability uses `<prefix>/status`: `online` means the ESP32 is connected to the broker. The separate `openthermConnectionState` indicator shows the connection to the Slave device. Sensor and circuit functions also depend on support from the Slave device.
 
@@ -42,6 +40,7 @@ Device availability uses `<prefix>/status`: `online` means the ESP32 is connecte
 | `heatingTargetTemperature` | Indoor target with PID, weather compensation or the Slave device's native weather compensation; otherwise the flow temperature target |
 | `heatingMinTemperature` | Lower heating flow temperature limit |
 | `heatingMaxTemperature` | Upper heating flow temperature limit |
+| `heatingSetpointTemperature` | Calculated flow temperature setpoint; with native OTC, the indoor target temperature. Read only |
 | `heatingTurbo` | Enable Turbo for PID or weather compensation |
 | `heatingHysteresisEnabled` | Enable heating hysteresis |
 | `heatingHysteresis` | Indoor temperature deviation used to pause and resume heating |
@@ -67,13 +66,12 @@ Device availability uses `<prefix>/status`: `online` means the ESP32 is connecte
 | `equithermExponent` | Heating curve exponent |
 | `equithermShift` | Heating curve temperature offset |
 | `equithermTargetDiffFactor` | Correction factor for the difference between the indoor target and measured temperature |
-| `heatingSetpointTemperature` | Calculated flow temperature setpoint, read only |
 
-OTGateway validates changes and publishes the accepted settings back to HOMEd. Circuit temperature limits also respect the Slave device's limits.
+OTGateway checks requested values against the current control mode and the Slave device's limits.
 
 `pidMinTemperature` and `pidMaxTemperature` use whole numbers. With PID alone, they limit the flow temperature; with weather compensation, they limit the correction to the heating curve. A negative lower limit applies only with weather compensation.
 
-Controller settings are described in the [heating documentation](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm). Protection thresholds, modulation caps, the emergency target and sensor aggregation are configured in the OTGateway web interface.
+Controller settings are described in the [heating documentation](https://github.com/Laxilef/OTGateway/wiki/Heating). Protection thresholds, modulation caps, the emergency target and sensor aggregation are configured in the OTGateway web interface.
 
 > [!IMPORTANT]
 > If you switch OTGateway to imperial units, adapt the template's units, numeric ranges and steps. Changing a `°C` label to `°F` alone is insufficient.
@@ -82,7 +80,7 @@ Controller settings are described in the [heating documentation](https://github.
 
 ### Readings and sensor connections
 
-The template uses the [default OTGateway sensor names](https://github.com/Laxilef/OTGateway/wiki/Sensors#default-sensors).
+The template includes all [default OTGateway sensors](https://github.com/Laxilef/OTGateway/wiki/Sensors#default-sensors), including those disabled by default. Named readings expect the standard sensor names.
 
 | OTGateway sensor | HOMEd reading | Enabled by default |
 | --- | --- | --- |
@@ -98,13 +96,13 @@ The template uses the [default OTGateway sensor names](https://github.com/Laxile
 | Modulation level | `modulationLevel` | Yes |
 | Power | `power` | Yes |
 
-`heatingSetpointTemperature` reads OTGateway's calculated setpoint directly and does not depend on the named **Heating setpoint temp** sensor being enabled.
+`openthermConnectionState` shows the connection to the Slave device. Individual readings and their availability can be checked on the OTGateway **Dashboard** page: an OpenTherm connection does not mean the Slave device provides every measurement. HOMEd may retain the last number when a source disconnects.
 
-For example, `indoorTemperature = 21.5` and `indoorTemperatureConnected = true` mean that the indoor sensor is connected and reads 21.5 °C. When `indoorTemperatureConnected = false`, HOMEd may retain the last number. The other sensors' readings and connection states can be viewed on the OTGateway **Dashboard**. An OpenTherm connection does not guarantee that the Slave device supports or provides every measurement.
+For example, `heatingCurrentTemperature = 46.5` shows a flow temperature of 46.5 °C. `heatingSetpointTemperature` reads OTGateway's state directly and remains available regardless of the name or enabled state of the corresponding sensor.
 
-**Indoor temp** and **Outdoor temp** are disabled by default. In the [OTGateway **sensor settings**](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor), enable the sensor and select its source and purpose. For example, for a room DS18B20, select **Dallas**, specify the GPIO and choose **Indoor temperature**. After saving, check its reading and connection on the OTGateway **Dashboard** and in HOMEd.
+**Indoor temp** and **Outdoor temp** are disabled by default. In the [**Sensors settings**](https://github.com/Laxilef/OTGateway/wiki/Sensors#connect-a-temperature-sensor), enable the sensor and select its source and purpose. For example, for a room DS18B20, select **DALLAS sensor**, specify **GPIO** and choose **Indoor temperature**. After saving, check its reading and connection on the OTGateway **Dashboard** and in HOMEd.
 
-Zero modulation is valid while the flame is on. `flameState` shows burner operation.
+The indoor sensor has a separate `indoorTemperatureConnected` flag. When it is `false`, the last reading should not be treated as current.
 
 ### Temperatures used for control
 
@@ -115,17 +113,11 @@ When several sensors share a purpose, OTGateway combines their readings. The tem
 | `heatingIndoorTemperature` | Indoor temperature used for heating control |
 | `heatingOutdoorTemperature` | Outdoor temperature used for heating control |
 
-For example, 2 connected room sensors read 20 and 22 °C. If both have the **Indoor temperature** purpose, the result in `heatingIndoorTemperature` depends on the aggregation method selected in the OTGateway web interface under **Heating settings**:
+The aggregation method is selected in the **Heating settings** section of the OTGateway web interface; see [temperature averaging](https://github.com/Laxilef/OTGateway/wiki/Heating#temperature-averaging).
 
-| Selection | Result |
-| --- | --- |
-| `mean` | 21 °C |
-| `minimum` | 20 °C |
-| `maximum` | 22 °C |
+The outdoor temperature aggregation method is set separately in the same settings. With only 1 source, the combined temperature equals its reading.
 
-The outdoor temperature aggregation method is set separately in the same settings.
-
-Only connected sensors contribute to the calculation. If no sources with the required purpose remain, the combined temperature becomes `0`. The participating sensors' connection states are shown in OTGateway. The number `0` alone cannot distinguish a missing source from an actual reading.
+Only connected sensors contribute to the calculation. If no sources with the required purpose remain, the combined temperature becomes `0`. The participating sensors' connection states can be checked on the OTGateway **Dashboard** page. The number `0` alone cannot distinguish a missing source from an actual reading.
 
 ### Rename a sensor or change its type
 
@@ -173,13 +165,18 @@ Preserve the device's other properties. The same `indoorTemperatureConnected` in
 
 This method applies when the indoor or outdoor sensor is already connected to HOMEd, for example through Zigbee. This example uses the default **Indoor temp** name; a renamed sensor uses its new slug.
 
-1. In the OTGateway **sensor settings**, select **Indoor temp**.
+1. In the OTGateway **Sensors settings**, select **Indoor temp**.
 2. Select **Manual via MQTT/API**, choose the **Indoor temperature** purpose, enable the sensor and save. The **Temperature** purpose displays a number but does not include it in heating control.
 3. Configure HOMEd to send the source temperature to `<prefix>/sensors/indoor_temp/value/set`. Send only a number in OTGateway's units, such as `21.5`, with retain disabled.
 4. Repeat the transmission every 1–5 minutes, including while the temperature is unchanged. After 10 minutes without updates, OTGateway considers a MANUAL sensor disconnected.
 5. After transmission, check `indoorTemperature = 21.5`, `indoorTemperatureConnected = true` and the combined `heatingIndoorTemperature`. If there is only one indoor source, the combined temperature should match it.
 
 For example, a Zigbee sensor in HOMEd has the address `zigbee/roomThermometer` and the `temperature` property. The following automation sends its temperature whenever the reading changes and at 1-minute intervals. It checks service and sensor availability, a numeric temperature and the time of the sensor's last message.
+
+This requires the [HOMEd Automation](https://wiki.homed.dev/automation/) service. In this example, the source and OTGateway use °C; different units require temperature conversion.
+
+<details>
+<summary>Example automation to supply a temperature from HOMEd to OTGateway</summary>
 
 ```json
 {
@@ -238,9 +235,11 @@ For example, a Zigbee sensor in HOMEd has the address `zigbee/roomThermometer` a
 }
 ```
 
+</details>
+
 Replace `<prefix>` with the OTGateway prefix and every source address with your sensor's address. The example uses the default HOMEd prefix `homed` and the `zigbee` service without an instance name. The device state topic must match your [HOMEd MQTT topic structure](https://wiki.homed.dev/common/topics/#device), including the use of device IDs or names.
 
-Save the example as a JSON file. In HOMEd Web, select **Automation → Import**, open the file and save the automation. This requires the [HOMEd Automation](https://wiki.homed.dev/automation/) service. In this example, the source and OTGateway use °C; different units require temperature conversion.
+Save the example as a JSON file. In HOMEd Web, select **Automation → Import**, open the file and save the automation.
 
 The `300` threshold means 5 minutes since the source's last message. Its value depends on the sensor's update interval. `lastSeen` reflects communication with the device, so the example assumes a source that regularly sends current temperature readings. If the source becomes unavailable or stops reporting, forwarding stops; 10 minutes after the last transmission, OTGateway marks the MANUAL sensor as disconnected. The automation fields are described in the [HOMEd documentation](https://wiki.homed.dev/automation/database/).
 
@@ -248,9 +247,9 @@ Outdoor temperature uses **Outdoor temp**, the **Outdoor temperature** purpose a
 
 ## Diagnostics
 
-The `faultReset` and `diagReset` buttons request a reset. OTGateway processes the request when the Slave device is in a suitable state. The result appears in `faultState`, `diagState`, `faultCode` and `diagCode` after the next update. Code `0` is preserved as a number.
+Codes supplement the `faultState` and `diagState` flags. Code `0` alone does not determine whether a fault is present.
 
-The restart button schedules an ESP32 restart in 15 seconds.
+The `faultReset` and `diagReset` buttons request a fault or diagnostic reset. OTGateway processes the request when the Slave device is in a suitable state; the result appears in the flag and code after the next update. The `restart` button schedules an ESP32 restart in 15 seconds.
 
 ## Migrate an existing integration
 

@@ -7,13 +7,13 @@ OTGateway подключается к [WirenBoard](https://wirenboard.com/) че
 ## Подключение
 
 1. Для интеграции OTGateway и WirenBoard нужен общий MQTT-брокер. В разделе **Настройки → Настройки MQTT** веб-интерфейса OTGateway можно включить MQTT и указать адрес, порт и данные доступа к брокеру. Если брокер работает на WirenBoard, используется сетевой адрес контроллера. После сохранения настроек значение поля **Префикс устройства** понадобится в сценарии подключения.
-2. Файл модуля [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) необходимо сохранить на WirenBoard в директорию `/etc/wb-rules-modules/`. Пример загрузки через SSH:
+2. [ZIP-архив модуля](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.zip) содержит `otgateway.js` ([просмотр исходного JS](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js)). После распаковки файл `otgateway.js` необходимо сохранить на WirenBoard в директорию `/etc/wb-rules-modules/`. Пример прямой загрузки файла через SSH:
 
    ```bash
    wget -O /etc/wb-rules-modules/otgateway.js https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js
    ```
 
-3. Сценарий `otgateway.js` можно создать в разделе [**Правила**](https://wiki.wirenboard.com/wiki/Wb-rules#Как_создавать_и_редактировать_правила) веб-интерфейса WirenBoard. Его файл будет находиться в `/etc/wb-rules/otgateway.js`. Ниже приведён пример для одного устройства; вместо `otgateway_prefix` указывается значение поля **Префикс устройства** из настроек MQTT вашего OTGateway:
+3. Сценарий `otgateway.js` можно создать в разделе [**Правила**](https://wiki.wirenboard.com/wiki/Wb-rules#Как_создавать_и_редактировать_правила) веб-интерфейса WirenBoard. Его файл будет находиться в `/etc/wb-rules/otgateway.js`. Ниже приведён пример для одного устройства; вместо `otgateway_prefix` указывается значение поля **Префикс устройства** из раздела **Настройки MQTT** вашего OTGateway:
 
    ```javascript
    var otgw = require("otgateway");
@@ -42,7 +42,7 @@ OTGateway подключается к [WirenBoard](https://wirenboard.com/) че
 
 В таблицах указаны ID элементов для правил wb-rules. **RW** — настройку можно читать и менять, **RO** — доступно только чтение состояния или показания.
 
-Набор показаний и поддержка команд зависят от Slave устройства. Например, ограничение максимальной модуляции поддерживают не все котлы. Режимы управления и защиты можно настроить в веб-интерфейсе OTGateway; подробности — в разделе [Отопление и OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU).
+Набор показаний и поддержка команд зависят от Slave устройства. Например, ограничение максимальной модуляции поддерживают не все котлы. Режимы управления и защиты можно настроить в веб-интерфейсе OTGateway; подробности — в разделе [Отопление и OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating.RU).
 
 ### Отопление и ГВС
 
@@ -146,7 +146,7 @@ OTGateway подключается к [WirenBoard](https://wirenboard.com/) че
 | --- | --- |
 | `id` | Обязательный уникальный ID виртуального устройства WirenBoard. Используется в правилах и MQTT-топиках `/devices/<id>/...` |
 | `name` | Обязательное отображаемое имя устройства |
-| `prefix` | Обязательный MQTT-префикс OTGateway, совпадающий со значением поля **Префикс устройства** в его **Настройках MQTT** |
+| `prefix` | Обязательный MQTT-префикс OTGateway, совпадающий со значением поля **Префикс устройства** в разделе **Настройки MQTT** этого OTGateway |
 | `sensors` | Необязательный объект описаний датчиков. `otgw.defaultSensors` добавляет штатный набор; без этого параметра отдельные датчики не добавляются |
 | `disabledDefinitions` | Необязательный массив имён исключаемых элементов. По умолчанию элементы управления и состояния добавляются полностью |
 
@@ -214,7 +214,7 @@ otgw.createDevice({
 });
 ```
 
-Префиксы `baxi_slim` и `geffen` в примере должны совпадать с настройками соответствующих OTGateway. Состав `disabledDefinitions` зависит от используемых функций OTGateway.
+Префиксы `baxi_slim` и `geffen` в примере должны совпадать с настройками соответствующих OTGateway. Состав `disabledDefinitions` зависит от используемых функций.
 
 > [!NOTE]
 > Для **Geffen** в примере добавлен `otgw.definitionPresets.no_dhw`, потому что у этого котла контур ГВС отключён в сервисных настройках, а сам котёл физически не подключён к контуру ГВС.
@@ -226,11 +226,13 @@ otgw.createDevice({
 `otgw.defaultSensors` содержит все 11 [штатных датчиков OTGateway](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#датчики-по-умолчанию). Например, `indoor_temp` создаёт элемент `sensor_indoor_temp`, который получает показание и состояние связи из [MQTT-топиков датчика](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU#топики-датчиков-по-умолчанию). Если датчик не используется, его элемент можно исключить через `disabledDefinitions`, например `"sensor_indoor_temp"`.
 
 > [!CAUTION]
-> **Indoor temp** и **Outdoor temp** по умолчанию отключены. Нужный датчик можно включить и настроить в **настройках датчиков** OTGateway, затем проверить его показание на **Дашборде**.
+> **Indoor temp** и **Outdoor temp** по умолчанию отключены. Нужный датчик можно включить и настроить в разделе **Настройки сенсоров** OTGateway, затем проверить его показание на странице **Дашборд**.
 
 ### Свои имена и типы датчиков
 
 В `topic` и `attributes.available` указываются [MQTT-топики датчика](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU#топики-датчиков).
+
+Ключ в `sensors` задаёт ID элемента WirenBoard `sensor_<ключ>` и не обязан совпадать со slug датчика OTGateway. Все топики в описании задаются относительно `prefix`.
 
 Вместо `otgw.defaultSensors` можно передать свой объект. Например, для Bluetooth-датчика с именем **Living room**:
 
@@ -270,7 +272,7 @@ otgw.createDevice({
 });
 ```
 
-Этот вариант добавляет 2 датчика вместо штатного набора. Их элементы в WirenBoard — `sensor_indoor_temp` и `sensor_indoor_humidity`: имена ключей в `sensors` не обязаны совпадать со slug. Все топики в описании задаются относительно `prefix`.
+Этот вариант добавляет 2 датчика вместо штатного набора. Их элементы в WirenBoard — `sensor_indoor_temp` и `sensor_indoor_humidity`.
 
 ### Расширение штатного набора
 
@@ -309,7 +311,7 @@ otgw.createDevice({
 
 ### Передача температуры из WirenBoard
 
-Если датчик уже подключён к WirenBoard, его температуру можно передавать в OTGateway. Для этого в **настройках датчиков** OTGateway можно включить **Indoor temp**, выбрать тип **Вручную через MQTT/API** и назначение **Внутренняя температура**. Изменения применяются после сохранения настроек.
+Если датчик уже подключён к WirenBoard, его температуру можно передавать в OTGateway. Для этого в разделе **Настройки сенсоров** OTGateway можно включить **Indoor temp**, выбрать тип **Вручную через MQTT/API** и назначение **Внутренняя температура**. Изменения применяются после сохранения настроек.
 
 В сценарии wb-rules отправка одного показания выглядит так:
 

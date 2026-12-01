@@ -1,6 +1,6 @@
 # Analyzing ESP32 core dumps
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Core-dump-analysis.RU)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Coredump.RU)
 
 After an ESP32 crash, you can download a memory dump and turn it into a report of the cause, call stack and task state. Use `tools/analyze_coredump.py` for this.
 
@@ -62,7 +62,7 @@ The equivalent Linux commands run from the project directory:
 "$HOME/.platformio/penv/bin/python" tools/analyze_coredump.py crashes/crash.bin crashes/firmware.elf crashes/report.txt
 ```
 
-The same `--stdout` option saves and prints the report together. These commands use Linux GDB executables from the local PlatformIO installation.
+The same `--stdout` option saves and prints the report together. These commands use Linux GDB executables from the local PlatformIO installation. Windows GDB executables cannot be used here.
 
 ## Dependencies and nonstandard installations
 
@@ -144,7 +144,7 @@ In `BUILD INFORMATION`, you can compare the version, Git revision and build envi
 
 The date and time in this section refer to compilation on the build computer. ESP32 uptime at the crash appears in the panic metrics.
 
-Chip model and revision, core count, CPU frequency (MHz) and flash capacity (bytes) are recorded when the ESP32 starts. Frequency can change later. Older dumps show `not captured` for some fields.
+Chip model and revision, core count, CPU frequency (MHz) and flash capacity (bytes) are recorded when the ESP32 starts. Frequency can change later.
 
 ## Interpreting additional crash metrics
 
@@ -180,11 +180,6 @@ A large free total with a small largest block suggests fragmentation.
 ### Missing measurements
 
 If sampling was interrupted, the decoder skips both memory records. The panic CPU core and uptime are recorded separately and may still be available. `Not available (no registered PSRAM heap in the snapshot)` means the completed sample had no registered PSRAM heap. `not captured` means the dump lacks the data needed for that field.
-
-Older firmware using `CrashRecorder::ext` remains supported. Those dumps provide
-only heap, core, and whole-second uptime, with the original 32-bit `millis()`
-wraparound at about 49.7 days. Earlier `CoreDumpMetrics` formats may show a
-smaller set of panic-time heap fields instead of cached memory sections. The report labels distinguish these formats. Additional metrics cannot be recovered retroactively.
 
 ## Finding the likely cause
 

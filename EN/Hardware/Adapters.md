@@ -1,6 +1,6 @@
-# OT adapters
+# OpenTherm adapters
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Adapters.RU)
 
 ## Adapters on sale
 
@@ -31,12 +31,12 @@ To reduce manufacturing costs, the adapter's upper and lower levels are ordered 
 
 The PCBs can be manufactured inexpensively at [JLCPCB](https://jlcpcb.com/help/article/how-do-i-place-an-order), with prices starting at $2 for 5 boards. Use **Remove Order Number → Specify a location** when placing the order.
 
-Some components can be replaced with suitable equivalents, such as a fuse and LED with leads. Some SMD components, such as optocouplers, can be replaced with equivalents in SOT packages. Component selection follows the schematic for the chosen board revision.
+Some components can be replaced with suitable equivalents, such as a fuse and LEDs with leads. Some SMD components, such as optocouplers, can be replaced with equivalents in SOT packages. Component selection follows the schematic for the chosen board revision.
 
 Most components can be purchased inexpensively on AliExpress, with the rest available from local stores.
 
 > [!IMPORTANT]
-> On DIY boards **up to and including revision 1.3**, the OpenTherm IN and OUT labels are reversed. These revisions require the 2 GPIO assignments to be swapped in the OTGateway settings. For example, a documented IN of 4 and OUT of 5 becomes IN 5 and OUT 4 on those revisions.
+> On DIY boards **up to and including revision 1.3**, the OpenTherm IN and OUT labels are reversed. These revisions require the values of **In GPIO** and **Out GPIO** under **OpenTherm settings** to be swapped. For example, labels IN 4 and OUT 5 correspond to **In GPIO** 5 and **Out GPIO** 4 in the settings.
 
 ### Files for production
 
@@ -71,9 +71,4 @@ Several Dallas probes can share a bus and use the same connector.
 | --- | --- | --- |
 | Power | Steady | The board has power |
 | OT RX | Flashes | OTGateway received a reply from the Slave device |
-| Status | Steady | No fault is active |
-| Status | 2 flashes | Network connection lost |
-| Status | 3 flashes | No OpenTherm response |
-| Status | 4 flashes | The Slave device reports a fault |
-| Status | 5 flashes | [Emergency mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#protections-and-emergency-mode) is active. The temperature sensor required by the selected controller needs to be checked |
-| Status | 10 fast flashes | End of the sequence |
+| Status | Steady or flashing | [OTGateway status and blink codes](https://github.com/Laxilef/OTGateway/wiki/Settings#status-indicator) |

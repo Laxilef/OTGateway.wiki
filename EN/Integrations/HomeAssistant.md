@@ -1,13 +1,13 @@
 # Home Assistant
 
-**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)
+**English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/HomeAssistant.RU)
 
 OTGateway exchanges readings and commands with Home Assistant over MQTT. Enabling Discovery creates an OTGateway device and its entities in Home Assistant.
 
 ## Connection
 
 1. Connect OTGateway and the [Home Assistant MQTT integration](https://www.home-assistant.io/integrations/mqtt/) to the same broker.
-2. In OTGateway, open **Settings → MQTT settings**, enable MQTT and **Home Assistant Discovery**, then save the settings. Leave the discovery prefix at `homeassistant` unless you changed it in Home Assistant.
+2. In OTGateway, open **Settings → MQTT settings**, enable MQTT and **HomeAssistant Discovery**, then save the settings.
 3. In Home Assistant, open **Settings → Devices & services → MQTT** and select your OTGateway device. Check the available heating and DHW controls, states and sensor readings.
 
 > [!NOTE]
@@ -15,7 +15,7 @@ OTGateway exchanges readings and commands with Home Assistant over MQTT. Enablin
 
 ## Discovery prefix
 
-The default discovery prefix is `homeassistant`. The prefix in OTGateway's **MQTT settings** must match the one in the [Home Assistant MQTT discovery options](https://www.home-assistant.io/integrations/mqtt/#discovery-options).
+The default discovery prefix is `homeassistant`. **HomeAssistant discovery prefix** in OTGateway's **MQTT settings** section must match the prefix in the [Home Assistant MQTT discovery options](https://www.home-assistant.io/integrations/mqtt/#discovery-options).
 
 Discovery refresh after Home Assistant restarts requires its [Birth message](https://www.home-assistant.io/integrations/mqtt/#birth-and-last-will-messages) to use the topic `<discovery_prefix>/status` and payload `online`.
 
@@ -25,7 +25,7 @@ After a prefix change, this OTGateway's old retained `config` messages are clear
 
 This method applies when the indoor or outdoor probe is already connected to Home Assistant, for example through Zigbee.
 
-1. In the [OTGateway **sensor settings**](https://github.com/Laxilef/OTGateway/wiki/Sensors#supply-a-reading-from-another-system), select an existing sensor. The defaults are **Indoor temp** for indoor temperature and **Outdoor temp** for outdoor temperature. To add a separate sensor, open an unnamed entry and give it a name.
+1. In the [OTGateway **Sensors settings**](https://github.com/Laxilef/OTGateway/wiki/Sensors#supply-a-reading-from-another-system), select an existing sensor. The defaults are **Indoor temp** for indoor temperature and **Outdoor temp** for outdoor temperature. To add a separate sensor, open an unnamed entry and give it a name.
 2. Select **Manual via MQTT/API** as the source and **Indoor temperature** or **Outdoor temperature** as the purpose. Enable the sensor and save its settings.
 3. Import the temperature sensor blueprint into Home Assistant and create an automation from it.
 
@@ -41,7 +41,7 @@ This method applies when the indoor or outdoor probe is already connected to Hom
 
 ## Report outdoor weather temperature
 
-1. In the OTGateway **sensor settings**, open **Outdoor temp** or choose another sensor for outdoor temperature. Select **Manual via MQTT/API** and the **Outdoor temperature** purpose. Enable the sensor and save its settings.
+1. In the OTGateway **Sensors settings**, open **Outdoor temp** or choose another sensor for outdoor temperature. Select **Manual via MQTT/API** and the **Outdoor temperature** purpose. Enable the sensor and save its settings.
 
    [[https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/manual-outdoor-en.png|alt=Outdoor temp sensor configured for outdoor temperature with Manual via MQTT/API as its source]]
 
@@ -75,7 +75,7 @@ The **DHW flow rate** sensor reports the current hot water flow. The DHW meter p
 
 ## Existing dashboards and automations
 
-If a dashboard or automation stops receiving readings after [upgrading OTGateway](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration), check the entities it uses.
+If a dashboard or automation stops receiving readings after [upgrading OTGateway](https://github.com/Laxilef/OTGateway/wiki/Installation#mqtt-and-home-assistant-migration), check the entities it uses.
 
 1. Find the entity on the device page. If it is disabled, enable it in its settings.
 2. Select its current entity ID in the affected dashboard, automation or DHW meter.

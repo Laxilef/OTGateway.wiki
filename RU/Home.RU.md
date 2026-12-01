@@ -2,17 +2,26 @@
 
 [English](https://github.com/Laxilef/OTGateway/wiki) · **Русский**
 
-OTGateway — прошивка для ESP32, с которой можно управлять OpenTherm-устройством из браузера, Home Assistant или собственного приложения. ESP32 подключается к нему через адаптер OpenTherm и к домашней сети по [Wi-Fi или Ethernet](https://github.com/Laxilef/OTGateway/wiki/Network.RU).
+OTGateway — прошивка для ESP32, с которой можно управлять OpenTherm-устройством из браузера, Home Assistant или собственного приложения. ESP32 подключается к нему через адаптер OpenTherm и к домашней сети по [Wi-Fi или Ethernet](https://github.com/Laxilef/OTGateway/wiki/Settings.RU#сеть).
 
 Протокол OpenTherm связывает два устройства. **Master** (ведущее устройство) задаёт режимы, передаёт целевые температуры и запрашивает данные. **Slave** (ведомое устройство) принимает команды и отвечает на запросы. В этой паре OTGateway на ESP32 выполняет роль Master. В роли Slave может работать любое устройство с поддержкой OpenTherm. Набор доступных функций зависит от его возможностей.
+
+## Быстрый старт
+
+Для новой платы рекомендуется использовать [последний релиз](https://github.com/Laxilef/OTGateway/releases).
+
+1. Выберите [поддерживаемую плату ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU) и [адаптер OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Adapters.RU). Соедините GPIO платы с адаптером, а его клеммы OpenTherm — со Slave устройством.
+2. [Загрузите на свою ESP32 прошивку и соответствующий ей образ файловой системы](https://github.com/Laxilef/OTGateway/wiki/Installation.RU#первая-установка).
+3. В [основных настройках](https://github.com/Laxilef/OTGateway/wiki/Settings.RU#первое-подключение) описаны подключение к сети и доступ к веб-интерфейсу.
+4. После [проверки связи по OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Settings.RU#opentherm) можно перейти к [настройке датчиков](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU#подключение-датчика-температуры) и [отопления и ГВС](https://github.com/Laxilef/OTGateway/wiki/Heating.RU).
 
 ## Управление и обратная связь
 
 OTGateway ведёт обмен со Slave устройством всё время, пока устройство работает. По OpenTherm он передаёт запросы отопления и горячего водоснабжения (ГВС), целевые температуры — уставки — и другие параметры управления. В ответах получает состояние контуров, показания датчиков, сведения об ошибках и ограничения, которые сообщает Slave устройство.
 
-Вы задаёте температуру в веб-интерфейсе или приложении. При [прямом управлении](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#прямое-управление) OTGateway передаёт Slave устройству установленную вами уставку теплоносителя. [Погодозависимая автоматика](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#погодозависимая-автоматика-equitherm) рассчитывает уставку с учётом погоды, а [ПИД-регулятор](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#пид-регулятор) использует температуру в помещении. Их можно применять [совместно](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU#совместная-работа-пза-и-пид).
+Вы задаёте температуру в веб-интерфейсе или приложении. При [прямом управлении](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#прямое-управление) контроллер передаёт Slave устройству установленную вами уставку теплоносителя. [Погодозависимая автоматика](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#погодозависимая-автоматика-equitherm) рассчитывает уставку с учётом погоды, а [ПИД-регулятор](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#пид-регулятор) использует температуру в помещении. Их можно применять [совместно](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#совместная-работа-пза-и-пид).
 
-Уставки и ответы Slave устройства хранятся в памяти ESP32. Благодаря этому OTGateway одновременно обслуживает обмен по OpenTherm, регулирование и сетевые приложения.
+Уставки и ответы Slave устройства хранятся в памяти ESP32. Это позволяет одновременно обслуживать обмен по OpenTherm, регулирование и сетевые приложения.
 
 ```mermaid
 ---
@@ -85,23 +94,34 @@ flowchart TB
 
 ## Доступ из локальной сети
 
-Встроенный **веб-интерфейс** — основной способ настройки OTGateway. Он открывается в браузере по адресу ESP32. На **Дашборде** можно управлять отоплением и ГВС, проверять состояние и показания.
+Встроенный **веб-интерфейс** — основной способ настройки OTGateway. Он открывается в браузере по адресу ESP32. На странице **Дашборд** можно управлять отоплением и ГВС, проверять состояние и показания.
 
 Для собственных приложений доступны два интерфейса.
 
 - **[REST](https://github.com/Laxilef/OTGateway/wiki/REST.RU)** возвращает данные по HTTP-запросу и принимает изменения настроек в JSON.
 - **[MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)** публикует данные через настроенный брокер и принимает команды в топиках управления.
-  - Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant.RU)** OTGateway автоматически публикует конфигурации сущностей.
+  - Для **[Home Assistant](https://github.com/Laxilef/OTGateway/wiki/HomeAssistant.RU)** OTGateway **автоматически публикует конфигурации сущностей** через **[MQTT Discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery)**.
   - Для **[HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd.RU)** доступно готовое описание устройства Custom.
   - Для **[WirenBoard](https://github.com/Laxilef/OTGateway/wiki/WirenBoard.RU)** доступен модуль wb-rules, который создаёт виртуальные устройства.
 
 Опрос Slave устройства идёт по расписанию фоновых задач. REST возвращает последние полученные данные из памяти, MQTT отправляет их при публикации. Состояние подключения показывает, доступен ли источник показания.
 
-## Быстрый старт
+## Автономная работа и интеграции
 
-Для новой платы рекомендуется использовать [последний релиз](https://github.com/Laxilef/OTGateway/releases).
+**OTGateway — самодостаточная система управления отоплением.** В одном устройстве уже есть всё необходимое для автономной работы: регуляторы для поддержания комфортной температуры и защиты от перегрева и замерзания.
 
-1. Выберите [поддерживаемую плату ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU) и [адаптер OpenTherm](https://github.com/Laxilef/OTGateway/wiki/OT-adapters.RU). Соедините GPIO платы с адаптером, а его клеммы OpenTherm — со Slave устройством.
-2. [Загрузите на свою ESP32 прошивку и соответствующий ей образ файловой системы](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade.RU#первая-установка).
-3. После первого запуска подключитесь к точке доступа OTGateway и откройте `http://192.168.4.1`. В **Настройках сети** укажите свою сеть Wi-Fi. После подключения веб-интерфейс будет доступен по адресу, который роутер выдаст ESP32. Для проводного соединения есть [инструкция настройки Ethernet](https://github.com/Laxilef/OTGateway/wiki/Network.RU#ethernet).
-4. В **Настройках OpenTherm** проверьте **Вход GPIO**, **Выход GPIO** и необходимые для вашего Slave устройства параметры. Убедитесь, что на **Дашборде** активен индикатор **Подключение к OpenTherm**, затем переходите к [настройке отопления и ГВС](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm.RU).
+**Вся логика работает на ESP32.** С датчиками, подключёнными к ESP32 или котлу, устройство самостоятельно управляет отоплением — Home Assistant, MQTT-брокер и другие внешние контроллеры не обязательны. Если Home Assistant недоступен, управление отоплением продолжается. **У вас всегда остаётся доступным локальное управление через веб-интерфейс контроллера!**
+
+Например, [компонент OpenTherm в ESPHome](https://esphome.io/components/opentherm/) даёт основу для собственной конфигурации управления котлом. В OTGateway регуляторы и защиты уже встроены в прошивку: достаточно выбрать нужные функции и задать параметры в веб-интерфейсе.
+
+Интеграция с умным домом и другими системами автоматизации расширяет эти возможности: можно использовать показания из других систем, а на их стороне создавать расписания и сценарии отопления. Например, снижать температуру на время отсутствия, прогревать помещения к началу рабочего дня и согласовывать отопление с работой других устройств. Регулирование и защиты при этом продолжают работать автономно.
+
+## Документация
+
+| Раздел | Страницы |
+| --- | --- |
+| Установка | [Установка и обновление](https://github.com/Laxilef/OTGateway/wiki/Installation.RU) |
+| Оборудование | [Платы ESP32](https://github.com/Laxilef/OTGateway/wiki/Boards.RU), [котлы](https://github.com/Laxilef/OTGateway/wiki/Boilers.RU), [адаптеры OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Adapters.RU) |
+| Настройка | [Основные настройки](https://github.com/Laxilef/OTGateway/wiki/Settings.RU), [датчики](https://github.com/Laxilef/OTGateway/wiki/Sensors.RU), [отопление, ГВС и регуляторы](https://github.com/Laxilef/OTGateway/wiki/Heating.RU), [защиты и дополнительная автоматика](https://github.com/Laxilef/OTGateway/wiki/Automation.RU) |
+| Интеграции | [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU), [REST API](https://github.com/Laxilef/OTGateway/wiki/REST.RU), [Home Assistant](https://github.com/Laxilef/OTGateway/wiki/HomeAssistant.RU), [HOMEd](https://github.com/Laxilef/OTGateway/wiki/HOMEd.RU), [WirenBoard](https://github.com/Laxilef/OTGateway/wiki/WirenBoard.RU) |
+| Диагностика | [Частые вопросы](https://github.com/Laxilef/OTGateway/wiki/FAQ.RU), [анализ дампа памяти](https://github.com/Laxilef/OTGateway/wiki/Coredump.RU) |

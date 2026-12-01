@@ -7,7 +7,7 @@ OTGateway connects to [WirenBoard](https://wirenboard.com/) through MQTT. The re
 ## Connection
 
 1. OTGateway uses the same MQTT broker as WirenBoard. The connection is configured in the OTGateway web interface under **Settings → MQTT settings**, with MQTT enabled and the broker's address, port and credentials saved. If the broker runs on WirenBoard, its address is the controller's network address. The **Device prefix** is shown in these settings.
-2. The module file [otgateway.js](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js) must be saved to the `/etc/wb-rules-modules/` directory on WirenBoard. For example, over SSH:
+2. The [module ZIP archive](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.zip) contains `otgateway.js` ([view JS source](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js)). After extracting the archive, save `otgateway.js` to the `/etc/wb-rules-modules/` directory on WirenBoard. For example, download the file directly over SSH:
 
    ```bash
    wget -O /etc/wb-rules-modules/otgateway.js https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wirenboard/otgateway.js
@@ -42,7 +42,7 @@ OTGateway connects to [WirenBoard](https://wirenboard.com/) through MQTT. The re
 
 The tables list control IDs for wb-rules. **RW** means the setting can be read and changed; **RO** means the state or reading is read only.
 
-Available readings and command support depend on the Slave device. For example, not all boilers support a maximum modulation limit. Control modes and protections can be configured in the OTGateway web interface; details are in [Heating and OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm).
+Available readings and command support depend on the Slave device. For example, not all boilers support a maximum modulation limit. Control modes and protections can be configured in the OTGateway web interface; details are in [Heating and OpenTherm](https://github.com/Laxilef/OTGateway/wiki/Heating).
 
 ### Heating and DHW
 
@@ -214,7 +214,7 @@ otgw.createDevice({
 });
 ```
 
-The `baxi_slim` and `geffen` prefixes in the example must match the settings of the corresponding OTGateway devices. The exclusion presets in `disabledDefinitions` depend on the OTGateway functions in use.
+The `baxi_slim` and `geffen` prefixes in the example must match the settings of the corresponding OTGateway devices. The exclusion presets in `disabledDefinitions` depend on the functions in use.
 
 > [!NOTE]
 > The **Geffen** example includes `otgw.definitionPresets.no_dhw` because DHW is disabled in this boiler's service settings and the boiler is not physically connected to a DHW circuit.
@@ -226,11 +226,13 @@ The `baxi_slim` and `geffen` prefixes in the example must match the settings of 
 `otgw.defaultSensors` contains all 11 [default OTGateway sensors](https://github.com/Laxilef/OTGateway/wiki/Sensors#default-sensors). For example, `indoor_temp` creates the `sensor_indoor_temp` control, which receives readings and connection status from the [sensor's MQTT topics](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics). An unused sensor's control can be excluded with `disabledDefinitions`, for example `"sensor_indoor_temp"`.
 
 > [!CAUTION]
-> **Indoor temp** and **Outdoor temp** are disabled by default. Sensors can be enabled and configured in the OTGateway **sensor settings**, and their readings checked on the **Dashboard**.
+> **Indoor temp** and **Outdoor temp** are disabled by default. Sensors can be enabled and configured in the OTGateway **Sensors settings**, and their readings checked on the **Dashboard**.
 
 ### Custom sensor names and types
 
 The `topic` and `attributes.available` fields use the [sensor's MQTT topics](https://github.com/Laxilef/OTGateway/wiki/MQTT#sensor-topics).
+
+A key in `sensors` sets the WirenBoard control ID `sensor_<key>` and does not have to match the OTGateway sensor's slug. All topics in the definitions are relative to `prefix`.
 
 A custom object can replace `otgw.defaultSensors`. For example, for a Bluetooth sensor named **Living room**:
 
@@ -270,7 +272,7 @@ otgw.createDevice({
 });
 ```
 
-This adds 2 sensors instead of the default set. Their WirenBoard controls are `sensor_indoor_temp` and `sensor_indoor_humidity`: the keys in `sensors` do not have to match the slug. All topics in the definitions are relative to `prefix`.
+This adds 2 sensors instead of the default set. Their WirenBoard controls are `sensor_indoor_temp` and `sensor_indoor_humidity`.
 
 ### Extending the default sensor set
 
@@ -309,7 +311,7 @@ All default sensor controls remain in WirenBoard, with `sensor_living_room_humid
 
 ### Temperature input from WirenBoard
 
-If a sensor is already connected to WirenBoard, its temperature can be supplied to OTGateway. For this connection, **Indoor temp** must be enabled in the OTGateway **sensor settings**, with **Manual via MQTT/API** as its type and **Indoor temperature** as its purpose. The settings take effect after saving.
+If a sensor is already connected to WirenBoard, its temperature can be supplied to OTGateway. For this connection, **Indoor temp** must be enabled in the OTGateway **Sensors settings**, with **Manual via MQTT/API** as its type and **Indoor temperature** as its purpose. The settings take effect after saving.
 
 In a wb-rules script, a single reading is sent as follows:
 

@@ -25,7 +25,7 @@ Length limits are specified for ASCII text.
 | GET | `/api/network/scan` | Yes | Start or poll a Wi-Fi scan, then retrieve the result array |
 | GET | `/api/backup/save` | Yes | Download a JSON configuration backup |
 | POST | `/api/restart` | Yes | Schedule a restart, no body |
-| POST | `/api/upgrade` | Yes | Upload firmware or filesystem images as multipart form data |
+| POST | `/api/upgrade` | Yes | Upload firmware or filesystem images as `multipart/form-data`; [details](#update-through-the-api) |
 | GET | `/api/coredump` | Yes | Download the stored ESP-IDF core dump as binary |
 
 ### Authentication
@@ -49,11 +49,12 @@ If you only need the HTTP status, append `?noresponse` when posting device setti
 | --- | --- |
 | `200 OK` | Successful read, or a settings/action request that left the state unchanged |
 | `201 Created` | Settings changed, an action was queued, or a MANUAL measurement was accepted. Repeating a measurement still returns `201` |
-| `202 Accepted` | Restart scheduled, OTA accepted, or Wi-Fi scan still running, depending on the route |
-| `400 Bad Request` | Missing/malformed JSON, empty update, missing sensor ID, or an unacceptable measurement |
+| `202 Accepted` | Restart scheduled, at least 1 OTA image successfully written, or Wi-Fi scan still running, depending on the route |
+| `400 Bad Request` | Missing/malformed JSON, empty update, missing sensor ID, unacceptable measurement, or an OTA request without a `fw` or `fs` file field |
 | `401 Unauthorized` | The route requires portal authentication. Supply your portal username and password |
 | `404 Not Found` | Unknown settings section, invalid or unavailable sensor ID, absent core dump, or a fresh scan has just been started |
-| `409 Conflict` | Wi-Fi scan requested while Ethernet is selected in network settings |
+| `406 Not Acceptable` | OTA attempt completed without any successfully written images |
+| `409 Conflict` | Wi-Fi scan requested while Ethernet is selected in network settings, or another OTA upload is already in progress |
 | `413 Content Too Large` | Request body exceeded the limit for that route |
 | `503 Service Unavailable` | A restart is pending/active or an upgrade is in progress. Configuration, sensor, action and restart writes are blocked during this time |
 
@@ -70,7 +71,7 @@ Example response from `GET /api/vars` with temperatures in °C. OTGateway reques
     "heating": {
       "enabled": true,         // OTGateway has enabled the heating circuit
       "blocking": false,       // Hysteresis has temporarily blocked heating
-      "smart_control": false,  // The heating target is indoor temperature
+      "smart_control": false,  // The heating target is flow temperature
       "overheat": false,       // Heating overheat protection is active
       "freezing": false,       // Freeze protection is active
       "setpoint_temp": 50,     // Setpoint calculated by OTGateway
@@ -305,7 +306,7 @@ GET returns a settings section; POST to the same URL changes its settings. The r
 ```
 
 > [!NOTE]
-> `prefix` and `ha_discovery_prefix` accept 1–32 characters without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed. The discovery prefix is set separately from the device prefix; see [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
+> `prefix` and `ha_discovery_prefix` accept 1–32 characters without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed. The discovery prefix is set separately from the device prefix; see [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/HomeAssistant#discovery-prefix).
 
 ### Emergency mode — `/api/settings/emergency`
 
@@ -396,7 +397,7 @@ GET returns a settings section; POST to the same URL changes its settings. The r
 }
 ```
 
-The Equitherm coefficients are described under [Curve parameters](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#curve-parameters).
+The Equitherm coefficients are described under [Curve parameters](https://github.com/Laxilef/OTGateway/wiki/Heating#curve-parameters).
 
 ### External pump — `/api/settings/ext_pump`
 
@@ -474,9 +475,11 @@ The Equitherm coefficients are described under [Curve parameters](https://github
 }
 ```
 
-Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all 6 GPIOs are valid. Builds without Ethernet support omit `ethernet` and do not accept `type: 3`.
+Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all 6 GPIOs are valid.
 
-`type` selects Wi-Fi (`2`) or Ethernet (`3`). The active interface appears as `connection_type` in `/api/info` and `/api/vars`: `wifi`, `ethernet`, `wifi-ap` or `none`. The fallback access point (`wifi-ap`) does not count as a network connection: `connected` is `false` and the uplink address fields are empty. `features.ethernet` is present only in Ethernet-enabled builds. See [network setup](https://github.com/Laxilef/OTGateway/wiki/Network).
+`type` selects Wi-Fi (`2`) or Ethernet (`3`). Builds without Ethernet support omit `ethernet` and do not accept `type: 3`. `features.ethernet` is present only in Ethernet-enabled builds.
+
+The active interface appears as `connection_type` in `/api/info` and `/api/vars`: `wifi`, `ethernet`, `wifi-ap` or `none`. The fallback access point (`wifi-ap`) does not count as a network connection: `connected` is `false` and the uplink address fields are empty. See [network setup](https://github.com/Laxilef/OTGateway/wiki/Settings#network).
 
 The device reconnects after you change its network settings. The `?noreconnect` parameter on a POST defers reconnection. This lets you make several changes and restart OTGateway once at the end.
 
@@ -514,22 +517,56 @@ Send an `actions` object to `POST /api/vars`. You can request several actions at
 | `reset_fault` | Asks the Slave device to reset its fault |
 | `reset_diagnostic` | Asks the Slave device to reset its diagnostic indication |
 
-To clear an active diagnostic indication on the Slave device, send `reset_diagnostic`.
-
-```sh
-curl --user 'user:password' -i -H 'Content-Type: application/json' \
-  -d '{"actions":{"reset_diagnostic":true}}' 'http://gateway.example/api/vars'
-```
-
-A `201 Created` response means OTGateway queued the command. If it is already queued, OTGateway returns `200 OK`. The state can be read again after the next OpenTherm exchange.
-
-```sh
-curl 'http://gateway.example/api/vars'
-```
-
-If `slave.connected` is `true`, check `slave.diag.active`. A value of `false` means the Slave device has cleared the indication. If it is still active, `slave.diag.code` gives the diagnostic code.
+A `201 Created` response means OTGateway queued the command. If it is already queued, the response is `200 OK`.
 
 To restart the device, you can also send `POST /api/restart` without a request body. It returns an empty `202` response and schedules a restart in 15 seconds.
+
+## Update through the API
+
+The [web interface](https://github.com/Laxilef/OTGateway/wiki/Installation#update-firmware-and-filesystem) is the main way to update OTGateway. Programmatic uploads use `POST /api/upgrade` with `multipart/form-data`.
+
+A request can contain 1 or 2 images:
+
+| Field | Contents |
+| --- | --- |
+| `fw` | Firmware file |
+| `fs` | Filesystem file |
+| `fw_size`, `fs_size` | Optional expected sizes of the corresponding files in bytes. A positive value enables size checking |
+
+If supplied, size fields must precede their corresponding file fields.
+
+Example upload of 2 local files, `firmware.bin` and `filesystem.bin`:
+
+```sh
+curl --user 'user:password' -i \
+  -F 'fw=@firmware.bin' -F 'fs=@filesystem.bin' \
+  'http://gateway.example/api/upgrade'
+```
+
+The response contains `firmware` and `filesystem` objects. Each has a numeric write result in `status` and an error message in `error`, or an empty string when no message is available. Example after both images have been written successfully:
+
+```json
+{
+  "firmware": {"status": 2, "error": ""},
+  "filesystem": {"status": 2, "error": ""}
+}
+```
+
+| `status` | Result |
+| --- | --- |
+| `0` | Image not supplied or writing has not completed |
+| `1` | No file selected |
+| `2` | Image written successfully |
+| `3` | Writing not allowed |
+| `4` | Received size differs from the declared size |
+| `5` | Failed to begin writing |
+| `6` | Failed to write data |
+| `7` | Failed to finish writing |
+
+> [!IMPORTANT]
+> HTTP `202 Accepted` means at least 1 image was written successfully and the ESP32 will restart in 15 seconds. If 2 images were supplied, the other image may still have failed. Check each result in `firmware.status` and `filesystem.status`.
+
+If no image was written successfully, a completed OTA attempt returns HTTP `406`. A request without a `fw` or `fs` file field returns `400`, and a concurrent upload while another OTA is active returns `409`.
 
 ## Sensors
 
@@ -541,7 +578,7 @@ REST sensor IDs start at 0. For example, **Heating temp** has ID `2` and appears
 
 ### Default sensor IDs
 
-The standard build supports sensor IDs 0–19. These are the default assignments before any saved
+The `s3_mini` profile supports sensor IDs 0–19. These are the default assignments before any saved
 configuration is loaded. Configuration is available at `/api/sensor?id=N` with the same
 number as its reading URL. Sensor values remain readable while disabled or disconnected.
 The `enabled` and `connected` fields show whether the sensor is enabled and connected.
@@ -561,7 +598,7 @@ The `enabled` and `connected` fields show whether the sensor is enabled and conn
 | 10 | Power | `power` | 11 | 249 | Yes | `/api/sensor/value?id=10` |
 | 11–19 | Unnamed | Empty | 255 | 255 | No | Use the individual sensor ID |
 
-A modulation reading of `0` is valid while the burner is running. `slave.flame` in `/api/vars` reports flame status.
+While the burner is firing, **0% relative modulation** corresponds to its minimum output and **100%** to its maximum. `slave.flame` in the `/api/vars` response shows flame status: `true` means a flame is present, `false` means it is not.
 
 ### Sensor configuration
 
@@ -685,7 +722,7 @@ Check `target` in the response — `50` confirms the accepted setting. Then repe
   "master": {                  // OTGateway state and calculations
     "heating": {
       "enabled": true,         // OTGateway has enabled the heating circuit
-      "smart_control": false,  // The heating target is indoor temperature
+      "smart_control": false,  // The heating target is flow temperature
       "setpoint_temp": 50      // Setpoint calculated by OTGateway
     }
   },
@@ -700,7 +737,7 @@ Check `target` in the response — `50` confirms the accepted setting. Then repe
 ```
 
 OTGateway calculates `master.heating.setpoint_temp` according to the
-[heating mode](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#choose-what-the-heating-target-means). The Slave device
+[heating mode](https://github.com/Laxilef/OTGateway/wiki/Heating#choose-what-the-heating-target-means). The Slave device
 reports heating activity in `slave.heating.active` and burner operation in `slave.flame`.
 To check the measured flow temperature,
 [read **Heating temp**](#read-a-physical-sensor).
@@ -715,44 +752,42 @@ curl --user 'user:password' -H 'Content-Type: application/json' \
 ```
 
 <a name="request-a-slave-fault-reset"></a>
+<a name="request-a-slave-device-fault-reset"></a>
 
-### Request a Slave device fault reset
+### Reset a Slave device fault or diagnostic indication
 
-The first command asks OTGateway to reset the fault. OTGateway sends the reset command to the Slave device over OpenTherm. After the next exchange, run the second command and check `slave.fault.active` and `slave.fault.code`.
+Use the corresponding action to request a reset. For a fault, use `reset_fault`:
 
 ```sh
-curl --user 'user:password' -H 'Content-Type: application/json' \
+curl --user 'user:password' -i -H 'Content-Type: application/json' \
   -d '{"actions":{"reset_fault":true}}' 'http://gateway.example/api/vars'
+```
+
+For a diagnostic indication, use `reset_diagnostic`:
+
+```sh
+curl --user 'user:password' -i -H 'Content-Type: application/json' \
+  -d '{"actions":{"reset_diagnostic":true}}' 'http://gateway.example/api/vars'
+```
+
+After the next OpenTherm exchange, read the state with:
+
+```sh
 curl 'http://gateway.example/api/vars'
 ```
+
+If `slave.connected` is `true`, check the corresponding fields for the action you requested:
+
+| Action | State flag | Code |
+| --- | --- | --- |
+| `reset_fault` | `slave.fault.active` | `slave.fault.code` |
+| `reset_diagnostic` | `slave.diag.active` | `slave.diag.code` |
+
+A `false` flag means the Slave device no longer reports that state. If the flag remains `true`, its code is in the corresponding field. The state may return after a reset if its cause is still present.
 
 ### Work with a sensor
 
 #### Read a physical sensor
-
-The OpenTherm task regularly reads the flow temperature from the Slave device and stores it in ESP32 memory. The HTTP client receives the latest stored reading.
-
-```mermaid
-sequenceDiagram
-    participant Slave device as OpenTherm Slave device
-    box OTGateway (ESP32)
-        participant Task as OpenTherm task
-        participant Memory as Memory
-        participant API as REST API
-    end
-    participant Client as HTTP client
-
-    loop Scheduled polling
-        Task->>Slave device: Read flow<br/>temperature
-        Slave device-->>Task: 46.5 °C
-        Task->>Memory: Store Heating temp<br/>46.5 °C
-    end
-
-    Client->>API: GET /api/sensors<br/>?detailed=1
-    API->>Memory: Read sensor values
-    Memory-->>API: Heating temp<br/>46.5 °C
-    API-->>Client: 200 OK<br/>Readings in JSON
-```
 
 Request the list of sensors with their readings.
 

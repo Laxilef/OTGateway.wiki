@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="title desc">
+  <title id="title">Подключение NTC к ESP32</title>
+  <desc id="desc">Питание 3,3 В соединено с резистором 10 кОм. Между резистором и NTC 10 кОм подключён аналоговый вход GPIO ESP32. Второй вывод NTC соединён с GND ESP32.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+    .wire { fill: none; stroke: #334155; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .label { font-size: 22px; font-weight: 600; }
+    .detail { font-size: 18px; fill: #526579; }
+  </style>
+  <rect x="1" y="1" width="758" height="498" rx="16" fill="#ffffff" stroke="#d5dee8" stroke-width="2"/>
+  <text x="32" y="43" font-size="25" font-weight="600">Подключение NTC к ESP32</text>
+  <path d="M32 63H728" stroke="#e4eaf0" stroke-width="1.5"/>
+
+  <!-- Supply and fixed resistor. -->
+  <text x="190" y="98" text-anchor="middle" class="label">3,3 В</text>
+  <circle cx="190" cy="117" r="5" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <path d="M190 122V151 M190 223V272" class="wire"/>
+  <rect x="174" y="151" width="32" height="72" rx="2" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+  <text x="235" y="183" class="label">Резистор 10 кОм</text>
+  <text x="235" y="209" class="detail">постоянное сопротивление</text>
+
+  <!-- The ADC reads the junction of the two components. -->
+  <path d="M190 272H405 M190 272V320" class="wire"/>
+  <circle cx="190" cy="272" r="6" fill="#334155"/>
+  <rect x="405" y="234" width="285" height="76" rx="12" fill="#edf5ff" stroke="#3b78b7" stroke-width="2"/>
+  <text x="547.5" y="265" text-anchor="middle" class="label">GPIO</text>
+  <text x="547.5" y="291" text-anchor="middle" font-size="18">аналоговый вход ESP32</text>
+
+  <!-- NTC thermistor: resistor body with a temperature-dependence mark. -->
+  <rect x="174" y="320" width="32" height="72" rx="2" fill="#fff5e8" stroke="#334155" stroke-width="3"/>
+  <path d="M160 406L220 306H233" class="wire"/>
+  <text x="235" y="348" class="label">NTC 10 кОм</text>
+  <text x="235" y="375" class="detail">при 25 °C · B3950</text>
+
+  <!-- Common ground with the ESP32. -->
+  <path d="M190 392V435 M168 435H212 M175 446H205 M182 457H198" class="wire"/>
+  <text x="235" y="446" class="label">GND ESP32</text>
+</svg>

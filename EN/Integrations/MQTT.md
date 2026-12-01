@@ -2,7 +2,7 @@
 
 **English** · [Русский](https://github.com/Laxilef/OTGateway/wiki/MQTT.RU)
 
-MQTT provides access to OTGateway and sensor state, settings and commands. OTGateway receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
+MQTT provides access to OTGateway and sensor state, settings and commands. The controller receives commands through the broker, validates them and uses them when controlling the OpenTherm Slave device.
 
 Length limits are specified for ASCII text.
 
@@ -13,7 +13,7 @@ Length limits are specified for ASCII text.
 
 MQTT can be enabled under **Settings → MQTT settings**, where the broker address, port and credentials are also set. **Publish interval** sets how often unchanged values are republished: 15–3600 seconds, with a default of 60 seconds.
 
-**Home Assistant Discovery** enables entity discovery in Home Assistant. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/Home-Assistant#discovery-prefix).
+**HomeAssistant Discovery** enables entity discovery in Home Assistant. Its discovery prefix defaults to `homeassistant` and is separate from the device prefix. See [Home Assistant setup](https://github.com/Laxilef/OTGateway/wiki/HomeAssistant#discovery-prefix).
 
 > [!IMPORTANT]
 > The device and discovery prefixes accept 1–32 characters without `+`, `#` or a NUL character. Nested prefixes containing `/` are allowed.
@@ -201,8 +201,7 @@ Hysteresis, PID deadband and Equitherm shift keep their numeric values when unit
 
 ## Actions
 
-Action topics are **WO**. A `true` payload with retain off requests the action.
-`false` takes no action. The corresponding status can be checked after the next update.
+Action topics are **WO**. A `true` payload with retain off requests the action. In `<prefix>/actions/<action>/set` topics, `false` takes no action. The corresponding status can be checked after the next update.
 
 | Command topic (WO) | What it does | Where to check the result |
 | --- | --- | --- |
@@ -309,7 +308,7 @@ mosquitto_pub -h broker.domain -t 'otgateway_abcdef/settings/heating/target/set'
 
 If the target changes while the burner stays idle, you can compare the heating request from OTGateway in
 `state/master/heating/enabled` with the activity the Slave device reports in `state/slave/heating/active`. Further details are in
-[heating mode and circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating-and-OpenTherm#circuit-options-and-limits). The flow temperature reading is current when the sensor is connected: `connected` must be `true`.
+[heating mode and circuit limits](https://github.com/Laxilef/OTGateway/wiki/Heating#circuit-options-and-limits). The flow temperature reading is current when the sensor is connected: `connected` must be `true`.
 
 ### Work with a sensor over MQTT
 
@@ -353,4 +352,4 @@ Once processed, the command sets `value` to `21.5` and `connected` to `true`. If
 > [!IMPORTANT]
 > Send a reading more often than every 10 minutes. Repeating the same value keeps the MANUAL sensor connected.
 
-Migration from firmware that published aggregate JSON is covered in the [MQTT migration instructions](https://github.com/Laxilef/OTGateway/wiki/Installation-and-upgrade#mqtt-and-home-assistant-migration).
+Migration from firmware that published aggregate JSON is covered in the [MQTT migration instructions](https://github.com/Laxilef/OTGateway/wiki/Installation#mqtt-and-home-assistant-migration).
