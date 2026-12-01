@@ -213,8 +213,6 @@ When duplication is enabled, CH2 receives the selected circuit's setpoint and en
 - **Off** — the boiler always receives the value selected with **Summer/winter mode**.
 - **On** — permitted heating sends the selected value; disabled or blocked heating sends the opposite value.
 
-When linked this way, these flags show whether the circuit is permitted to heat. The **Flame** indicator on the **Dashboard** shows burner activity.
-
 ### Native OTC mode
 
 **Native OTC mode** is under **OpenTherm settings**. Its purpose and setup are described in [Native weather compensation on the Slave device](https://github.com/Laxilef/OTGateway/wiki/Heating#native-weather-compensation-on-the-slave-device-native-otc).
