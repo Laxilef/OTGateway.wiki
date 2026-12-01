@@ -56,7 +56,7 @@
   - [Equitherm](https://github.com/Laxilef/OTGateway/wiki/Heating#equitherm)
   - [PID](https://github.com/Laxilef/OTGateway/wiki/Heating#pid)
   - [Using Equitherm with PID](https://github.com/Laxilef/OTGateway/wiki/Heating#using-equitherm-with-pid)
-  - [Native OTC](https://github.com/Laxilef/OTGateway/wiki/Heating#native-otc)
+  - [Native OTC](https://github.com/Laxilef/OTGateway/wiki/Heating#native-weather-compensation-on-the-slave-device-native-otc)
   - [Hysteresis](https://github.com/Laxilef/OTGateway/wiki/Heating#heating-hysteresis)
   - [Turbo mode](https://github.com/Laxilef/OTGateway/wiki/Heating#turbo-mode)
 - [Protections and automation](https://github.com/Laxilef/OTGateway/wiki/Automation)

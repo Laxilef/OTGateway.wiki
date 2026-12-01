@@ -56,7 +56,7 @@
   - [ПЗА](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#погодозависимая-автоматика-equitherm)
   - [ПИД](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#пид-регулятор)
   - [Совместная работа ПЗА и ПИД](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#совместная-работа-пза-и-пид)
-  - [Native OTC](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#встроенная-автоматика-slave-native-otc)
+  - [Native OTC](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#встроенная-автоматика-slave-устройства-native-otc)
   - [Гистерезис](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#гистерезис-отопления)
   - [Турбо](https://github.com/Laxilef/OTGateway/wiki/Heating.RU#турбо)
 - [Защиты и дополнительная автоматика](https://github.com/Laxilef/OTGateway/wiki/Automation.RU)

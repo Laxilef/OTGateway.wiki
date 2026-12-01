@@ -14,7 +14,7 @@ The meaning of the target temperature on the **Dashboard** depends on the select
 | [Equitherm](#equitherm) | Desired indoor temperature | To adjust the flow temperature as the weather changes. |
 | [PID](#pid) | Desired indoor temperature | To adjust heating in response to the measured indoor temperature. |
 | [Equitherm + PID](#using-equitherm-with-pid) | Desired indoor temperature | To account for both weather and measured indoor temperature. PID corrects the Equitherm result. |
-| [Native OTC](#native-weather-compensation-on-the-slave-native-otc) | Desired indoor temperature | To let the Slave device choose the flow temperature using its own heating curve. |
+| [Native OTC](#native-weather-compensation-on-the-slave-device-native-otc) | Desired indoor temperature | To let the Slave device choose the flow temperature using its own heating curve. |
 
 ## Circuit options and limits
 

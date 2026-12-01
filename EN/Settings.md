@@ -112,8 +112,9 @@ The indicator's GPIO is set under **System settings → Status LED GPIO**. It st
 | 3 | No connection to the OpenTherm Slave device |
 | 4 | The Slave device reports an active fault |
 | 5 | Emergency mode is active |
+| 10 short | End of the state list; the cycle then repeats |
 
-There is a 5-second pause between groups. If several states apply, the indicator shows them in turn. A group of 10 short flashes marks the end of the list, which then repeats.
+There is a 5-second pause between groups. If several states apply, the indicator shows them in turn.
 
 ### Logs
 
@@ -179,25 +180,41 @@ Changing the OpenTherm input or output GPIO disconnects the current session and 
 | **CH2 always enabled** | Always sends the second circuit's (CH2) enable flag. |
 | **Duplicate heating to CH2** | Also sends the heating setpoint and permission to CH2. |
 | **Duplicate DHW to CH2** | Also sends the DHW setpoint and permission to CH2. |
-| **Summer/winter mode** | Sets the summer/winter flag. **Heating state as summer/winter mode** links it to heating permission. |
-| **DHW blocking** | Sets the DHW blocking flag. **DHW state as DHW blocking** links it to DHW permission. |
+| **Summer/winter mode** | [Summer/winter flag](#summerwinter-flag) |
+| **DHW blocking** | [DHW blocking flag](#dhw-blocking-flag) |
 | **Sync max heating temp with target temp** | Also sends the heating setpoint as the Slave device's maximum heating temperature. |
 | **Send current indoor temp to boiler** | Sends the indoor sensor reading. Native OTC sends it regardless of this option. |
 | **Auto fault reset** | Requests a reset of an active fault if the Slave device supports the command. Not recommended: a reset does not resolve the cause of the fault. |
 | **Auto diag reset** | Requests a diagnostic reset if the Slave device supports the command. Not recommended: a reset does not resolve the cause of the fault. |
 | **Set date & time on boiler** | Sends OTGateway's date and time to the Slave device. |
 
-CH2 has no separate target. If both heating and DHW duplication are enabled, CH2 uses the heating setpoint and is enabled when either circuit is permitted.
+#### CH2 parameters
 
-Without **DHW state as DHW blocking**, the **DHW blocking** flag always matches its switch. With that option enabled, it behaves as follows:
+CH2 has three options: always enabled, duplicating heating or duplicating DHW. Enabling one automatically disables the other two.
+
+When duplication is enabled, CH2 receives the selected circuit's setpoint and enable signal. CH2 has no separate target temperature setting.
+
+#### DHW blocking flag
+
+**DHW state as DHW blocking** determines how the **DHW blocking** flag is sent:
+
+- **Off** — the boiler always receives the value selected with **DHW blocking**.
+- **On** — the value changes with DHW permission, as shown in the table.
 
 | **DHW blocking** setting | DHW permitted | DHW disabled or blocked |
 | --- | --- | --- |
 | Off | Flag off | Flag on |
 | On | Flag on | Flag off |
 
-**Summer/winter mode** and **Heating state as summer/winter mode** work the same way for heating. When linked this way, the flags reflect OTGateway's permission for the circuit, rather than actual burner activity.
+#### Summer/winter flag
+
+**Heating state as summer/winter mode** links the flag to heating permission:
+
+- **Off** — the boiler always receives the value selected with **Summer/winter mode**.
+- **On** — permitted heating sends the selected value; disabled or blocked heating sends the opposite value.
+
+When linked this way, these flags show whether the circuit is permitted to heat. The **Flame** indicator on the **Dashboard** shows burner activity.
 
 ### Native OTC mode
 
-**Native OTC mode** is under **OpenTherm settings**. Its purpose and setup are described in [Native weather compensation on the Slave device](https://github.com/Laxilef/OTGateway/wiki/Heating#native-weather-compensation-on-the-slave-native-otc).
+**Native OTC mode** is under **OpenTherm settings**. Its purpose and setup are described in [Native weather compensation on the Slave device](https://github.com/Laxilef/OTGateway/wiki/Heating#native-weather-compensation-on-the-slave-device-native-otc).
