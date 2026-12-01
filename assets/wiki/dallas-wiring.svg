@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="title desc">
+  <title id="title">ESP32 · DS18B20</title>
+  <desc id="desc">ESP32 3V3 — VDD; GPIO — DQ; GND — GND; DQ — 4.7 kΩ — 3V3.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+    .wire { fill: none; stroke: #334155; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .label { font-size: 22px; font-weight: 600; }
+    .pin { fill: #ffffff; stroke: #334155; stroke-width: 3; }
+    .junction { fill: #334155; }
+  </style>
+  <rect x="1" y="1" width="758" height="448" rx="16" fill="#ffffff" stroke="#d5dee8" stroke-width="2"/>
+  <text x="32" y="43" font-size="25" font-weight="600">ESP32 · DS18B20</text>
+  <path d="M32 63H728" stroke="#e4eaf0" stroke-width="1.5"/>
+
+  <!-- Logical connections only; the boxes do not represent physical pin positions. -->
+  <rect x="40" y="112" width="195" height="290" rx="12" fill="#edf5ff" stroke="#3b78b7" stroke-width="2"/>
+  <text x="137.5" y="148" text-anchor="middle" class="label">ESP32</text>
+  <text x="209" y="187" text-anchor="end" class="label">3V3</text>
+  <text x="209" y="287" text-anchor="end" class="label">GPIO</text>
+  <text x="209" y="377" text-anchor="end" class="label">GND</text>
+
+  <rect x="525" y="112" width="195" height="290" rx="12" fill="#fff5e8" stroke="#334155" stroke-width="2"/>
+  <text x="622.5" y="148" text-anchor="middle" class="label">DS18B20</text>
+  <text x="551" y="187" class="label">VDD</text>
+  <text x="551" y="287" class="label">DQ</text>
+  <text x="551" y="377" class="label">GND</text>
+
+  <!-- External 3-wire power: supply, data and common ground. -->
+  <path d="M235 180H525 M235 280H525 M235 370H525" class="wire"/>
+  <circle cx="235" cy="180" r="4.5" class="pin"/>
+  <circle cx="235" cy="280" r="4.5" class="pin"/>
+  <circle cx="235" cy="370" r="4.5" class="pin"/>
+  <circle cx="525" cy="180" r="4.5" class="pin"/>
+  <circle cx="525" cy="280" r="4.5" class="pin"/>
+  <circle cx="525" cy="370" r="4.5" class="pin"/>
+
+  <!-- DQ pull-up. Source: https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf -->
+  <path d="M360 180V198 M360 262V280" class="wire"/>
+  <rect x="345" y="198" width="30" height="64" rx="2" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+  <circle cx="360" cy="180" r="5" class="junction"/>
+  <circle cx="360" cy="280" r="5" class="junction"/>
+  <text x="398" y="238" class="label">4.7 kΩ</text>
+</svg>

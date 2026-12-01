@@ -22,35 +22,17 @@ REST counts from 0 and the web interface counts from 1. For example, **Heating t
 | 9 | Modulation level | Relative burner modulation | Yes |
 | 10 | Power | Estimate from the Slave device's modulation and the configured power range | Yes |
 
-The readings reported over OpenTherm depend on the Slave device. The sensor's connection status is available on the **Dashboard**, through [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics) or [REST](https://github.com/Laxilef/OTGateway/wiki/REST#default-sensor-ids).
-
 <a name="temperature-sensors"></a>
+<a name="connect-a-temperature-sensor"></a>
+<a name="temperature-sensor-setup"></a>
 
 ## Sensor types
 
-**Tested** refers to testing with OTGateway. Other Dallas models show their library support status.
+**Tested** refers to testing with OTGateway.
 
-| Sensor | Connection | Type | Sensor readings | Tested |
-| --- | --- | --- | --- | --- |
-| DS18B20 | Wired | Dallas | Temperature | Yes |
-| DS18S20 | Wired | Dallas | Temperature | [No; not recommended](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| DS1822 | Wired | Dallas | Temperature | [No; compatibility expected](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| DS1820 | Wired | Dallas | Temperature | [No; compatibility expected](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| MAX31820 | Wired | Dallas | Temperature | [No; compatibility expected](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| MAX31850 | Wired | Dallas | Temperature | [No; compatibility expected](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
-| NTC 10 kΩ | Wired | Analog | Temperature | Yes |
-| DHT11 | Wired | DHT11 | Temperature, relative humidity | Yes |
-| DHT22 | Wired | DHT22 | Temperature, relative humidity | Yes |
-| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
-| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Wireless | BLE | Temperature, relative humidity, battery level | Yes |
+### Common setup
 
-The [sensor setup instructions](#temperature-sensor-setup) are below.
-
-<a name="connect-a-temperature-sensor"></a>
-
-## Temperature sensor setup
-
-Tested models are listed in the [compatibility table](#sensor-types). GPIOs for wired sensors are shown on the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards). Adapter connectors have their own [pinout](https://github.com/Laxilef/OTGateway/wiki/Adapters#connection).
+GPIOs for wired sensors are shown on the [map for your ESP32 board](https://github.com/Laxilef/OTGateway/wiki/Boards). Adapter connectors have their own [pinout](https://github.com/Laxilef/OTGateway/wiki/Adapters#connection).
 
 1. Under **Sensors settings**, open **Indoor temp**, **Outdoor temp** or an unnamed entry for a new sensor.
 2. Give the sensor a distinct name and enable it.
@@ -63,44 +45,136 @@ Tested models are listed in the [compatibility table](#sensor-types). GPIOs for 
 
 | Source | What to configure |
 | --- | --- |
-| OpenTherm | The measurement reported by the Slave device. A probe wired to its outdoor sensor input uses **OpenTherm, outdoor temp**. |
+| [OpenTherm](#opentherm) | The measurement to use. |
 | [Dallas (1-Wire)](#dallas-1-wire) | The sensor's GPIO and address. |
 | [NTC 10 kΩ](#ntc-10k) | The analog GPIO connected to the sensor circuit. |
 | [DHT11 / DHT22](#dht11--dht22) | The sensor model and data GPIO. |
 | [Bluetooth](#bluetooth) | **BLE sensor** and the sensor's address. |
-| **Manual via MQTT/API** | Readings supplied through MQTT, REST or Home Assistant. |
+| [**Manual via MQTT/API**](#manual) | Readings from an external system through MQTT or REST. |
 
-> [!NOTE]
-> Dallas and DHT sensors need a GPIO that supports both input and output. For NTC, use an analog input. The GPIOs must not be used by OpenTherm, Ethernet or relays.
+### OpenTherm
+
+These sources use data received from the Slave device over OpenTherm. The available readings depend on the device's capabilities; no separate sensor connection to an ESP32 GPIO is required.
+
+**Type/source** selects the measurement. For an outdoor probe connected to the Slave device, the selection is **OpenTherm, outdoor temp**.
+
+The sensor's connection status is available on the **Dashboard**, through [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#default-sensor-topics) or [REST](https://github.com/Laxilef/OTGateway/wiki/REST#default-sensor-ids).
+
+| Reading | Meaning |
+| --- | --- |
+| **OpenTherm, outdoor temp** | Outdoor temperature reported by the Slave device. |
+| **OpenTherm, heating, temp** | Heating fluid temperature on the flow side. |
+| **OpenTherm, heating, return temp** | Heating fluid temperature returning from the heating circuit. |
+| **OpenTherm, DHW, temperature** | Primary domestic hot water temperature reading. |
+| **OpenTherm, DHW, temperature 2** | Additional domestic hot water temperature reading. |
+| **OpenTherm, DHW, flow rate** | Volume of water flowing through the DHW circuit per unit of time. |
+| **OpenTherm, channel 2, temp** | CH2 temperature; the channel's use depends on the device model. |
+| **OpenTherm, exhaust temp** | Exhaust gas temperature. |
+| **OpenTherm, heat exchanger temp** | Temperature of the device's heat exchanger. |
+| **OpenTherm, pressure** | Heating circuit pressure. |
+| **OpenTherm, modulation level** | Relative burner modulation, as a percentage. |
+| **OpenTherm, current power** | Calculated heat output from modulation and the configured boiler power limits. |
+| **OpenTherm, exhaust CO2** | CO₂ concentration in extracted air. |
+| **OpenTherm, exhaust fan speed** | Extract fan speed. |
+| **OpenTherm, supply fan speed** | Supply fan speed. |
+| **OpenTherm, solar storage temp** | Temperature of the solar system's storage tank. |
+| **OpenTherm, solar collector temp** | Solar collector temperature. |
+| **OpenTherm, setpoint fan speed** | Requested fan speed. |
+| **OpenTherm, current fan speed** | Actual fan speed. |
+| **OpenTherm, number of burner starts** | Burner start counter. |
+| **OpenTherm, number of burner starts (DHW)** | Burner starts for DHW heating. |
+| **OpenTherm, number of pump starts (heating)** | Starts of the Slave device's heating pump. |
+| **OpenTherm, number of pump starts (DHW)** | Starts of the Slave device's DHW pump. |
+| **OpenTherm, number of burner operating hours** | Accumulated burner operating time, in hours. |
+| **OpenTherm, number of burner operating hours (DHW)** | Burner operating hours in DHW mode. |
+| **OpenTherm, number of pump operating hours (heating)** | Operating hours of the Slave device's heating pump. |
+| **OpenTherm, number of pump operating hours (DHW)** | Operating hours of the Slave device's DHW pump. |
+| **OpenTherm, number of cooling hours** | Device operating hours in cooling mode. |
 
 ### Dallas (1-Wire)
 
-In the sensor's card, **Type/source** is set to **DALLAS sensor** and **GPIO** to the connected pin. The default **Sensor address** enables discovery; a specific address identifies a probe on a shared bus.
+Wired Dallas sensors measure temperature only.
 
-Several Dallas sensors can share one bus. Each needs its own entry with the same **GPIO** and its own 8-byte **Sensor address**.
+| Model | Tested |
+| --- | --- |
+| DS18B20 | Yes |
+| DS18S20 | [No; not recommended](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1822 | [No; listed as supported](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| DS1820 | [No; listed as supported](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31820 | [No; listed as supported](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+| MAX31850 | [No; listed as supported](https://github.com/milesburton/Arduino-Temperature-Control-Library#-supported-devices) |
+
+> [!IMPORTANT]
+> The data GPIO must support input and output and must not be used by other functions.
+
+![DS18B20 connected to ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dallas-wiring.svg)
+
+On the diagram, `3V3` is the **3.3 V** supply, `VDD` the sensor's power pin, `DQ` the data line and `GND` ground. A **4.7 kΩ** resistor is needed between `DQ` and `3V3`; a ready-made module may already have it. Connect the pins according to the markings on your sensor or module.
+
+In the sensor settings, select **DALLAS sensor** under **Type/source** and specify the connected pin in **GPIO**.
+
+With the sensor enabled, an empty **Sensor address** or `00:00:00:00:00:00:00:00` lets automatic discovery choose and save the first free address on the bus. Discovery runs in the background after the settings are saved, so the address may not appear immediately. Reloading the page shows the found address in the sensor settings.
+
+Each probe on the shared bus needs a separate sensor configuration:
+
+- **GPIO** — the same pin for all sensors on this bus.
+- **Sensor address** — the corresponding probe's own 8-byte address.
+
+> [!TIP]
+> To link addresses to rooms, new probes can be connected and configured one at a time, using clear names from the start.
 
 <a name="ntc-10k"></a>
 
 ### NTC 10 kΩ
 
-This connection needs an NTC rated **10 kΩ at 25 °C**, with a **B3950** characteristic, and a standard **10 kΩ** resistor.
+An analog NTC rated **10 kΩ at 25 °C**, with a **B3950** characteristic, has been tested for temperature measurement. The connection also needs a standard **10 kΩ** resistor.
+
+For NTC, use an **analog** input that is not used by other functions.
 
 ![NTC 10 kΩ connected to an ESP32 analog input](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/ntc-wiring-en.svg)
 
-The GPIO connects to the junction between the resistor and NTC. In the sensor's card, **Type/source** is set to **NTC sensor**, with the analog pin number in **GPIO**.
+The GPIO connects to the junction between the resistor and NTC. In the sensor settings, select **NTC sensor** under **Type/source** and specify the analog pin number in **GPIO**.
 
 ### DHT11 / DHT22
 
-In the sensor's card, **Type/source** is set to **DHT11 sensor** or **DHT22 sensor**, and **GPIO** to the data pin. Each sensor provides temperature and relative humidity.
+| Model | Readings | Tested |
+| --- | --- | --- |
+| DHT11 | Temperature and relative humidity | Yes |
+| DHT22 | Temperature and relative humidity | Yes |
+
+In the sensor settings, select **DHT11 sensor** or **DHT22 sensor** under **Type/source** and specify the data pin in **GPIO**.
+
+> [!IMPORTANT]
+> The data GPIO must support input and output and must not be used by other functions.
+
+![DHT11 and DHT22 connected to ESP32](https://raw.githubusercontent.com/wiki/Laxilef/OTGateway/assets/wiki/dht-wiring.svg)
+
+On the diagram, `3V3` is the **3.3 V** supply, `VCC` the sensor's power pin, `DATA` the data line and `GND` ground. A **4.7 kΩ** resistor is needed between `DATA` and `3V3`; a ready-made module may already have it. Connect the pins according to the markings on your sensor or module.
 
 ### Bluetooth
 
-In the sensor's card, **Type/source** is set to **BLE sensor**, with the thermometer's MAC address in **Sensor address**. A BLE-capable build is required, and the sensor must use a supported advertising format: ATC1441, PVVX or unencrypted BTHome v2.
+> [!CAUTION]
+> The sensors in the table were tested with [PVVX firmware](https://github.com/pvvx/ATC_MiThermometer). Operation with other firmware is not guaranteed.
 
-The Xiaomi Bluetooth thermometers in the table were tested with [PVVX firmware](https://github.com/pvvx/ATC_MiThermometer). Operation with other firmware is not guaranteed.
+| Model | Readings | Tested |
+| --- | --- | --- |
+| [Xiaomi Mijia (LYWSD03MMC)](https://www.mi.com/nl/product/mi-temperature-and-humidity-monitor-2/specs/) | Temperature, relative humidity, battery level | Yes |
+| [Xiaomi Mijia (MJWSD05MMC)](https://www.mi.com/global/product/xiaomi-smart-temperature-and-humidity-monitor-3/specs/) | Temperature, relative humidity, battery level | Yes |
+
+A Bluetooth-capable build is required. The sensor must send readings in one of these formats:
+
+- ATC1441;
+- PVVX;
+- BTHome v2 without encryption.
+
+In the sensor settings, select **BLE sensor** under **Type/source** and enter the thermometer's MAC address in **Sensor address**.
 
 > [!IMPORTANT]
 > Bluetooth scanning pauses while a client is connected to the OTGateway access point. BLE updates resume after all clients disconnect from the access point.
+
+### MANUAL
+
+Readings from an external system use **Manual via MQTT/API** under **Type/source**. Updates are described in the [MQTT](https://github.com/Laxilef/OTGateway/wiki/MQTT#work-with-a-sensor-over-mqtt) and [REST](https://github.com/Laxilef/OTGateway/wiki/REST#supply-a-reading-from-another-system) guides.
 
 <a name="choose-a-purpose"></a>
 
@@ -114,7 +188,7 @@ The purpose connects a sensor reading to a controller or circuit.
 
 ## Reading correction and filtering
 
-These settings are in each sensor's card under **Sensors settings**.
+Each sensor's correction and filtering parameters are available under **Sensors settings**.
 
 ### Correction of values
 
