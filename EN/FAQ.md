@@ -16,7 +16,7 @@ The [compatibility table](https://github.com/Laxilef/OTGateway/wiki/Boards) list
 
 ### Why is Ethernet missing from Network settings?
 
-Ethernet requires a supported build: `s3_mini`, `esp32_c6_ethernet` or `thrm_one`. The standard `esp32_c6` build has Bluetooth support instead. The [board table](https://github.com/Laxilef/OTGateway/wiki/Boards) lists interface support; the firmware and filesystem images must match.
+Ethernet can only be selected in builds that support it. The [board table](https://github.com/Laxilef/OTGateway/wiki/Boards) lists interfaces and build names; the firmware and filesystem images must match.
 
 ### Will Wi-Fi take over if I unplug the Ethernet cable?
 

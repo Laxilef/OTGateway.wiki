@@ -59,9 +59,12 @@ The build for your [PlatformIO board environment](https://github.com/Laxilef/OTG
 
 1. Download the firmware and filesystem images for your board from the [same release](https://github.com/Laxilef/OTGateway/releases).
 2. On the **Upgrade** page, select the files in **Firmware** and **Filesystem**, then click **Upgrade**. Wait for writing to finish and the ESP32 to restart. For serial flashing, use the addresses given in the selected release's instructions.
-3. Reopen the web interface and reload the page so the browser uses the new scripts. If replacing the filesystem reset the network settings, connect to the OTGateway access point and configure Wi-Fi.
+3. Reopen the web interface and reload the page so the browser uses the new scripts. After replacing the filesystem, [restore your settings from the backup](#restore-the-settings).
 
 The filesystem contains the web pages and scripts. Both images need to be updated together so that their versions match.
+
+> [!NOTE]
+> Network settings and the API token are stored separately from the filesystem and survive a filesystem update. Other settings return to their defaults. The **ERASE** button clears the entire flash memory, including ALL settings.
 
 <a name="backup-update-and-restore"></a>
 

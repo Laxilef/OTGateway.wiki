@@ -13,7 +13,7 @@ OTGateway connects to your local network over Wi-Fi or Ethernet. You can choose 
 
 ### Wi-Fi
 
-**Network settings → Wi-Fi → WiFi settings** lets you select your home network from the scan results or enter its SSID and password. A **Channel** value of `0` enables automatic selection. Saving the settings starts the connection process.
+**Network settings → Connect to Wi-Fi** lets you select your home network from the scan results or enter its SSID and password. A **Channel** value of `0` enables automatic selection. Saving the settings starts the connection process.
 
 Once connected, the web interface is available at the address assigned by your router. Its main page shows the active connection, IP address and, for Wi-Fi, SSID and signal strength.
 
@@ -21,7 +21,7 @@ Once connected, the web interface is available at the address assigned by your r
 
 The ESP32 starts its access point when no Wi-Fi SSID is configured. If a configured Wi-Fi connection remains unavailable, the access point starts after about 3 minutes. Wi-Fi connection attempts continue while the access point is running.
 
-The network settings are available at `http://192.168.4.1` through this access point. Its SSID, password and channel can be changed under **AP settings**. Changed access point parameters take effect the next time the access point starts.
+The network settings are available at `http://192.168.4.1` through this access point. Its SSID, password and channel can be changed under **Network settings → Fallback access point**. Changed access point parameters take effect the next time the access point starts.
 
 After the home-network connection has been available for 15 seconds, OTGateway stops the access point once no clients remain connected to it. Saving Wi-Fi connection settings keeps a running access point available during reconnection.
 
@@ -34,31 +34,48 @@ An access point provides local setup access; it does not count as a connection t
 
 #### Supported builds
 
-Ethernet is available in `s3_mini`, `esp32_c6_ethernet` and `thrm_one`. The `esp32_c6_ethernet` and `thrm_one` builds have no Bluetooth support; the standard `esp32_c6` build supports Bluetooth but has no Ethernet. The [board table](https://github.com/Laxilef/OTGateway/wiki/Boards) lists the available builds.
+Ethernet support depends on the build and controller: W5500 uses SPI, while LAN8720 uses RMII. The [board table](https://github.com/Laxilef/OTGateway/wiki/Boards) lists the available builds and interfaces.
 
-In builds without Ethernet support, the Ethernet settings and connection option are hidden.
+In builds without Ethernet support, the section shows a message and Ethernet cannot be selected as the connection method.
 
 #### Module wiring and setup
 
-Ethernet requires a **W5500 SPI module**. Its power and ground connections must follow the module and ESP32 board documentation. All 6 signals below require suitable free GPIOs. The `s3_mini` and `esp32_c6_ethernet` builds have no default W5500 GPIO assignments. GPIOs already used by OpenTherm, sensors or other configured functions are unavailable for the module.
+Power and ground connections must follow the module and ESP32 board documentation. GPIOs already used by OpenTherm, sensors or other configured functions are unavailable for the module.
 
-| W5500 signal | **Network settings** field | ESP32 direction |
-| --- | --- | --- |
-| SCK / CLK | SPI clock GPIO | Output |
-| MOSI | SPI MOSI GPIO | Output |
-| MISO | SPI MISO GPIO | Input |
-| CS / SCS | SPI CS GPIO | Output |
-| INT / IRQ | Interrupt GPIO | Input |
-| RST / RESET | Reset GPIO | Output |
+1. While the device is still accessible over Wi-Fi, **Network settings → Ethernet** lets you choose the **Controller** and configure [W5500](#w5500) or [LAN8720](#lan8720) as described below. Only controllers supported by the build are listed.
+2. With the Ethernet cable connected, **Static settings** lets you keep **Use DHCP** enabled or enter a static address. Then select **Connection method → Ethernet** and click **Save**.
+3. Reconnection starts after about 5 seconds. The web interface is then available at the Ethernet interface address, which can be found in your router's client list if needed.
+4. On the main page, **Connection** should show **Ethernet**. Wi-Fi SSID and signal rows are hidden in this mode.
 
-> [!NOTE]
-> The `thrm_one` build has these GPIOs assigned: SCK — 22, MOSI — 20, MISO — 21, CS — 23, IRQ — 19, RESET — 18.
+#### W5500
 
-1. While still connected through Wi-Fi, open **Network settings → Ethernet**. Enter and save all 6 GPIOs matching your wiring. IRQ and reset are required too.
-2. Connect the W5500 to your router or switch with an Ethernet cable.
-3. Under **Network settings**, choose DHCP or enter the static address settings described below. Select **Connection method → Ethernet** and save.
-4. Allow about 5 seconds for reconnection, then open the address assigned to the Ethernet interface. Check the router's client list if needed.
-5. On the web interface's main page, check that **Connection** is **Ethernet**. Wi-Fi SSID and signal rows are hidden in this mode.
+W5500 requires GPIO assignments for CLK, MOSI, MISO and CS. The interrupt and reset GPIOs are optional: their fields can remain empty if these lines are not connected.
+
+| W5500 signal | **W5500 settings** field | ESP32 direction | Required |
+| --- | --- | --- | --- |
+| SCK / CLK | **SPI CLK GPIO** | Output | Yes |
+| MOSI | **SPI MOSI GPIO** | Output | Yes |
+| MISO | **SPI MISO GPIO** | Input | Yes |
+| CS / SCS | **SPI CS GPIO** | Output | Yes |
+| INT / IRQ | **IRQ GPIO** | Input | No |
+| RST / RESET | **RST GPIO** | Output | No |
+
+#### LAN8720
+
+LAN8720 is supported on boards with the classic ESP32. RMII data lines use fixed chip pins according to the board schematic.
+
+| LAN8720 signal | **LAN8720 settings** field | ESP32 direction | Required |
+| --- | --- | --- | --- |
+| MDC | **MDC GPIO** | Output | Yes |
+| MDIO | **MDIO GPIO** | Input and output | Yes |
+| REF_CLK | **RMII clock** | Input or output | Yes |
+| Power / reset | **Power/reset GPIO** | Output | No |
+
+**PHY address** sets the LAN8720 address on the board, from `0` to `31`.
+
+Under **RMII clock**, `GPIO0 IN` means the ESP32 receives the clock signal; `GPIO0 OUT`, `GPIO16 OUT` or `GPIO17 OUT` means the ESP32 outputs it on the selected GPIO. The mode must match the board schematic.
+
+If the power/reset line is not used, **Power/reset GPIO** can remain empty.
 
 #### Switching and connection failures
 
@@ -71,7 +88,7 @@ If Ethernet cannot start because the build lacks support, the GPIO configuration
 
 ### DHCP and static address
 
-**Use DHCP** is enabled by default. With DHCP disabled, **IP**, **Gateway**, **Subnet** and **DNS** define the static address settings for your local network. These settings are shared by Wi-Fi and Ethernet, so switching between networks may require changes.
+**Use DHCP** is enabled by default under **Network settings → Static settings**. With DHCP disabled, **IP**, **Gateway**, **Subnet** and **DNS** define the static address settings for your local network. These settings are shared by Wi-Fi and Ethernet, so switching between networks may require changes.
 
 Saving changed network settings schedules reconnection after about 5 seconds. The old browser address can stop responding if the connection method or IP address changes. After reconnection, the web interface is available at the new address.
 
@@ -85,10 +102,18 @@ The [REST reference](https://github.com/Laxilef/OTGateway/wiki/REST#network) des
 
 #### Authentication
 
-**Portal settings** provides **Login**, **Password** and **Require authentication**. With authentication enabled and credentials set, the control and settings pages request them when accessed through the home network.
+**Portal settings** provides **Login**, **Password** and **Require authentication**. With authentication enabled and a password set, the web interface, including the **Dashboard**, and the REST API require authentication.
 
 > [!TIP]
-> HTTP authentication is not required through OTGateway's own access point; its password is set separately under **AP settings**.
+> HTTP authentication is not required through OTGateway's own access point; its password is set separately under **Network settings → Fallback access point**.
+
+#### API token
+
+Under **Portal settings**, **API token** provides access to the REST API without the web interface login and password. A token is generated automatically; you can enter your own value of 32 hexadecimal characters (`0–9`, `a–f`, `A–F`) and click **Save**.
+
+**Refresh** generates and immediately saves a new token, revoking the previous one. There is no need to click **Save** for the generated token.
+
+Requests pass the token in the `Authorization: Bearer <token>` header. Usage and restrictions are described in the [REST reference](https://github.com/Laxilef/OTGateway/wiki/REST#authentication).
 
 ## System settings
 

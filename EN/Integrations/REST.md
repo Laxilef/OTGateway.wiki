@@ -10,27 +10,36 @@ Length limits are specified for ASCII text.
 
 | Method | Path | Authentication | Request or response |
 | --- | --- | --- | --- |
-| GET | `/api/info` | No | Device, network, build and memory information |
-| GET | `/api/vars` | No | OTGateway status, OpenTherm link status and Slave device data |
-| POST | `/api/vars` | Yes | One or more actions as JSON, up to 1536 characters. Returns the state |
-| GET | `/api/sensors` | Yes | Array of sensor names. Add `?detailed=1` to include each sensor’s readings and connection status |
-| GET | `/api/sensor?id=N` | Yes | Settings for sensor ID `N` |
-| POST | `/api/sensor?id=N` | Yes | Update settings for sensor ID `N` as JSON, up to 1024 characters |
-| GET | `/api/sensor/value?id=N` | Yes | Current readings and connection status for sensor ID `N` |
-| POST | `/api/sensor/value?id=N` | Yes | Supply a measurement for an enabled MANUAL sensor, up to 64 characters; [formats](#write-a-manual-reading) |
-| GET | `/api/settings/<section>` | Yes | One of the 11 [settings objects](#settings) |
-| POST | `/api/settings/<section>` | Yes | Update one settings object as JSON, up to 3072 characters |
-| GET | `/api/network/settings` | Yes | Configured network settings, including credentials |
-| POST | `/api/network/settings` | Yes | Update network settings as JSON, up to 1024 characters |
-| GET | `/api/network/scan` | Yes | Start or poll a Wi-Fi scan, then retrieve the result array |
-| GET | `/api/backup/save` | Yes | Download a JSON configuration backup |
-| POST | `/api/restart` | Yes | Schedule a restart, no body |
-| POST | `/api/upgrade` | Yes | Upload firmware or filesystem images as `multipart/form-data`; [details](#update-through-the-api) |
-| GET | `/api/coredump` | Yes | Download the stored ESP-IDF core dump as binary |
+| GET | `/api/info` | HTTP, token | Device, network, build and memory information |
+| GET | `/api/vars` | HTTP, token | OTGateway status, OpenTherm link status and Slave device data |
+| POST | `/api/vars` | HTTP, token | One or more actions as JSON, up to 1536 characters. Returns the state |
+| GET | `/api/sensors` | HTTP, token | Array of sensor names. Add `?detailed=1` to include each sensor’s readings and connection status |
+| GET | `/api/sensor?id=N` | HTTP, token | Settings for sensor ID `N` |
+| POST | `/api/sensor?id=N` | HTTP, token | Update settings for sensor ID `N` as JSON, up to 1024 characters |
+| GET | `/api/sensor/value?id=N` | HTTP, token | Current readings and connection status for sensor ID `N` |
+| POST | `/api/sensor/value?id=N` | HTTP, token | Supply a measurement for an enabled MANUAL sensor, up to 64 characters; [formats](#write-a-manual-reading) |
+| GET | `/api/settings/<section>` | HTTP, token | One of the 11 [settings objects](#settings) |
+| POST | `/api/settings/<section>` | HTTP, token | Update one settings object as JSON, up to 3072 characters |
+| GET | `/api/network/settings` | HTTP, token | Configured network settings, including credentials |
+| POST | `/api/network/settings` | HTTP, token | Update network settings as JSON, up to 1024 characters |
+| GET | `/api/network/scan` | HTTP, token | Start or poll a Wi-Fi scan, then retrieve the result array |
+| GET | `/api/backup/save` | HTTP, token | Download a JSON configuration backup |
+| POST | `/api/restart` | HTTP, token | Schedule a restart, no body |
+| POST | `/api/portal/token_refresh` | HTTP, token | Create a new API token, no request body; [details](#refresh-the-api-token) |
+| POST | `/api/upgrade` | HTTP | Upload firmware or filesystem images as `multipart/form-data`; [details](#update-through-the-api) |
+| GET | `/api/coredump` | HTTP, token | Download the stored ESP-IDF core dump as binary |
 
 ### Authentication
 
-In the **Authentication** column, **Yes** means the endpoint uses the web interface access settings. When authentication is enabled and a password is set, send the username and password using HTTP Basic. **No** means the endpoint is available without authentication.
+The **Authentication** column lists the supported methods:
+
+- **HTTP** — HTTP Basic, using the web interface username and password.
+- **Token** — Bearer, using the [API token](#api-token) in the `Authorization: Bearer <token>` header.
+
+Authentication is required when **Require authentication** is enabled under **Portal settings** and a password is set.
+
+> [!CAUTION]
+> The `/api/upgrade` endpoint accepts only username and password authentication (HTTP Basic) for firmware and filesystem uploads!
 
 Requests through OTGateway's own access point are accepted without authentication when the ESP32 identifies that interface.
 
@@ -48,14 +57,15 @@ If you only need the HTTP status, append `?noresponse` when posting device setti
 | Status | Meaning |
 | --- | --- |
 | `200 OK` | Successful read, or a settings/action request that left the state unchanged |
-| `201 Created` | Settings changed, an action was queued, or a MANUAL measurement was accepted. Repeating a measurement still returns `201` |
+| `201 Created` | Settings changed, an action was queued, a MANUAL measurement was accepted, or a new API token was created. Repeating a measurement still returns `201` |
 | `202 Accepted` | Restart scheduled, at least 1 OTA image successfully written, or Wi-Fi scan still running, depending on the route |
 | `400 Bad Request` | Missing/malformed JSON, empty update, missing sensor ID, unacceptable measurement, or an OTA request without a `fw` or `fs` file field |
-| `401 Unauthorized` | The route requires portal authentication. Supply your portal username and password |
+| `401 Unauthorized` | Authentication is missing or failed. Supply your portal username and password or a valid API token; OTA accepts only the username and password |
 | `404 Not Found` | Unknown settings section, invalid or unavailable sensor ID, absent core dump, or a fresh scan has just been started |
 | `406 Not Acceptable` | OTA attempt completed without any successfully written images |
 | `409 Conflict` | Wi-Fi scan requested while Ethernet is selected in network settings, or another OTA upload is already in progress |
 | `413 Content Too Large` | Request body exceeded the limit for that route |
+| `500 Internal Server Error` | The new API token could not be saved |
 | `503 Service Unavailable` | A restart is pending/active or an upgrade is in progress. Configuration, sensor, action and restart writes are blocked during this time |
 
 <a name="otgateway-and-opentherm-slave-state"></a>
@@ -155,13 +165,10 @@ Example response from `GET /api/vars` with temperatures in °C. OTGateway reques
 
 ## Device information
 
-Example response from `GET /api/info` for an ESP32-S3 connected to Wi-Fi, using a build with Ethernet support.
+Example response from `GET /api/info` for an ESP32-S3 connected to Wi-Fi.
 
 ```jsonc
 {
-  "features": {
-    "ethernet": true                 // Ethernet support is compiled in
-  },
   "system": {
     "reset_reason": "...",           // Reason for the last reset
     "uptime": 3600                   // ESP32 uptime, s
@@ -241,15 +248,30 @@ GET returns a settings section; POST to the same URL changes its settings. The r
 
 ```jsonc
 {
-  "auth": true,            // Require authentication
-  "login": "user",         // Portal username
-  "password": "password",  // Portal password
-  "mdns": true             // Use mDNS
+  "auth": true,                                       // Require authentication
+  "login": "user",                                    // Portal username
+  "password": "password",                             // Portal password
+  "mdns": true,                                       // Use mDNS
+  "api_token": "0123456789abcdef0123456789abcdef"     // Bearer authentication token
 }
 ```
 
+#### API token
+
+The `api_token` field accepts 32 hexadecimal characters. Token setup is described in [basic settings](https://github.com/Laxilef/OTGateway/wiki/Settings#api-token).
+
+#### Refresh the API token
+
+`POST /api/portal/token_refresh` with no body creates and immediately saves a new token. The previous token stops working. A successful response returns HTTP `201`:
+
+```json
+{"api_token":"0123456789abcdef0123456789abcdef"}
+```
+
+HTTP `500` means the token could not be saved. HTTP `503` is returned during a firmware update or while a restart is pending.
+
 > [!WARNING]
-> Web interface, MQTT and Wi-Fi settings responses contain saved passwords. Remove the passwords before sharing a response.
+> Web interface, MQTT and Wi-Fi settings responses contain saved passwords and the API token. These credentials must be removed before sharing a response.
 
 ### OpenTherm — `/api/settings/opentherm`
 
@@ -440,44 +462,64 @@ The Equitherm coefficients are described under [Curve parameters](https://github
 
 ```jsonc
 {
-  "hostname": "otgateway",           // Device name on the local network
-  "use_dhcp": true,                  // Get network settings from the router
-  "static_config": {                 // Static network configuration
-    "ip": "192.0.2.10",              // Device IP address
-    "gateway": "192.0.2.1",          // Network gateway address
-    "subnet": "255.255.255.0",       // Subnet mask
-    "dns": "192.0.2.1"               // DNS server address
+  "hostname": "otgateway",             // Device name on the local network
+  "type": 2,                           // 2: Wi-Fi; 3: Ethernet
+  "static_config": {                   // IP connection settings
+    "dhcp": true,                      // Get network settings from the router
+    "ip": "192.0.2.10",                // Device IP address
+    "gateway": "192.0.2.1",            // Network gateway address
+    "subnet": "255.255.255.0",         // Subnet mask
+    "dns": "192.0.2.1"                 // DNS server address
   },
   "wifi": {
-    "ap": {                          // OTGateway access point
-      "ssid": "example-ap",          // Access point name
-      "password": "example-password", // Access point password
-      "channel": 6                   // Access point channel
+    "ap": {                            // OTGateway access point
+      "ssid": "example-ap",            // Access point name
+      "password": "example-password",  // Access point password
+      "channel": 6                     // Access point channel
     },
-    "sta": {                         // Wi-Fi network connection
-      "ssid": "example-network",     // Wi-Fi network name
-      "password": "",                // Wi-Fi network password
-      "channel": 0                   // 0: automatic channel selection
+    "sta": {                           // Wi-Fi network connection
+      "ssid": "example-network",       // Wi-Fi network name
+      "password": "",                  // Wi-Fi network password
+      "channel": 0                     // 0: automatic channel selection
     }
   },
-  "ethernet": {                      // Present only in Ethernet-enabled builds
-    "gpio": {
-      "clk": 255,                    // SPI clock GPIO
-      "mosi": 255,                   // SPI MOSI GPIO
-      "miso": 255,                   // SPI MISO GPIO
-      "cs": 255,                     // Chip select GPIO
-      "irq": 255,                    // Interrupt GPIO
-      "rst": 255                     // Reset GPIO
-    },
-    "configured": false              // Read-only: all 6 GPIOs are valid
-  },
-  "type": 2                          // 2: Wi-Fi; 3: Ethernet
+  "ethernet": {                        // Present only in Ethernet-enabled builds
+    "type": 1,                         // 1: W5500
+    "w5500": {
+      "clk": 255,                      // SPI clock GPIO
+      "mosi": 255,                     // SPI MOSI GPIO
+      "miso": 255,                     // SPI MISO GPIO
+      "cs": 255,                       // Chip select GPIO
+      "irq": 255,                      // Interrupt GPIO; optional
+      "rst": 255                       // Reset GPIO; optional
+    }
+  }
 }
 ```
 
-Ethernet GPIOs are unassigned (`255`) in this example. Use integer GPIO numbers; `255` or an empty string clears an assignment. `ethernet.configured` checks that all 6 GPIOs are valid.
+Use integer GPIO numbers; `255` or an empty string clears an assignment.
 
-`type` selects Wi-Fi (`2`) or Ethernet (`3`). Builds without Ethernet support omit `ethernet` and do not accept `type: 3`. `features.ethernet` is present only in Ethernet-enabled builds.
+`type` selects Wi-Fi (`2`) or Ethernet (`3`), while `ethernet.type` selects the Ethernet controller: `0` — none, `1` — W5500, `2` — LAN8720. Available controllers depend on the build; the response includes the corresponding `w5500` and `lan8720` objects. Builds without Ethernet support omit `ethernet`.
+
+LAN8720 uses the `ethernet.lan8720` settings. Example for the WT32-ETH01 board:
+
+```jsonc
+{
+  "type": 3,            // 3: Ethernet
+  "ethernet": {
+    "type": 2,          // 2: LAN8720
+    "lan8720": {
+      "mdc": 23,        // MDC GPIO
+      "mdio": 18,       // MDIO GPIO
+      "power": 16,      // Power/reset GPIO; optional
+      "phy_addr": 1,    // PHY address: 0–31
+      "clock_mode": 0   // External clock signal on GPIO0
+    }
+  }
+}
+```
+
+`clock_mode` values: `0` — GPIO0 IN, `1` — GPIO0 OUT, `2` — GPIO16 OUT, `3` — GPIO17 OUT. With `IN`, the ESP32 receives the clock signal; with `OUT`, it provides the signal. These settings must match the board's wiring.
 
 The active interface appears as `connection_type` in `/api/info` and `/api/vars`: `wifi`, `ethernet`, `wifi-ap` or `none`. The fallback access point (`wifi-ap`) does not count as a network connection: `connected` is `false` and the uplink address fields are empty. See [network setup](https://github.com/Laxilef/OTGateway/wiki/Settings#network).
 
@@ -705,7 +747,7 @@ Read the current state and confirm that `slave.connected` is `true`.
 Under `master.heating`, check the target mode and its limits. With `smart_control = true`, the target is indoor temperature (PID, Equitherm or the Slave device's native weather compensation). With `false`, it is heating fluid temperature. The allowed range is given by `min_temp` and `max_temp`.
 
 ```sh
-curl 'http://gateway.example/api/vars'
+curl --user 'user:password' 'http://gateway.example/api/vars'
 ```
 
 This example uses direct control (`smart_control: false`) and metric units. To set a flow temperature of 50 °C, send the `target` field. The value must be within the displayed range.
@@ -773,7 +815,7 @@ curl --user 'user:password' -i -H 'Content-Type: application/json' \
 After the next OpenTherm exchange, read the state with:
 
 ```sh
-curl 'http://gateway.example/api/vars'
+curl --user 'user:password' 'http://gateway.example/api/vars'
 ```
 
 If `slave.connected` is `true`, check the corresponding fields for the action you requested:
@@ -836,10 +878,12 @@ curl --user 'user:password' -H 'Content-Type: application/json' \
 Check the returned `enabled`, `type`, `purpose` and `slug`. Send the reading in
 the device's units, then read it back using the same sensor ID.
 
+This example sends the reading with an API token: replace `<token>` with the value from **Portal settings**.
+
 ```sh
-curl --user 'user:password' -H 'Content-Type: application/json' \
+curl -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
   -d '{"value":21.5}' 'http://gateway.example/api/sensor/value?id=11'
-curl --user 'user:password' 'http://gateway.example/api/sensor/value?id=11'
+curl -H 'Authorization: Bearer <token>' 'http://gateway.example/api/sensor/value?id=11'
 ```
 
 The same reading can be sent as a form field or as the number itself:
