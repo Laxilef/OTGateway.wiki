@@ -706,9 +706,11 @@ The purpose determines where a reading is used, for example in the indoor or out
 
 ### Sensor readings
 
-Every REST reading object includes `connected` (boolean) and `signal_quality` (percentage).
-The remaining fields depend on the configured type. A disconnected sensor can retain its last
-value or show its initial value.
+Every REST reading object includes `connected` (boolean) and `signal_quality` (percentage). The remaining fields depend on the configured type.
+
+> [!CAUTION]
+> The measurement fields listed below contain **`null`** before the first reading and after a disconnection is detected.
+> If a sensor reports several readings (_values or measured quantities_), an individual field can be **`null`** even with `connected: true`, until that reading is received from the sensor.
 
 | Type | Additional reading fields |
 | --- | --- |

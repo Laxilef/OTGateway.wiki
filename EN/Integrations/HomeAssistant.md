@@ -19,6 +19,9 @@ The default discovery prefix is `homeassistant`. **HomeAssistant discovery prefi
 
 Discovery refresh after Home Assistant restarts requires its [Birth message](https://www.home-assistant.io/integrations/mqtt/#birth-and-last-will-messages) to use the topic `<discovery_prefix>/status` and payload `online`.
 
+> [!NOTE]
+> When **HomeAssistant Discovery** is disabled, the discovered device needs to be removed manually in Home Assistant: **Settings → Devices & services → Devices** → _your OTGateway device_ → **⋮ → Remove device → Remove**. The **⋮** menu is in **Device info**.
+
 After a prefix change, this OTGateway's old retained `config` messages are cleared from the broker manually.
 
 ## Report a temperature sensor

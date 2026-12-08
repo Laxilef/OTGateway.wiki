@@ -40,6 +40,8 @@ GPIOs for wired sensors are shown on the [map for your ESP32 board](https://gith
 4. Choose the [**Purpose**](#sensor-purpose) and save its settings.
 5. Check the reading and connection status on the **Dashboard**. For a heating control input, also check the combined indoor or outdoor temperature that OTGateway uses.
 
+The **Dashboard** shows only readings that have been received. A connection to a combined sensor does not mean that all readings are available: for example, it may have reported only humidity or battery level.
+
 > [!NOTE]
 > Enabling or disabling a sensor, or changing its type, GPIO or address, clears its readings and filter history. The sensor then waits for new data from its source.
 
@@ -232,6 +234,8 @@ Here:
 - $\mathrm{factor}$ is **Filtration factor**.
 
 For example, the reading was **20 °C** and the next measurement is **22 °C**. With a factor of **0.1**, the first update gives **20.2 °C**; with **1**, it immediately gives **22 °C**. If new measurements stay at **22 °C**, the filter gradually brings the reading towards them.
+
+When connection is lost, readings are cleared; the first reading after reconnection is used without smoothing.
 
 > [!NOTE]
 > Correction and filtering do not apply to **Manual via MQTT/API** or **Heating, setpoint temp**.

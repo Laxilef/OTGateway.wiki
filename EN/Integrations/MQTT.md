@@ -217,7 +217,7 @@ Readings are published for enabled sensors with a name, type and purpose.
 
 | Topic | Access | Applies to | Payload |
 | --- | --- | --- | --- |
-| `<prefix>/sensors/<slug>/connected` | RO | All publishing sensors | `true` or `false`. A disconnected sensor may retain its last measurement |
+| `<prefix>/sensors/<slug>/connected` | RO | All publishing sensors | `true` or `false` |
 | `<prefix>/sensors/<slug>/value` | RO | OpenTherm, OTGateway heating setpoint, Dallas, NTC, MANUAL | Primary measurement in the sensor's units |
 | `<prefix>/sensors/<slug>/temperature` | RO | Bluetooth, DHT11, DHT22 | °C or °F |
 | `<prefix>/sensors/<slug>/humidity` | RO | Bluetooth, DHT11, DHT22 | Relative humidity, % |
@@ -225,6 +225,10 @@ Readings are published for enabled sensors with a name, type and purpose.
 | `<prefix>/sensors/<slug>/rssi` | RO | Bluetooth | Radio signal strength, dBm |
 | `<prefix>/sensors/<slug>/signal_quality` | RO | Bluetooth, Dallas, DHT11, DHT22 | Signal quality, 0–100% |
 | `<prefix>/sensors/<slug>/value/set` | WO | Enabled MANUAL sensors only | Reading in the units for the sensor’s purpose. Zero is valid. OTGateway stores the number directly, without calibration or filtering |
+
+> [!CAUTION]
+> Before the first measurement and after a disconnection is detected, the value topic publishes **`null`**.
+> If a sensor reports several readings (_values or measured quantities_), an individual reading can be **`null`** even when `<prefix>/sensors/<slug>/connected` = `true`, until that reading is received from the sensor.
 
 Sensor readings refresh on change and about every 5 minutes while
 unchanged.

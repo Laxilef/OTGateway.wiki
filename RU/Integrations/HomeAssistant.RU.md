@@ -19,6 +19,9 @@ OTGateway передаёт показания и принимает команд
 
 Для обновления Discovery после перезапуска Home Assistant его [Birth-сообщение](https://www.home-assistant.io/integrations/mqtt/#birth-and-last-will-messages) должно использовать топик `<discovery_prefix>/status` и сообщение `online`.
 
+> [!NOTE]
+> При отключении **HomeAssistant Discovery** созданное устройство необходимо удалить вручную в Home Assistant: **Настройки → Устройства и службы → Устройства** → _ваше устройство OTGateway_ → **⋮ → Удалить устройство → Удалить**. Меню **⋮** находится в блоке информации об устройстве.
+
 После смены префикса старые retained-сообщения `config` этого OTGateway удаляются из брокера вручную.
 
 ## Передача температуры из Home Assistant в OTGateway
