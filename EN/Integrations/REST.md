@@ -708,10 +708,6 @@ The purpose determines where a reading is used, for example in the indoor or out
 
 Every REST reading object includes `connected` (boolean) and `signal_quality` (percentage). The remaining fields depend on the configured type.
 
-> [!CAUTION]
-> The measurement fields listed below contain **`null`** before the first reading and after a disconnection is detected.
-> If a sensor reports several readings (_values or measured quantities_), an individual field can be **`null`** even with `connected: true`, until that reading is received from the sensor.
-
 | Type | Additional reading fields |
 | --- | --- |
 | Bluetooth | `temperature`, `humidity` (%), `battery` (%), `rssi` (dBm) |
@@ -720,6 +716,10 @@ Every REST reading object includes `connected` (boolean) and `signal_quality` (p
 
 Bluetooth and MANUAL sensors time out after 10 minutes without activity. The other types use
 a 3-minute inactivity timeout. A driver can also report a disconnection earlier.
+
+> [!CAUTION]
+> * The measurement fields listed above contain **`null`** before the first reading and after a disconnection is detected.
+> * If a sensor reports several readings (_values or measured quantities_), an individual field can be **`null`** even with `connected: true`, until that reading is received from the sensor.
 
 ### Write a MANUAL reading
 
