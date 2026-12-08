@@ -230,8 +230,8 @@ Sensor readings refresh on change and about every 5 minutes while
 unchanged.
 
 > [!CAUTION]
-> Before the first measurement and after a disconnection is detected, the value topic publishes **`null`**.
-> If a sensor reports several readings (_values or measured quantities_), an individual reading can be **`null`** even when `<prefix>/sensors/<slug>/connected` = `true`, until that reading is received from the sensor.
+> * Before the first measurement and after a disconnection is detected, the value topic publishes **`null`**.
+> * If a sensor reports several readings (_values or measured quantities_), an individual reading can be **`null`** even when `<prefix>/sensors/<slug>/connected` = `true`, until that reading is received from the sensor.
 
 ### Default sensor topics
 
